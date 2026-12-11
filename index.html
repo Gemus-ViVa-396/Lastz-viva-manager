@@ -565,7 +565,7 @@
         <div class="step-header">
           <div class="step-title">
             <span class="step-pill">협곡 결산</span>
-            <span>지난주 실질 참여자 추출</span>
+            <span>지난주 참여자 추출</span>
           </div>
           <span class="count-pill" id="lastWeekCountBadge">저장됨: 0명</span>
         </div>
@@ -599,7 +599,7 @@
         </div>
 
         <div class="field-header">
-          <span>실질 참여자 명단 (콤마 구분 · 직접 편집 가능)</span>
+          <span>참여자 명단 (콤마 구분 · 직접 편집 가능)</span>
           <span id="lastWeekCharBadge" class="char-badge safe">0자 (채팅 1,000자 이내)</span>
         </div>
         <textarea id="lastWeekOutput" placeholder="추출된 지난주 참여자 명단이 콤마(,)로 구분되어 저장됩니다. 직접 추가하거나 수정할 수도 있습니다." oninput="syncLastWeekFromTextarea()"></textarea>
@@ -611,7 +611,7 @@
         <div id="excludedInfoBox" class="excluded-note"></div>
 
         <div style="margin-top:12px;">
-          <button class="primary-btn" style="background:#059669;" onclick="generateLastWeekImage()">🖼️ 지난주 실질 참여자 명단 이미지 생성</button>
+          <button class="primary-btn" style="background:#059669;" onclick="generateLastWeekImage()">🖼️ 지난주 참여자 명단 이미지 생성</button>
         </div>
       </div>
     </section>
@@ -1122,7 +1122,7 @@
             'lastWeek',
             completedSoFar,
             totalFiles,
-            `${batchIdxList.map(n => n + 1).join(', ')}번 사진 분석 중... (누적 실질 참여자 ${includedSet.size}명)`
+            `${batchIdxList.map(n => n + 1).join(', ')}번 사진 분석 중... (누적 참여자 ${includedSet.size}명)`
           );
           showStatus(`지난주 스크린샷 분석 중... (${completedSoFar}/${totalFiles}장 완료)`, 'info');
 
@@ -1164,7 +1164,7 @@
             'lastWeek',
             nowDone,
             totalFiles,
-            `사용 모델: ${usedModel} · 현재까지 실질 참여자 ${state.lastWeekParticipants.length}명 자동 저장됨`
+            `사용 모델: ${usedModel} · 현재까지 참여자 ${state.lastWeekParticipants.length}명 자동 저장됨`
           );
 
           if (i + batchSize < pendingIndices.length) {
@@ -1174,7 +1174,7 @@
 
         resumeBtn.classList.add('hidden');
         showStatus(
-          `전체 ${totalFiles}장 추출 완료! 실질 참여자 ${state.lastWeekParticipants.length}명 저장됨 (2,000점 이하 ${state.excludedParticipants.length}명 제외)`,
+          `전체 ${totalFiles}장 추출 완료! 참여자 ${state.lastWeekParticipants.length}명 저장됨 (2,000점 이하 ${state.excludedParticipants.length}명 제외)`,
           'success'
         );
       } catch (err) {
@@ -1660,7 +1660,7 @@
 
       ctx.fillStyle = '#ffffff';
       ctx.font = '800 22px "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", sans-serif';
-      ctx.fillText(`[${state.server} ${state.alliance}] 지난주 협곡 실질 참여자 (${list.length}명)`, 38, 54);
+      ctx.fillText(`[${state.server} ${state.alliance}] 지난주 협곡 참여자 (${list.length}명)`, 38, 54);
 
       ctx.fillStyle = '#94a3b8';
       ctx.font = '600 13px "Noto Sans KR", sans-serif';
@@ -1689,7 +1689,7 @@
       ctx.font = '600 12px "Noto Sans KR", sans-serif';
       ctx.fillText(`${state.server} ${state.alliance} 연맹 관리 시스템`, 24, height - 16);
 
-      openImagePreview(canvas.toDataURL('image/png'), `${state.alliance}_지난주_협곡참여자.png`, '🖼️ 지난주 협곡 실질 참여자 명단');
+      openImagePreview(canvas.toDataURL('image/png'), `${state.alliance}_지난주_협곡참여자.png`, '🖼️ 지난주 협곡 참여자 명단');
     }
 
     function generateArenaImage() {
