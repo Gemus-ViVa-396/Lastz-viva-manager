@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>협곡 참여자 추출 & 경기장 전투력 관리</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #0f1117;
+      --bg-card: #181c26;
+      --bg-input: #222736;
+      --border: #2e3548;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --green: #10b981;
+      --blue: #3b82f6;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.5;
+      padding-bottom: 60px;
+    }
+    .header {
+      background: linear-gradient(135deg, #1e2336 0%, #141824 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 15px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-top {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .brand-badge {
+      background: rgba(99, 102, 241, 0.2);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      color: #a5b4fc;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .creator-tag {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+    .icon-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .icon-btn:active { transform: scale(0.98); }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg-card);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      padding: 11px 10px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .step-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .step-pill {
+      background: rgba(99, 102, 241, 0.2);
+      color: #a5b4fc;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+    .count-pill {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: #6ee7b7;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+    .desc strong { color: var(--amber); }
+    .upload-box {
+      border: 2px dashed #3b445e;
+      background: rgba(34, 39, 54, 0.55);
+      border-radius: 12px;
+      padding: 20px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s;
+      margin-bottom: 12px;
+    }
+    .upload-box:hover { border-color: var(--accent); }
+    .upload-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #e2e8f0;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .upload-sub {
+      font-size: 12px;
+      color: #60a5fa;
+      font-weight: 600;
+    }
+    .thumb-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+    .thumb-item {
+      position: relative;
+      width: 54px;
+      height: 82px;
+      flex-shrink: 0;
+    }
+    .thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .thumb-badge {
+      position: absolute;
+      bottom: 3px;
+      right: 3px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #cbd5e1;
+    }
+    .thumb-badge.done {
+      background: #059669;
+      color: #fff;
+    }
+    .progress-wrap {
+      display: none;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .progress-wrap.active { display: block; }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #e2e8f0;
+    }
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #6366f1, #10b981);
+      transition: width 0.25s ease;
+    }
+    .progress-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .primary-btn {
+      flex: 1;
+      min-width: 150px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .primary-btn:hover { background: var(--accent-hover); }
+    .primary-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .secondary-btn {
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .secondary-btn:hover { border-color: var(--accent); }
+    .danger-btn {
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .option-panel {
+      background: rgba(34, 39, 54, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .option-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 600px) {
+      .option-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .option-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .seg-group.two-col {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .seg-btn {
+      background: #141824;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: 9px;
+      padding: 9px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .seg-btn.active {
+      background: rgba(99, 102, 241, 0.22);
+      border-color: #818cf8;
+      color: #ffffff;
+    }
+    .preview-box {
+      background: #111520;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 12px;
+    }
+    .preview-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .char-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .char-badge.safe {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .char-badge.warn {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .preview-text {
+      font-size: 12px;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-height: 110px;
+      overflow-y: auto;
+      line-height: 1.55;
+    }
+    .field-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    textarea, input[type="text"], input[type="password"], input[type="number"], select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text-primary);
+      padding: 11px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    textarea:focus, input:focus, select:focus { border-color: var(--accent); }
+    textarea { min-height: 130px; resize: vertical; line-height: 1.6; }
+    .excluded-note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--amber);
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-radius: 8px;
+      padding: 9px 11px;
+      display: none;
+      line-height: 1.5;
+    }
+    .status-banner {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      word-break: break-word;
+    }
+    .status-banner.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+    .status-banner.info {
+      display: block;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      color: #bfdbfe;
+    }
+    .status-banner.success {
+      display: block;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+    }
+    .arena-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 9px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 12px;
+    }
+    tr.cutoff-row td {
+      border-bottom: 2px dashed rgba(99, 102, 241, 0.65);
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .modal-title { font-size: 17px; font-weight: 800; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+    .checkbox-row input { width: auto; }
+    .preview-img {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">
+      <div>
+        <div class="brand-title">
+          <span id="headerTitleText">[396서버 ViVa] 연맹 관리 도구</span>
+          <span class="brand-badge" id="headerModelBadge">gemini-3.5-flash-lite</span>
+        </div>
+        <div class="creator-tag">제작자: Gemus공원 · 자동 재시도 및 중간 저장 지원</div>
+      </div>
+      <button class="icon-btn" onclick="openSettingsModal()">⚙️ 설정</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="statusBanner" class="status-banner"></div>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tabBtnCanyon" onclick="switchMainTab('canyon')">⚔️ 지난주 협곡 참여자</button>
+      <button class="tab-btn" id="tabBtnArena" onclick="switchMainTab('arena')">🏆 경기장 전투력 순위</button>
+    </div>
+
+    <!-- TAB 1: 지난주 협곡 참여자 추출 -->
+    <section id="tabCanyon">
+      <div class="card">
+        <div class="step-header">
+          <div class="step-title">
+            <span class="step-pill">협곡 결산</span>
+            <span>지난주 실질 참여자 추출</span>
+          </div>
+          <span class="count-pill" id="lastWeekCountBadge">저장됨: 0명</span>
+        </div>
+        <p class="desc">
+          지난주 전장 상세(아군 개인 포인트) 스크린샷을 선택하세요. <strong>2,000점 이하</strong>는 자동으로 미참여 처리되어 제외되며, <strong>3장씩 자동 저장·재시도</strong>로 18장 이상도 안정적으로 처리합니다.
+        </p>
+
+        <div class="upload-box" onclick="document.getElementById('lastWeekFiles').click()">
+          <span class="upload-label">🖼️ 지난주 결과 스크린샷 선택 (다중 선택)</span>
+          <span class="upload-sub" id="lastWeekFileLabel">이미지를 선택하려면 여기를 탭하세요</span>
+          <input type="file" id="lastWeekFiles" accept="image/*" multiple class="hidden" onchange="handleFileSelect('lastWeek', this.files)" />
+        </div>
+
+        <div id="lastWeekThumbs" class="thumb-strip hidden"></div>
+
+        <div id="lastWeekProgress" class="progress-wrap">
+          <div class="progress-top">
+            <span id="lastWeekProgressText">분석 준비 중...</span>
+            <span id="lastWeekProgressPercent">0%</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div id="lastWeekProgressFill" class="progress-bar-fill"></div>
+          </div>
+          <div id="lastWeekProgressSub" class="progress-sub">3장씩 나누어 안전하게 분석합니다. 완료된 묶음은 즉시 저장됩니다.</div>
+        </div>
+
+        <div class="btn-row">
+          <button class="primary-btn" id="btnExtractLastWeek" onclick="extractLastWeekParticipants(false)">📋 지난주 명단 추출</button>
+          <button class="secondary-btn hidden" id="btnResumeLastWeek" onclick="extractLastWeekParticipants(true)">▶️ 남은 사진 이어서 추출</button>
+          <button class="danger-btn" onclick="clearLastWeekData()" title="초기화">🗑️</button>
+        </div>
+
+        <div class="field-header">
+          <span>실질 참여자 명단 (콤마 구분 · 직접 편집 가능)</span>
+          <span id="lastWeekCharBadge" class="char-badge safe">0자 (채팅 1,000자 이내)</span>
+        </div>
+        <textarea id="lastWeekOutput" placeholder="추출된 지난주 참여자 명단이 콤마(,)로 구분되어 저장됩니다. 직접 추가하거나 수정할 수도 있습니다." oninput="syncLastWeekFromTextarea()"></textarea>
+
+        <div id="lastWeekCopyButtons" class="btn-row" style="margin-top:10px;">
+          <button class="secondary-btn" style="flex:1;" onclick="copyText('lastWeekOutput')">📋 전체 명단 복사</button>
+        </div>
+
+        <div id="excludedInfoBox" class="excluded-note"></div>
+
+        <div style="margin-top:12px;">
+          <button class="primary-btn" style="background:#059669;" onclick="generateLastWeekImage()">🖼️ 지난주 실질 참여자 명단 이미지 생성</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 경기장 전투력 순위 -->
+    <section id="tabArena" class="hidden">
+      <div class="card">
+        <div class="step-header">
+          <div class="step-title">
+            <span class="step-pill">전투력</span>
+            <span>연맹원 경기장 전투력 추출 (최대 100명)</span>
+          </div>
+          <span class="count-pill" id="arenaCountBadge">전체: 0명</span>
+        </div>
+        <p class="desc">
+          연맹원 목록 또는 경기장 랭킹 스크린샷을 여러 장 선택하면 중복을 제거하고 전투력 내림차순으로 자동 정렬합니다.
+        </p>
+        <div class="upload-box" onclick="document.getElementById('arenaFiles').click()">
+          <span class="upload-label">🖼️ 경기장/연맹원 전투력 스크린샷 선택</span>
+          <span class="upload-sub" id="arenaFileLabel">이미지를 선택하려면 여기를 탭하세요</span>
+          <input type="file" id="arenaFiles" accept="image/*" multiple class="hidden" onchange="handleFileSelect('arena', this.files)" />
+        </div>
+        <div id="arenaThumbs" class="thumb-strip hidden"></div>
+
+        <div id="arenaProgress" class="progress-wrap">
+          <div class="progress-top">
+            <span id="arenaProgressText">분석 준비 중...</span>
+            <span id="arenaProgressPercent">0%</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div id="arenaProgressFill" class="progress-bar-fill"></div>
+          </div>
+          <div id="arenaProgressSub" class="progress-sub">3장씩 나누어 안전하게 분석합니다.</div>
+        </div>
+
+        <div class="btn-row">
+          <button class="primary-btn" id="btnExtractArena" onclick="extractArenaPower(false)">📊 전투력 순위표 추출</button>
+          <button class="secondary-btn hidden" id="btnResumeArena" onclick="extractArenaPower(true)">▶️ 이어서 추출</button>
+          <button class="danger-btn" onclick="clearArenaData()">🗑️</button>
+        </div>
+
+        <!-- 출력 순위 범위 및 용도 선택 옵션 -->
+        <div class="option-panel">
+          <div class="option-grid">
+            <div>
+              <div class="option-label">
+                <span>1. 출력 범위 (텍스트 · PNG 공통)</span>
+              </div>
+              <div class="seg-group">
+                <button type="button" class="seg-btn active" id="limitBtn20" onclick="setArenaLimit(20)">상위 20위</button>
+                <button type="button" class="seg-btn" id="limitBtn40" onclick="setArenaLimit(40)">상위 40위</button>
+                <button type="button" class="seg-btn" id="limitBtn100" onclick="setArenaLimit(100)">전체 순위</button>
+              </div>
+            </div>
+            <div>
+              <div class="option-label">
+                <span>2. 텍스트 복사 용도 (압축형 · 등급 제외)</span>
+              </div>
+              <div class="seg-group two-col">
+                <button type="button" class="seg-btn active" id="channelBtnChat" onclick="setArenaChannel('chat')">💬 채팅창용 (1,000자)</button>
+                <button type="button" class="seg-btn" id="channelBtnEmail" onclick="setArenaChannel('email')">✉️ 이메일 공지 (3,000자)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-box">
+            <div class="preview-meta">
+              <span id="arenaFormatSummary" style="color:#a5b4fc;">상위 20위 · 채팅창 압축형 미리보기</span>
+              <span id="arenaCharBadge" class="char-badge safe">0자</span>
+            </div>
+            <div id="arenaTextPreview" class="preview-text">전투력 데이터를 추출하면 선택된 옵션에 맞는 압축 텍스트 미리보기가 표시됩니다.</div>
+          </div>
+
+          <div id="arenaCopyBtnContainer" class="btn-row" style="margin-top:12px; margin-bottom:0;">
+            <button class="secondary-btn" style="flex:1;" onclick="copyArenaChunk(0)">📋 텍스트 복사</button>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="primary-btn" id="btnGenArenaImg" style="background:#0284c7;" onclick="generateArenaImage()">🖼️ 2단 전투력 순위표 이미지 생성 (상위 20위)</button>
+        </div>
+
+        <div class="arena-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:58px;">순위</th>
+                <th>닉네임</th>
+                <th style="text-align:right;">전투력</th>
+              </tr>
+            </thead>
+            <tbody id="arenaTableBody">
+              <tr><td colspan="3" style="text-align:center; color:var(--text-secondary); padding:20px;">추출된 전투력 데이터가 없습니다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 설정 모달 -->
+  <div id="settingsModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">⚙️ 앱 및 API 설정</span>
+        <button class="icon-btn" onclick="closeSettingsModal()">✕</button>
+      </div>
+      <div class="form-group">
+        <label>Gemini API 키 (브라우저 내부에만 저장됨)</label>
+        <input type="password" id="settingApiKey" placeholder="AIzaSy..." />
+      </div>
+      <div class="form-group">
+        <label>기본 모델 선택</label>
+        <select id="settingModelName">
+          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (빠름 · 기본 추천)</option>
+          <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite (경량 · 안정적)</option>
+          <option value="gemini-3.8-flash">gemini-3.8-flash (고성능 Flash)</option>
+          <option value="gemini-3.6-flash">gemini-3.6-flash (표준 Flash)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="checkbox-row">
+          <input type="checkbox" id="settingAutoFallback" checked />
+          <span>서버 혼잡(503) 시 자동으로 대기 후 예비 모델로 전환</span>
+        </label>
+      </div>
+      <div class="form-group">
+        <label>서버 번호</label>
+        <input type="text" id="settingServerName" value="396서버" />
+      </div>
+      <div class="form-group">
+        <label>연맹명</label>
+        <input type="text" id="settingAllianceName" value="ViVa" />
+      </div>
+      <div class="btn-row" style="margin-top:16px;">
+        <button class="primary-btn" onclick="saveSettings()">💾 설정 저장</button>
+      </div>
+      <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+      <div class="field-header"><span>데이터 백업 및 복원 (JSON)</span></div>
+      <div class="btn-row">
+        <button class="secondary-btn" style="flex:1;" onclick="exportBackupJson()">📤 백업 내보내기</button>
+        <button class="secondary-btn" style="flex:1;" onclick="document.getElementById('importJsonInput').click()">📥 백업 불러오기</button>
+        <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" onchange="importBackupJson(this.files[0])" />
+      </div>
+    </div>
+  </div>
+
+  <!-- 이미지 미리보기 모달 -->
+  <div id="imagePreviewModal" class="modal-backdrop">
+    <div class="modal" style="max-width:640px;">
+      <div class="modal-header">
+        <span class="modal-title" id="previewModalTitle">🖼️ 생성된 이미지</span>
+        <button class="icon-btn" onclick="closeImagePreview()">✕</button>
+      </div>
+      <p class="desc" style="margin-bottom:10px;">
+        스마트폰에서는 아래 이미지를 <strong>길게(꾹) 눌러 '이미지 저장' 또는 '공유'</strong>를 선택할 수 있습니다.
+      </p>
+      <img id="previewImageElement" class="preview-img" alt="생성된 명단 이미지" />
+      <div class="btn-row">
+        <a id="downloadImageLink" class="primary-btn" style="text-decoration:none;" download="roster.png">⬇️ PNG 파일 다운로드</a>
+        <button class="secondary-btn" onclick="shareGeneratedImage()">📤 공유하기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      API_KEY: 'lastz_gemini_api_key',
+      MODEL: 'lastz_gemini_model',
+      FALLBACK: 'lastz_gemini_auto_fallback',
+      SERVER: 'lastz_server_name',
+      ALLIANCE: 'lastz_alliance_name',
+      LAST_WEEK: 'lastz_last_week_participants',
+      EXCLUDED: 'lastz_last_week_excluded',
+      ARENA: 'lastz_arena_members',
+      ARENA_LIMIT: 'lastz_arena_limit',
+      ARENA_CHANNEL: 'lastz_arena_channel'
+    };
+
+    const FALLBACK_MODELS = [
+      'gemini-3.5-flash-lite',
+      'gemini-3.1-flash-lite',
+      'gemini-3.8-flash',
+      'gemini-3.6-flash'
+    ];
+
+    const state = {
+      apiKey: '',
+      model: 'gemini-3.5-flash-lite',
+      autoFallback: true,
+      server: '396서버',
+      alliance: 'ViVa',
+      lastWeekParticipants: [],
+      excludedParticipants: [],
+      arenaMembers: [],
+      arenaLimit: 20,        // 20 | 40 | 100
+      arenaChannel: 'chat',  // 'chat' | 'email'
+      arenaChunks: [],
+      lastWeekChunks: [],
+      files: {
+        lastWeek: [],
+        arena: []
+      },
+      doneFlags: {
+        lastWeek: [],
+        arena: []
+      },
+      lastGeneratedDataUrl: '',
+      lastGeneratedFilename: 'roster.png'
+    };
+
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+    function showStatus(msg, type = 'info') {
+      const el = document.getElementById('statusBanner');
+      el.textContent = msg;
+      el.className = 'status-banner ' + type;
+    }
+
+    function clearStatus() {
+      const el = document.getElementById('statusBanner');
+      el.className = 'status-banner';
+      el.textContent = '';
+    }
+
+    function loadAllState() {
+      state.apiKey = localStorage.getItem(STORAGE_KEYS.API_KEY) || '';
+      let savedModel = localStorage.getItem(STORAGE_KEYS.MODEL) || 'gemini-3.5-flash-lite';
+      if (savedModel === 'gemini-2.5-flash') {
+        savedModel = 'gemini-3.5-flash-lite';
+        localStorage.setItem(STORAGE_KEYS.MODEL, savedModel);
+      }
+      state.model = savedModel;
+      const fb = localStorage.getItem(STORAGE_KEYS.FALLBACK);
+      state.autoFallback = fb === null ? true : fb === 'true';
+      state.server = localStorage.getItem(STORAGE_KEYS.SERVER) || '396서버';
+      state.alliance = localStorage.getItem(STORAGE_KEYS.ALLIANCE) || 'ViVa';
+
+      const savedLimit = parseInt(localStorage.getItem(STORAGE_KEYS.ARENA_LIMIT) || '20', 10);
+      state.arenaLimit = [20, 40, 100].includes(savedLimit) ? savedLimit : 20;
+      const savedChannel = localStorage.getItem(STORAGE_KEYS.ARENA_CHANNEL) || 'chat';
+      state.arenaChannel = ['chat', 'email'].includes(savedChannel) ? savedChannel : 'chat';
+
+      try { state.lastWeekParticipants = JSON.parse(localStorage.getItem(STORAGE_KEYS.LAST_WEEK) || '[]'); } catch { state.lastWeekParticipants = []; }
+      try { state.excludedParticipants = JSON.parse(localStorage.getItem(STORAGE_KEYS.EXCLUDED) || '[]'); } catch { state.excludedParticipants = []; }
+      try { state.arenaMembers = JSON.parse(localStorage.getItem(STORAGE_KEYS.ARENA) || '[]'); } catch { state.arenaMembers = []; }
+
+      updateBrandHeader();
+      renderLastWeekUI();
+      updateArenaOptionButtons();
+      renderArenaTable();
+    }
+
+    function updateBrandHeader() {
+      document.getElementById('headerTitleText').textContent = `[${state.server} ${state.alliance}] 연맹 관리 도구`;
+      document.getElementById('headerModelBadge').textContent = state.model;
+    }
+
+    function switchMainTab(tab) {
+      clearStatus();
+      document.getElementById('tabCanyon').classList.toggle('hidden', tab !== 'canyon');
+      document.getElementById('tabArena').classList.toggle('hidden', tab !== 'arena');
+      document.getElementById('tabBtnCanyon').classList.toggle('active', tab === 'canyon');
+      document.getElementById('tabBtnArena').classList.toggle('active', tab === 'arena');
+    }
+
+    function openSettingsModal() {
+      document.getElementById('settingApiKey').value = state.apiKey;
+      const sel = document.getElementById('settingModelName');
+      if (!Array.from(sel.options).some(o => o.value === state.model)) {
+        const opt = document.createElement('option');
+        opt.value = state.model;
+        opt.textContent = state.model;
+        sel.appendChild(opt);
+      }
+      sel.value = state.model;
+      document.getElementById('settingAutoFallback').checked = state.autoFallback;
+      document.getElementById('settingServerName').value = state.server;
+      document.getElementById('settingAllianceName').value = state.alliance;
+      document.getElementById('settingsModal').classList.add('open');
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settingsModal').classList.remove('open');
+    }
+
+    function saveSettings() {
+      state.apiKey = document.getElementById('settingApiKey').value.trim();
+      state.model = document.getElementById('settingModelName').value.trim() || 'gemini-3.5-flash-lite';
+      state.autoFallback = document.getElementById('settingAutoFallback').checked;
+      state.server = document.getElementById('settingServerName').value.trim() || '396서버';
+      state.alliance = document.getElementById('settingAllianceName').value.trim() || 'ViVa';
+
+      localStorage.setItem(STORAGE_KEYS.API_KEY, state.apiKey);
+      localStorage.setItem(STORAGE_KEYS.MODEL, state.model);
+      localStorage.setItem(STORAGE_KEYS.FALLBACK, String(state.autoFallback));
+      localStorage.setItem(STORAGE_KEYS.SERVER, state.server);
+      localStorage.setItem(STORAGE_KEYS.ALLIANCE, state.alliance);
+
+      updateBrandHeader();
+      renderLastWeekUI();
+      updateArenaExportUI();
+      closeSettingsModal();
+      showStatus('설정이 저장되었습니다.', 'success');
+    }
+
+    function handleFileSelect(group, fileList) {
+      const files = Array.from(fileList || []);
+      state.files[group] = files;
+      state.doneFlags[group] = new Array(files.length).fill(false);
+
+      const labelId = group === 'lastWeek' ? 'lastWeekFileLabel' : 'arenaFileLabel';
+      const resumeBtnId = group === 'lastWeek' ? 'btnResumeLastWeek' : 'btnResumeArena';
+      document.getElementById(resumeBtnId).classList.add('hidden');
+
+      document.getElementById(labelId).textContent = files.length > 0
+        ? `${files.length}장의 이미지 선택됨 (3장씩 분할 · 자동 재시도 적용)`
+        : '이미지를 선택하려면 여기를 탭하세요';
+
+      renderThumbs(group);
+    }
+
+    function renderThumbs(group) {
+      const files = state.files[group];
+      const doneFlags = state.doneFlags[group];
+      const thumbId = group === 'lastWeek' ? 'lastWeekThumbs' : 'arenaThumbs';
+      const thumbEl = document.getElementById(thumbId);
+      thumbEl.innerHTML = '';
+
+      if (!files.length) {
+        thumbEl.classList.add('hidden');
+        return;
+      }
+      thumbEl.classList.remove('hidden');
+      files.forEach((file, idx) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'thumb-item';
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(file);
+        const badge = document.createElement('span');
+        badge.className = 'thumb-badge' + (doneFlags[idx] ? ' done' : '');
+        badge.textContent = doneFlags[idx] ? '✓' : `${idx + 1}`;
+        wrap.appendChild(img);
+        wrap.appendChild(badge);
+        thumbEl.appendChild(wrap);
+      });
+    }
+
+    function compressImageToBase64(file, maxWidth = 960, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxWidth) {
+              h = Math.round((h * maxWidth) / w);
+              w = maxWidth;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            resolve(dataUrl.split(',')[1]);
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function getCandidateModels() {
+      if (!state.autoFallback) return [state.model];
+      return [state.model, ...FALLBACK_MODELS.filter(m => m !== state.model)];
+    }
+
+    async function callGeminiVisionResilient(files, promptText, onRetryStatus) {
+      if (!state.apiKey) {
+        openSettingsModal();
+        throw new Error('먼저 상단 [⚙️ 설정]에서 Gemini API 키를 입력해 주세요.');
+      }
+
+      const parts = [{ text: promptText }];
+      for (const f of files) {
+        const b64 = await compressImageToBase64(f, 960, 0.72);
+        parts.push({
+          inline_data: {
+            mime_type: 'image/jpeg',
+            data: b64
+          }
+        });
+      }
+
+      const models = getCandidateModels();
+      let lastError = null;
+
+      for (let mIdx = 0; mIdx < models.length; mIdx++) {
+        const modelName = models[mIdx];
+        const maxAttempts = mIdx === 0 ? 3 : 2;
+
+        for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+          try {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+            const res = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ parts }],
+                generationConfig: {
+                  temperature: 0.1,
+                  responseMimeType: 'application/json'
+                }
+              })
+            });
+
+            const json = await res.json();
+            if (!res.ok) {
+              const errMsg = json?.error?.message || `HTTP ${res.status} 오류`;
+              const isTransient = res.status === 503 || res.status === 429 || res.status === 500 ||
+                /high demand|overloaded|quota|rate|temporarily|try again/i.test(errMsg);
+              const err = new Error(errMsg);
+              err.isTransient = isTransient;
+              throw err;
+            }
+
+            const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+            const cleanJson = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+            return { data: JSON.parse(cleanJson), usedModel: modelName };
+          } catch (err) {
+            lastError = err;
+            if (!err.isTransient && !(err instanceof SyntaxError)) {
+              throw err;
+            }
+            const waitSec = attempt * 2;
+            const nextModel = (attempt === maxAttempts && mIdx + 1 < models.length) ? models[mIdx + 1] : modelName;
+            if (onRetryStatus) {
+              onRetryStatus(`서버 혼잡 감지 → ${waitSec}초 후 자동 재시도 (${nextModel})`);
+            }
+            await sleep(waitSec * 1000);
+          }
+        }
+      }
+
+      throw lastError || new Error('알 수 없는 추출 오류가 발생했습니다.');
+    }
+
+    function normalizeName(name) {
+      return String(name || '').trim().replace(/\s+/g, ' ');
+    }
+
+    function updateProgress(prefix, doneCount, totalCount, subMsg) {
+      const wrap = document.getElementById(prefix + 'Progress');
+      wrap.classList.add('active');
+      const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+      document.getElementById(prefix + 'ProgressText').textContent = `진행 상황: ${doneCount} / ${totalCount}장 완료`;
+      document.getElementById(prefix + 'ProgressPercent').textContent = `${pct}%`;
+      document.getElementById(prefix + 'ProgressFill').style.width = `${pct}%`;
+      if (subMsg) {
+        document.getElementById(prefix + 'ProgressSub').textContent = subMsg;
+      }
+    }
+
+    async function extractLastWeekParticipants(resumeOnly = false) {
+      const files = state.files.lastWeek;
+      if (!files.length) {
+        showStatus('지난주 전장 결과 스크린샷을 먼저 선택해 주세요.', 'error');
+        return;
+      }
+
+      if (!resumeOnly) {
+        state.doneFlags.lastWeek = new Array(files.length).fill(false);
+        renderThumbs('lastWeek');
+      }
+
+      const pendingIndices = [];
+      files.forEach((_, idx) => {
+        if (!state.doneFlags.lastWeek[idx]) pendingIndices.push(idx);
+      });
+
+      if (!pendingIndices.length) {
+        showStatus('선택한 모든 사진이 이미 처리되었습니다.', 'success');
+        return;
+      }
+
+      const btn = document.getElementById('btnExtractLastWeek');
+      const resumeBtn = document.getElementById('btnResumeLastWeek');
+      btn.disabled = true;
+      resumeBtn.disabled = true;
+
+      const includedSet = new Set(state.lastWeekParticipants);
+      const excludedMap = new Map(state.excludedParticipants.map(e => [e.name, e.score]));
+
+      const batchSize = 3;
+      const totalFiles = files.length;
+
+      try {
+        for (let i = 0; i < pendingIndices.length; i += batchSize) {
+          const batchIdxList = pendingIndices.slice(i, i + batchSize);
+          const batchFiles = batchIdxList.map(idx => files[idx]);
+          const completedSoFar = state.doneFlags.lastWeek.filter(Boolean).length;
+
+          updateProgress(
+            'lastWeek',
+            completedSoFar,
+            totalFiles,
+            `${batchIdxList.map(n => n + 1).join(', ')}번 사진 분석 중... (누적 실질 참여자 ${includedSet.size}명)`
+          );
+          showStatus(`지난주 스크린샷 분석 중... (${completedSoFar}/${totalFiles}장 완료)`, 'info');
+
+          const prompt = `이 이미지들은 모바일 전략 게임 Last Z의 협곡 쟁탈전 아군 개인 포인트 순위 스크린샷입니다.
+모든 플레이어의 정확한 원어 닉네임(한글, 영문, 한자, 일본어, 특수기호 그대로 유지)과 개인 포인트(점수, 숫자만)를 추출하세요.
+화면 맨 아래에 고정된 '내 순위 요약 바'가 있다면 일반 목록과 중복되므로 한 번만 반영하세요.
+반드시 아래 JSON 형식으로만 응답하세요:
+{"players": [{"name": "닉네임", "score": 12345}]}`;
+
+          const { data, usedModel } = await callGeminiVisionResilient(batchFiles, prompt, retryMsg => {
+            updateProgress('lastWeek', completedSoFar, totalFiles, retryMsg);
+          });
+
+          const list = Array.isArray(data.players) ? data.players : [];
+          for (const item of list) {
+            const name = normalizeName(item.name);
+            const score = Number(String(item.score || 0).replace(/[^0-9.-]/g, '')) || 0;
+            if (!name) continue;
+            if (score > 2000) {
+              includedSet.add(name);
+              excludedMap.delete(name);
+            } else if (!includedSet.has(name)) {
+              const prev = excludedMap.get(name) ?? -1;
+              if (score > prev) excludedMap.set(name, score);
+            }
+          }
+
+          batchIdxList.forEach(idx => { state.doneFlags.lastWeek[idx] = true; });
+          renderThumbs('lastWeek');
+
+          state.lastWeekParticipants = Array.from(includedSet);
+          state.excludedParticipants = Array.from(excludedMap.entries()).map(([name, score]) => ({ name, score }));
+          localStorage.setItem(STORAGE_KEYS.LAST_WEEK, JSON.stringify(state.lastWeekParticipants));
+          localStorage.setItem(STORAGE_KEYS.EXCLUDED, JSON.stringify(state.excludedParticipants));
+          renderLastWeekUI();
+
+          const nowDone = state.doneFlags.lastWeek.filter(Boolean).length;
+          updateProgress(
+            'lastWeek',
+            nowDone,
+            totalFiles,
+            `사용 모델: ${usedModel} · 현재까지 실질 참여자 ${state.lastWeekParticipants.length}명 자동 저장됨`
+          );
+
+          if (i + batchSize < pendingIndices.length) {
+            await sleep(1400);
+          }
+        }
+
+        resumeBtn.classList.add('hidden');
+        showStatus(
+          `전체 ${totalFiles}장 추출 완료! 실질 참여자 ${state.lastWeekParticipants.length}명 저장됨 (2,000점 이하 ${state.excludedParticipants.length}명 제외)`,
+          'success'
+        );
+      } catch (err) {
+        const doneNow = state.doneFlags.lastWeek.filter(Boolean).length;
+        if (doneNow > 0 && doneNow < totalFiles) {
+          resumeBtn.classList.remove('hidden');
+          showStatus(
+            `${doneNow}장까지 자동 저장 완료! 일시적 오류(${err.message})로 중단되었으니 [▶️ 남은 사진 이어서 추출]을 눌러주세요.`,
+            'error'
+          );
+        } else {
+          showStatus(`추출 실패: ${err.message}`, 'error');
+        }
+      } finally {
+        btn.disabled = false;
+        resumeBtn.disabled = false;
+      }
+    }
+
+    function buildLastWeekChunks(names) {
+      if (!names.length) return [];
+      const maxChars = 900; // 인게임 채팅창 1,000자 제한 안전선
+      const chunks = [];
+      let current = [];
+      let currentLen = 0;
+
+      names.forEach(name => {
+        const addLen = current.length === 0 ? name.length : name.length + 2;
+        if (current.length > 0 && currentLen + addLen > maxChars) {
+          chunks.push(current.join(', '));
+          current = [name];
+          currentLen = name.length;
+        } else {
+          current.push(name);
+          currentLen += addLen;
+        }
+      });
+      if (current.length) chunks.push(current.join(', '));
+      return chunks;
+    }
+
+    function renderLastWeekUI() {
+      const fullText = state.lastWeekParticipants.join(', ');
+      const charLen = fullText.length;
+
+      document.getElementById('lastWeekCountBadge').textContent = `저장됨: ${state.lastWeekParticipants.length}명`;
+      document.getElementById('lastWeekOutput').value = fullText;
+
+      const charBadge = document.getElementById('lastWeekCharBadge');
+      if (charLen <= 920) {
+        charBadge.className = 'char-badge safe';
+        charBadge.textContent = `${charLen}자 (채팅 1,000자 이내 안전)`;
+      } else {
+        charBadge.className = 'char-badge warn';
+        charBadge.textContent = `${charLen}자 (채팅 1,000자 초과 → 분할 복사 가능)`;
+      }
+
+      state.lastWeekChunks = buildLastWeekChunks(state.lastWeekParticipants);
+      const btnBox = document.getElementById('lastWeekCopyButtons');
+      if (state.lastWeekChunks.length <= 1) {
+        btnBox.innerHTML = `<button class="secondary-btn" style="flex:1;" onclick="copyText('lastWeekOutput')">📋 전체 명단 복사 (${charLen}자)</button>`;
+      } else {
+        btnBox.innerHTML = state.lastWeekChunks.map((chunk, idx) =>
+          `<button class="secondary-btn" style="flex:1;" onclick="copyLastWeekChunk(${idx})">📋 채팅 ${idx + 1}차 복사 (${chunk.length}자)</button>`
+        ).join('') +
+        `<button class="secondary-btn" onclick="copyText('lastWeekOutput')">✉️ 전체 복사 (${charLen}자)</button>`;
+      }
+
+      const exBox = document.getElementById('excludedInfoBox');
+      if (state.excludedParticipants.length > 0) {
+        exBox.style.display = 'block';
+        exBox.textContent = `※ 2,000점 이하 자동 제외 (${state.excludedParticipants.length}명): ` +
+          state.excludedParticipants.map(e => `${e.name}(${e.score.toLocaleString()}점)`).join(', ');
+      } else {
+        exBox.style.display = 'none';
+      }
+    }
+
+    function copyLastWeekChunk(idx) {
+      const text = state.lastWeekChunks[idx] || '';
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        showStatus(`협곡 참여자 명단 ${idx + 1}차(${text.length}자)가 복사되었습니다.`, 'success');
+      });
+    }
+
+    function syncLastWeekFromTextarea() {
+      const raw = document.getElementById('lastWeekOutput').value;
+      const list = raw.split(',').map(s => normalizeName(s)).filter(Boolean);
+      const unique = Array.from(new Set(list));
+      state.lastWeekParticipants = unique;
+      localStorage.setItem(STORAGE_KEYS.LAST_WEEK, JSON.stringify(unique));
+
+      const charLen = raw.length;
+      document.getElementById('lastWeekCountBadge').textContent = `저장됨: ${unique.length}명`;
+      const charBadge = document.getElementById('lastWeekCharBadge');
+      if (charLen <= 920) {
+        charBadge.className = 'char-badge safe';
+        charBadge.textContent = `${charLen}자 (채팅 1,000자 이내 안전)`;
+      } else {
+        charBadge.className = 'char-badge warn';
+        charBadge.textContent = `${charLen}자 (채팅 1,000자 초과 → 분할 복사 가능)`;
+      }
+      state.lastWeekChunks = buildLastWeekChunks(unique);
+    }
+
+    function clearLastWeekData() {
+      state.lastWeekParticipants = [];
+      state.excludedParticipants = [];
+      state.doneFlags.lastWeek = new Array(state.files.lastWeek.length).fill(false);
+      localStorage.removeItem(STORAGE_KEYS.LAST_WEEK);
+      localStorage.removeItem(STORAGE_KEYS.EXCLUDED);
+      document.getElementById('btnResumeLastWeek').classList.add('hidden');
+      document.getElementById('lastWeekProgress').classList.remove('active');
+      renderThumbs('lastWeek');
+      renderLastWeekUI();
+      showStatus('지난주 참여자 명단이 초기화되었습니다.', 'info');
+    }
+
+    /* ================= 경기장 전투력 옵션 및 추출 ================= */
+
+    function setArenaLimit(limit) {
+      state.arenaLimit = limit;
+      localStorage.setItem(STORAGE_KEYS.ARENA_LIMIT, String(limit));
+      updateArenaOptionButtons();
+      renderArenaTable();
+    }
+
+    function setArenaChannel(channel) {
+      state.arenaChannel = channel;
+      localStorage.setItem(STORAGE_KEYS.ARENA_CHANNEL, channel);
+      updateArenaOptionButtons();
+      updateArenaExportUI();
+    }
+
+    function updateArenaOptionButtons() {
+      document.getElementById('limitBtn20').classList.toggle('active', state.arenaLimit === 20);
+      document.getElementById('limitBtn40').classList.toggle('active', state.arenaLimit === 40);
+      document.getElementById('limitBtn100').classList.toggle('active', state.arenaLimit === 100);
+
+      document.getElementById('channelBtnChat').classList.toggle('active', state.arenaChannel === 'chat');
+      document.getElementById('channelBtnEmail').classList.toggle('active', state.arenaChannel === 'email');
+
+      const labelText = state.arenaLimit === 100 ? '전체 순위' : `상위 ${state.arenaLimit}위`;
+      document.getElementById('btnGenArenaImg').textContent = `🖼️ 2단 전투력 순위표 이미지 생성 (${labelText})`;
+    }
+
+    function getFilteredArenaMembers() {
+      return state.arenaMembers.slice(0, state.arenaLimit);
+    }
+
+    function buildArenaExportChunks() {
+      const members = getFilteredArenaMembers();
+      if (!members.length) return [];
+
+      const limitLabel = state.arenaLimit === 100
+        ? `전체 ${members.length}명`
+        : `상위 ${Math.min(state.arenaLimit, members.length)}위`;
+
+      if (state.arenaChannel === 'chat') {
+        // 채팅창용 (1,000자 제한 → 900자 이하로 자동 분할, 등급 없이 압축)
+        const maxChars = 900;
+        const chunks = [];
+        let currentItems = [];
+        let startRank = 1;
+
+        const formatChunk = (items, sRank, eRank, partIdx, totalParts) => {
+          const partTag = totalParts > 1 ? ` [${sRank}~${eRank}위]` : ` (${limitLabel})`;
+          const header = `[${state.server} ${state.alliance}] 경기장 전투력${partTag}\n`;
+          return header + items.join(' / ');
+        };
+
+        members.forEach((m, idx) => {
+          const rank = idx + 1;
+          const token = `${rank}.${m.name}(${m.power.toLocaleString()})`;
+          const candidateBody = [...currentItems, token].join(' / ');
+          if (currentItems.length > 0 && (candidateBody.length + 38) > maxChars) {
+            chunks.push({
+              startRank,
+              endRank: rank - 1,
+              items: [...currentItems]
+            });
+            currentItems = [token];
+            startRank = rank;
+          } else {
+            currentItems.push(token);
+          }
+        });
+        if (currentItems.length > 0) {
+          chunks.push({
+            startRank,
+            endRank: members.length,
+            items: currentItems
+          });
+        }
+
+        return chunks.map((c, idx) => ({
+          label: chunks.length > 1
+            ? `💬 채팅 ${idx + 1}차 복사 (${c.startRank}~${c.endRank}위)`
+            : `💬 채팅창용 복사 (${limitLabel})`,
+          text: formatChunk(c.items, c.startRank, c.endRank, idx + 1, chunks.length)
+        }));
+      } else {
+        // 이메일 공지용 (3,000자 제한 → 2,850자 이하로 분할, 등급 없이 2명씩 압축 줄바꿈)
+        const maxChars = 2850;
+        const tokens = members.map((m, idx) => `${idx + 1}.${m.name}(${m.power.toLocaleString()})`);
+        const lines = [];
+        for (let i = 0; i < tokens.length; i += 2) {
+          lines.push(tokens[i + 1] ? `${tokens[i]}  |  ${tokens[i + 1]}` : tokens[i]);
+        }
+
+        const chunks = [];
+        let currentLines = [];
+        let startRank = 1;
+
+        lines.forEach((line, lineIdx) => {
+          const endRankOfLine = Math.min(members.length, (lineIdx + 1) * 2);
+          const candidateBody = [...currentLines, line].join('\n');
+          if (currentLines.length > 0 && (candidateBody.length + 45) > maxChars) {
+            const prevEndRank = lineIdx * 2;
+            chunks.push({
+              startRank,
+              endRank: prevEndRank,
+              body: currentLines.join('\n')
+            });
+            currentLines = [line];
+            startRank = prevEndRank + 1;
+          } else {
+            currentLines.push(line);
+          }
+        });
+        if (currentLines.length > 0) {
+          chunks.push({
+            startRank,
+            endRank: members.length,
+            body: currentLines.join('\n')
+          });
+        }
+
+        return chunks.map((c, idx) => {
+          const tag = chunks.length > 1 ? ` [${c.startRank}~${c.endRank}위]` : ` (${limitLabel})`;
+          const header = `[${state.server} ${state.alliance}] 경기장 전투력 순위${tag}\n`;
+          return {
+            label: chunks.length > 1
+              ? `✉️ 이메일 ${idx + 1}차 복사 (${c.startRank}~${c.endRank}위)`
+              : `✉️ 이메일 공지용 복사 (${limitLabel})`,
+            text: header + c.body
+          };
+        });
+      }
+    }
+
+    function updateArenaExportUI() {
+      const members = getFilteredArenaMembers();
+      const limitLabel = state.arenaLimit === 100 ? `전체(${members.length}명)` : `상위 ${state.arenaLimit}위`;
+      const channelLabel = state.arenaChannel === 'chat' ? '채팅창 압축형 (1,000자 한도)' : '이메일 공지 압축형 (3,000자 한도)';
+
+      document.getElementById('arenaFormatSummary').textContent = `${limitLabel} · ${channelLabel}`;
+      state.arenaChunks = buildArenaExportChunks();
+
+      const previewEl = document.getElementById('arenaTextPreview');
+      const badgeEl = document.getElementById('arenaCharBadge');
+      const btnContainer = document.getElementById('arenaCopyBtnContainer');
+
+      if (!state.arenaChunks.length) {
+        badgeEl.className = 'char-badge safe';
+        badgeEl.textContent = '0자';
+        previewEl.textContent = '전투력 데이터를 추출하면 선택된 옵션에 맞는 압축 텍스트 미리보기가 표시됩니다.';
+        btnContainer.innerHTML = `<button class="secondary-btn" style="flex:1;" onclick="copyArenaChunk(0)">📋 텍스트 복사</button>`;
+        return;
+      }
+
+      const firstChunk = state.arenaChunks[0];
+      const maxAllowed = state.arenaChannel === 'chat' ? 1000 : 3000;
+
+      if (state.arenaChunks.length === 1) {
+        badgeEl.className = 'char-badge safe';
+        badgeEl.textContent = `${firstChunk.text.length}자 / ${maxAllowed.toLocaleString()}자 이내`;
+        previewEl.textContent = firstChunk.text;
+      } else {
+        badgeEl.className = 'char-badge warn';
+        badgeEl.textContent = `총 ${state.arenaChunks.length}분할 (${state.arenaChunks.map(c => c.text.length + '자').join(' + ')})`;
+        previewEl.textContent = state.arenaChunks.map((c, i) => `--- [${i + 1}차 붙여넣기] ---\n${c.text}`).join('\n\n');
+      }
+
+      btnContainer.innerHTML = state.arenaChunks.map((c, idx) =>
+        `<button class="secondary-btn" style="flex:1;" onclick="copyArenaChunk(${idx})">${c.label} (${c.text.length}자)</button>`
+      ).join('');
+    }
+
+    function copyArenaChunk(idx) {
+      if (!state.arenaChunks.length || !state.arenaChunks[idx]) {
+        showStatus('복사할 전투력 데이터가 없습니다.', 'error');
+        return;
+      }
+      const chunk = state.arenaChunks[idx];
+      navigator.clipboard.writeText(chunk.text).then(() => {
+        showStatus(`${chunk.label} (${chunk.text.length}자) 완료!`, 'success');
+      });
+    }
+
+    async function extractArenaPower(resumeOnly = false) {
+      const files = state.files.arena;
+      if (!files.length) {
+        showStatus('전투력 스크린샷을 먼저 선택해 주세요.', 'error');
+        return;
+      }
+
+      if (!resumeOnly) {
+        state.doneFlags.arena = new Array(files.length).fill(false);
+        renderThumbs('arena');
+      }
+
+      const pendingIndices = [];
+      files.forEach((_, idx) => {
+        if (!state.doneFlags.arena[idx]) pendingIndices.push(idx);
+      });
+
+      if (!pendingIndices.length) {
+        showStatus('선택한 모든 사진이 이미 처리되었습니다.', 'success');
+        return;
+      }
+
+      const btn = document.getElementById('btnExtractArena');
+      const resumeBtn = document.getElementById('btnResumeArena');
+      btn.disabled = true;
+      resumeBtn.disabled = true;
+
+      const memberMap = new Map(state.arenaMembers.map(m => [m.name, m]));
+      const batchSize = 3;
+      const totalFiles = files.length;
+
+      try {
+        for (let i = 0; i < pendingIndices.length; i += batchSize) {
+          const batchIdxList = pendingIndices.slice(i, i + batchSize);
+          const batchFiles = batchIdxList.map(idx => files[idx]);
+          const completedSoFar = state.doneFlags.arena.filter(Boolean).length;
+
+          updateProgress(
+            'arena',
+            completedSoFar,
+            totalFiles,
+            `${batchIdxList.map(n => n + 1).join(', ')}번 사진 분석 중...`
+          );
+          showStatus(`전투력 스크린샷 분석 중... (${completedSoFar}/${totalFiles}장 완료)`, 'info');
+
+          const prompt = `이 이미지들은 모바일 게임 Last Z의 연맹원 목록 또는 경기장 순위 스크린샷입니다.
+각 플레이어의 원어 닉네임(한글, 영문, 한자, 일본어, 특수기호 그대로 유지)과 전투력 숫자(콤마 제거한 정수)를 모두 추출하세요.
+반드시 아래 JSON 형식으로만 응답하세요:
+{"members": [{"name": "닉네임", "power": 12345678}]}`;
+
+          const { data, usedModel } = await callGeminiVisionResilient(batchFiles, prompt, retryMsg => {
+            updateProgress('arena', completedSoFar, totalFiles, retryMsg);
+          });
+
+          const list = Array.isArray(data.members) ? data.members : [];
+          for (const m of list) {
+            const name = normalizeName(m.name);
+            const power = Number(String(m.power || 0).replace(/[^0-9]/g, '')) || 0;
+            if (!name) continue;
+            if (!memberMap.has(name) || memberMap.get(name).power < power) {
+              memberMap.set(name, { name, power });
+            }
+          }
+
+          batchIdxList.forEach(idx => { state.doneFlags.arena[idx] = true; });
+          renderThumbs('arena');
+
+          const sorted = Array.from(memberMap.values())
+            .sort((a, b) => b.power - a.power)
+            .slice(0, 100);
+
+          state.arenaMembers = sorted;
+          localStorage.setItem(STORAGE_KEYS.ARENA, JSON.stringify(sorted));
+          renderArenaTable();
+
+          const nowDone = state.doneFlags.arena.filter(Boolean).length;
+          updateProgress('arena', nowDone, totalFiles, `사용 모델: ${usedModel} · 현재 ${sorted.length}명 저장됨`);
+
+          if (i + batchSize < pendingIndices.length) {
+            await sleep(1400);
+          }
+        }
+
+        resumeBtn.classList.add('hidden');
+        showStatus(`전투력 순위표 추출 완료: 총 ${state.arenaMembers.length}명 정리됨`, 'success');
+      } catch (err) {
+        const doneNow = state.doneFlags.arena.filter(Boolean).length;
+        if (doneNow > 0 && doneNow < totalFiles) {
+          resumeBtn.classList.remove('hidden');
+          showStatus(`${doneNow}장까지 저장됨! [▶️ 이어서 추출]을 누르면 나머지부터 계속됩니다. (${err.message})`, 'error');
+        } else {
+          showStatus(`전투력 추출 실패: ${err.message}`, 'error');
+        }
+      } finally {
+        btn.disabled = false;
+        resumeBtn.disabled = false;
+      }
+    }
+
+    function renderArenaTable() {
+      const tbody = document.getElementById('arenaTableBody');
+      const total = state.arenaMembers.length;
+      const shownCount = Math.min(total, state.arenaLimit);
+      document.getElementById('arenaCountBadge').textContent = state.arenaLimit === 100
+        ? `전체: ${total}명`
+        : `출력: ${shownCount} / 전체 ${total}명`;
+
+      updateArenaExportUI();
+
+      if (!total) {
+        tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:var(--text-secondary); padding:20px;">추출된 전투력 데이터가 없습니다.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = state.arenaMembers.map((m, idx) => {
+        const rank = idx + 1;
+        const isDimmed = rank > state.arenaLimit;
+        const isCutoff = rank === state.arenaLimit && state.arenaLimit < total;
+        return `
+          <tr class="${isCutoff ? 'cutoff-row' : ''}" style="${isDimmed ? 'opacity:0.42;' : ''}">
+            <td><strong>${rank}</strong></td>
+            <td>${escapeHtml(m.name)}</td>
+            <td style="text-align:right; font-variant-numeric:tabular-nums;">${m.power.toLocaleString()}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function clearArenaData() {
+      state.arenaMembers = [];
+      state.doneFlags.arena = new Array(state.files.arena.length).fill(false);
+      localStorage.removeItem(STORAGE_KEYS.ARENA);
+      document.getElementById('btnResumeArena').classList.add('hidden');
+      document.getElementById('arenaProgress').classList.remove('active');
+      renderThumbs('arena');
+      renderArenaTable();
+      showStatus('경기장 전투력 데이터가 초기화되었습니다.', 'info');
+    }
+
+    function copyText(textareaId) {
+      const text = document.getElementById(textareaId).value;
+      if (!text.trim()) {
+        showStatus('복사할 내용이 없습니다.', 'error');
+        return;
+      }
+      navigator.clipboard.writeText(text).then(() => {
+        showStatus(`클립보드에 복사되었습니다 (${text.length}자).`, 'success');
+      });
+    }
+
+    function getFormattedDate() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function generateLastWeekImage() {
+      if (!state.lastWeekParticipants.length) {
+        showStatus('이미지로 만들 지난주 참여자 명단이 없습니다.', 'error');
+        return;
+      }
+      const list = state.lastWeekParticipants;
+      const cols = 2;
+      const rows = Math.ceil(list.length / cols);
+      const scale = 2;
+      const width = 760;
+      const headerH = 115;
+      const rowH = 40;
+      const footerH = 44;
+      const height = headerH + rows * rowH + footerH;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = width * scale;
+      canvas.height = height * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(scale, scale);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(20, 20, width - 40, 76);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 22px "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", sans-serif';
+      ctx.fillText(`[${state.server} ${state.alliance}] 지난주 협곡 실질 참여자 (${list.length}명)`, 38, 54);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 13px "Noto Sans KR", sans-serif';
+      ctx.fillText(`기준: 2,000점 초과 참여자 · ${getFormattedDate()} · 제작자: Gemus공원`, 38, 80);
+
+      const colW = (width - 52) / 2;
+      list.forEach((name, idx) => {
+        const c = idx % 2;
+        const r = Math.floor(idx / 2);
+        const x = 20 + c * (colW + 12);
+        const y = headerH + r * rowH;
+
+        ctx.fillStyle = r % 2 === 0 ? '#1e293b' : '#162032';
+        ctx.fillRect(x, y, colW, rowH - 6);
+
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = '700 14px "Noto Sans KR", sans-serif';
+        ctx.fillText(`${idx + 1}.`, x + 12, y + 22);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '600 15px "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", sans-serif';
+        ctx.fillText(name, x + 46, y + 22);
+      });
+
+      ctx.fillStyle = '#64748b';
+      ctx.font = '600 12px "Noto Sans KR", sans-serif';
+      ctx.fillText(`${state.server} ${state.alliance} 연맹 관리 시스템`, 24, height - 16);
+
+      openImagePreview(canvas.toDataURL('image/png'), `${state.alliance}_지난주_협곡참여자.png`, '🖼️ 지난주 협곡 실질 참여자 명단');
+    }
+
+    function generateArenaImage() {
+      const members = getFilteredArenaMembers();
+      if (!members.length) {
+        showStatus('전투력 데이터가 없습니다. 먼저 스크린샷에서 전투력을 추출해 주세요.', 'error');
+        return;
+      }
+
+      const rangeLabel = state.arenaLimit === 100
+        ? `전체 ${members.length}명`
+        : `상위 ${Math.min(state.arenaLimit, members.length)}위`;
+
+      const scale = 2;
+      const width = 900;
+      const half = Math.ceil(members.length / 2);
+      const headerH = 120;
+      const rowH = 38;
+      const footerH = 44;
+      const height = headerH + half * rowH + footerH;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = width * scale;
+      canvas.height = height * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(scale, scale);
+
+      ctx.fillStyle = '#0b1120';
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(20, 20, width - 40, 82);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 24px "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", sans-serif';
+      ctx.fillText(`[${state.server} ${state.alliance}] 경기장 전투력 순위표 (${rangeLabel})`, 38, 56);
+
+      const avgPower = Math.round(members.reduce((acc, m) => acc + m.power, 0) / members.length);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 13px "Noto Sans KR", sans-serif';
+      ctx.fillText(`표기 인원 평균 전투력: ${avgPower.toLocaleString()} · ${getFormattedDate()} · 제작자: Gemus공원`, 38, 84);
+
+      const colW = (width - 54) / 2;
+      members.forEach((m, idx) => {
+        const isRight = idx >= half;
+        const r = isRight ? idx - half : idx;
+        const x = isRight ? 20 + colW + 14 : 20;
+        const y = headerH + r * rowH;
+
+        ctx.fillStyle = r % 2 === 0 ? '#162033' : '#111929';
+        ctx.fillRect(x, y, colW, rowH - 5);
+
+        const rankNum = idx + 1;
+        ctx.fillStyle = rankNum === 1 ? '#fbbf24' : rankNum === 2 ? '#e2e8f0' : rankNum === 3 ? '#d97706' : '#64748b';
+        ctx.font = '800 14px "Noto Sans KR", sans-serif';
+        ctx.fillText(`${rankNum}`, x + 14, y + 22);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '600 15px "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", sans-serif';
+        const displayName = m.name.length > 16 ? m.name.slice(0, 16) + '…' : m.name;
+        ctx.fillText(displayName, x + 52, y + 22);
+
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = '700 14px "Noto Sans KR", sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(m.power.toLocaleString(), x + colW - 14, y + 22);
+        ctx.textAlign = 'left';
+      });
+
+      ctx.fillStyle = '#64748b';
+      ctx.font = '600 12px "Noto Sans KR", sans-serif';
+      ctx.fillText(`${state.server} ${state.alliance} · 2단 압축 순위표 (${rangeLabel})`, 24, height - 16);
+
+      const fileSuffix = state.arenaLimit === 100 ? '전체' : `상위${state.arenaLimit}위`;
+      openImagePreview(
+        canvas.toDataURL('image/png'),
+        `${state.alliance}_경기장_전투력_${fileSuffix}.png`,
+        `🖼️ 경기장 전투력 순위표 (${rangeLabel})`
+      );
+    }
+
+    function openImagePreview(dataUrl, filename, title) {
+      state.lastGeneratedDataUrl = dataUrl;
+      state.lastGeneratedFilename = filename;
+      document.getElementById('previewModalTitle').textContent = title;
+      document.getElementById('previewImageElement').src = dataUrl;
+      const link = document.getElementById('downloadImageLink');
+      link.href = dataUrl;
+      link.download = filename;
+      document.getElementById('imagePreviewModal').classList.add('open');
+    }
+
+    function closeImagePreview() {
+      document.getElementById('imagePreviewModal').classList.remove('open');
+    }
+
+    async function shareGeneratedImage() {
+      if (!state.lastGeneratedDataUrl) return;
+      try {
+        const res = await fetch(state.lastGeneratedDataUrl);
+        const blob = await res.blob();
+        const file = new File([blob], state.lastGeneratedFilename, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: state.lastGeneratedFilename
+          });
+        } else {
+          showStatus('이 브라우저에서는 직접 공유 대신 이미지를 길게 눌러 저장해 주세요.', 'info');
+        }
+      } catch (e) {
+        if (e.name !== 'AbortError') {
+          showStatus('공유 창을 열지 못했습니다. 이미지를 길게 눌러 저장해 주세요.', 'info');
+        }
+      }
+    }
+
+    function exportBackupJson() {
+      const payload = {
+        server: state.server,
+        alliance: state.alliance,
+        lastWeekParticipants: state.lastWeekParticipants,
+        excludedParticipants: state.excludedParticipants,
+        arenaMembers: state.arenaMembers,
+        exportedAt: new Date().toISOString()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${state.alliance}_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackupJson(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (data.server) state.server = data.server;
+          if (data.alliance) state.alliance = data.alliance;
+          if (Array.isArray(data.lastWeekParticipants)) state.lastWeekParticipants = data.lastWeekParticipants;
+          if (Array.isArray(data.excludedParticipants)) state.excludedParticipants = data.excludedParticipants;
+          if (Array.isArray(data.arenaMembers)) state.arenaMembers = data.arenaMembers;
+
+          localStorage.setItem(STORAGE_KEYS.SERVER, state.server);
+          localStorage.setItem(STORAGE_KEYS.ALLIANCE, state.alliance);
+          localStorage.setItem(STORAGE_KEYS.LAST_WEEK, JSON.stringify(state.lastWeekParticipants));
+          localStorage.setItem(STORAGE_KEYS.EXCLUDED, JSON.stringify(state.excludedParticipants));
+          localStorage.setItem(STORAGE_KEYS.ARENA, JSON.stringify(state.arenaMembers));
+
+          updateBrandHeader();
+          renderLastWeekUI();
+          renderArenaTable();
+          closeSettingsModal();
+          showStatus('백업 데이터를 성공적으로 불러왔습니다.', 'success');
+        } catch {
+          showStatus('올바른 백업 JSON 파일이 아닙니다.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    loadAllState();
+  </script>
+</body>
+</html>
