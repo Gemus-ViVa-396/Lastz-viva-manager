@@ -1,0 +1,211 @@
+name: Update Last Z Rankings Snapshot
+
+on:
+  schedule:
+    # 매일 한국시간 오전 9시(00:00 UTC) 및 오후 9시(12:00 UTC) 자동 실행
+    - cron: '0 0,12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-rankings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Playwright & Chromium
+        run: |
+          npm init -y
+          npm install playwright
+          npx playwright install chromium
+
+      - name: Scrape Last Z Alliance Rankings (Servers 300-480)
+        run: |
+          cat << 'EOF' > scrape.mjs
+          import { chromium } from 'playwright';
+          import fs from 'fs';
+
+          const SERVER_BATCHES = [
+            '300-324',
+            '325-349',
+            '350-374',
+            '375-399',
+            '400-424',
+            '425-449',
+            '450-480'
+          ];
+
+          function parsePowerToRaw(powerStr) {
+            if (!powerStr) return 0;
+            const match = powerStr.trim().match(/^([\d,.]+)\s*([TBMK])?$/i);
+            if (!match) return 0;
+            const num = parseFloat(match[1].replace(/,/g, ''));
+            const unit = (match[2] || '').toUpperCase();
+            const mult = { T: 1e12, B: 1e9, M: 1e6, K: 1e3 }[unit] || 1;
+            return Math.round(num * mult);
+          }
+
+          async function main() {
+            const browser = await chromium.launch({ headless: true });
+            const context = await browser.newContext({
+              userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'
+            });
+            const page = await context.newPage();
+
+            const serversMap = {};
+            let totalAlliances = 0;
+
+            for (const batch of SERVER_BATCHES) {
+              const url = `https://last-z.us/rankings?tab=alliances&allianceServers=${batch}`;
+              console.log(`Fetching batch: ${batch} -> ${url}`);
+              try {
+                await page.goto(url, { waitUntil: 'networkidle', timeout: 45000 });
+                await page.waitForFunction(
+                  () => document.body && document.body.innerText.includes('members'),
+                  { timeout: 25000 }
+                );
+                await page.waitForTimeout(1500);
+
+                const extracted = await page.evaluate(() => {
+                  const items = [];
+                  // 각 연맹 카드/행 요소에서 텍스트 기반 파싱
+                  const candidates = Array.from(document.querySelectorAll('li, [role="listitem"], div, tr'));
+                  const seenKeys = new Set();
+
+                  for (const el of candidates) {
+                    const txt = (el.innerText || '').trim();
+                    if (!txt.includes('members') || !txt.includes('Server ') || txt.length > 450) continue;
+
+                    const serverMatch = txt.match(/Server\s+(\d+)\s+#(\d+)/i);
+                    const memberMatch = txt.match(/(\d+)\s*\/\s*(\d+)\s*members/i);
+                    const powerMatch = txt.match(/([\d,.]+\s*[TBMK])\s*$/im) || txt.match(/\b([\d.]+[TBM])\b/);
+
+                    if (!serverMatch || !memberMatch || !powerMatch) continue;
+
+                    const serverId = serverMatch[1];
+                    const serverRank = parseInt(serverMatch[2], 10);
+                    const members = parseInt(memberMatch[1], 10);
+                    const maxMembers = parseInt(memberMatch[2], 10);
+                    const powerStr = powerMatch[1].replace(/\s+/g, '');
+
+                    // 태그와 연맹명 추출
+                    const lines = txt.split('\n').map(l => l.trim()).filter(Boolean);
+                    let tag = '';
+                    let name = '';
+                    let leader = '';
+
+                    // 패턴 1: "#1", "HoF", "Hall of Fame", "Filter #1 · Global #3 · Server 15 #1 · 99/100 members · Leader", "43.83B"
+                    const metaIdx = lines.findIndex(l => l.includes('members') && l.includes('Server '));
+                    if (metaIdx >= 1) {
+                      const beforeMeta = lines.slice(0, metaIdx).filter(l => !/^#\d+$/.test(l));
+                      if (beforeMeta.length >= 2) {
+                        tag = beforeMeta[0];
+                        name = beforeMeta[1];
+                      } else if (beforeMeta.length === 1) {
+                        const parts = beforeMeta[0].split(/\s+/);
+                        tag = parts[0];
+                        name = parts.slice(1).join(' ') || tag;
+                      }
+                      const metaLine = lines[metaIdx];
+                      const metaParts = metaLine.split('·').map(p => p.trim());
+                      const memberPartIdx = metaParts.findIndex(p => p.includes('members'));
+                      if (memberPartIdx !== -1 && metaParts[memberPartIdx + 1]) {
+                        leader = metaParts[memberPartIdx + 1].replace(powerStr, '').trim();
+                      }
+                    }
+
+                    if (!tag) continue;
+                    const key = `${serverId}_${serverRank}_${tag}`;
+                    if (seenKeys.has(key)) continue;
+                    seenKeys.add(key);
+
+                    items.push({
+                      server: serverId,
+                      serverRank,
+                      tag,
+                      name: name || tag,
+                      leader,
+                      members,
+                      maxMembers,
+                      powerStr
+                    });
+                  }
+                  return items;
+                });
+
+                console.log(`  -> Extracted ${extracted.length} alliances in batch ${batch}`);
+                for (const item of extracted) {
+                  if (!serversMap[item.server]) serversMap[item.server] = [];
+                  const exists = serversMap[item.server].some(
+                    a => a.tag === item.tag && a.serverRank === item.serverRank
+                  );
+                  if (!exists) {
+                    serversMap[item.server].push({
+                      rank: item.serverRank,
+                      tag: item.tag,
+                      name: item.name,
+                      leader: item.leader,
+                      members: item.members,
+                      maxMembers: item.maxMembers,
+                      powerStr: item.powerStr,
+                      powerRaw: parsePowerToRaw(item.powerStr)
+                    });
+                    totalAlliances++;
+                  }
+                }
+              } catch (err) {
+                console.warn(`Warning on batch ${batch}:`, err.message);
+              }
+            }
+
+            await browser.close();
+
+            // 서버별 순위 오름차순 정렬
+            for (const srv of Object.keys(serversMap)) {
+              serversMap[srv].sort((a, b) => a.rank - b.rank || b.powerRaw - a.powerRaw);
+            }
+
+            // 396서버 데이터 검증 (비어있으면 기존 파일 보존)
+            if (!serversMap['396'] || serversMap['396'].length === 0) {
+              console.error('Server 396 data not found in scrape result. Aborting overwrite.');
+              process.exit(1);
+            }
+
+            const output = {
+              updatedAt: new Date().toISOString(),
+              range: '300-480',
+              serverCount: Object.keys(serversMap).length,
+              totalAlliances,
+              servers: serversMap
+            };
+
+            fs.writeFileSync('rankings.json', JSON.stringify(output, null, 2), 'utf-8');
+            console.log(`Saved rankings.json (${output.serverCount} servers, ${totalAlliances} alliances).`);
+          }
+
+          main();
+          EOF
+          node scrape.mjs
+          rm -f scrape.mjs
+
+      - name: Commit and push rankings.json if updated
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rankings.json
+          if git diff --staged --quiet; then
+            echo "No changes to rankings.json"
+          else
+            git commit -m "chore: update Last Z rankings snapshot ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push
+          fi
