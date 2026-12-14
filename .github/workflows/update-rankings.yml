@@ -2,7 +2,7 @@ name: Update Last Z Rankings Snapshot
 
 on:
   schedule:
-    # 매일 한국시간 오전 9시(00:00 UTC) 및 오후 9시(12:00 UTC) 자동 실행
+    # Runs daily at 00:00 UTC (09:00 KST) and 12:00 UTC (21:00 KST)
     - cron: '0 0,12 * * *'
   workflow_dispatch:
 
@@ -12,7 +12,7 @@ permissions:
 jobs:
   fetch-rankings:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     steps:
       - name: Checkout repository
@@ -27,155 +27,230 @@ jobs:
         run: |
           npm init -y
           npm install playwright
-          npx playwright install chromium
+          npx playwright install chromium --with-deps
 
-      - name: Scrape Last Z Alliance Rankings (Servers 300-480)
+      - name: Scrape Last Z Alliance Rankings
         run: |
           cat << 'EOF' > scrape.mjs
           import { chromium } from 'playwright';
           import fs from 'fs';
 
-          const SERVER_BATCHES = [
-            '300-324',
-            '325-349',
-            '350-374',
-            '375-399',
-            '400-424',
-            '425-449',
+          // Focused batches around Server 396 to avoid any top-N display cap
+          const BATCHES = [
+            '300-349',
+            '350-384',
+            '385-405',
+            '406-449',
             '450-480'
           ];
 
           function parsePowerToRaw(powerStr) {
             if (!powerStr) return 0;
-            const match = powerStr.trim().match(/^([\d,.]+)\s*([TBMK])?$/i);
-            if (!match) return 0;
-            const num = parseFloat(match[1].replace(/,/g, ''));
-            const unit = (match[2] || '').toUpperCase();
-            const mult = { T: 1e12, B: 1e9, M: 1e6, K: 1e3 }[unit] || 1;
+            const cleaned = String(powerStr).replace(/,/g, '').trim();
+            const m = cleaned.match(/^([\d.]+)\s*([TBMK])?$/i);
+            if (!m) return 0;
+            const num = parseFloat(m[1]);
+            if (isNaN(num)) return 0;
+            const unit = (m[2] || '').toUpperCase();
+            const mult =
+              unit === 'T' ? 1e12 :
+              unit === 'B' ? 1e9 :
+              unit === 'M' ? 1e6 :
+              unit === 'K' ? 1e3 : 1;
             return Math.round(num * mult);
           }
 
-          async function main() {
+          function parseAlliancesFromText(bodyText) {
+            const lines = bodyText
+              .split(/\r?\n/)
+              .map(l => l.trim())
+              .filter(Boolean);
+
+            const results = [];
+
+            for (let i = 0; i < lines.length; i++) {
+              const line = lines[i];
+              // Matches: "Filter #1 · Global #3 · Server 396 #1 · 99/100 members · Gemus Park"
+              const srvMatch = line.match(/Server\s+(\d+)\s*#(\d+)/i);
+              if (!srvMatch) continue;
+
+              const serverId = srvMatch[1];
+              const rank = parseInt(srvMatch[2], 10);
+
+              const memMatch = line.match(/(\d+)\s*\/\s*(\d+)\s*members/i);
+              const members = memMatch ? parseInt(memMatch[1], 10) : 0;
+              const maxMembers = memMatch ? parseInt(memMatch[2], 10) : 100;
+
+              let powerStr = '';
+              let leader = '';
+
+              // Extract text after "members"
+              const afterMembersMatch = line.match(/members\s*[·•|-]?\s*(.*)$/i);
+              const tail = afterMembersMatch ? afterMembersMatch[1].trim() : '';
+
+              const inlinePowerMatch = tail.match(/^(.*?)\s*([\d.,]+\s*[TBMK])$/i);
+              const nextLinePowerMatch = (lines[i + 1] || '').match(/^([\d.,]+\s*[TBMK])$/i);
+
+              if (nextLinePowerMatch) {
+                powerStr = nextLinePowerMatch[1].replace(/\s+/g, '');
+                leader = tail.replace(/^[·•|-]\s*/, '').trim();
+              } else if (inlinePowerMatch) {
+                leader = inlinePowerMatch[1].replace(/^[·•|-]\s*/, '').trim();
+                powerStr = inlinePowerMatch[2].replace(/\s+/g, '');
+              } else {
+                // Fallback: scan up to 2 lines ahead for power string
+                for (let k = 1; k <= 2; k++) {
+                  const cand = (lines[i + k] || '').match(/^([\d.,]+\s*[TBMK])$/i);
+                  if (cand) {
+                    powerStr = cand[1].replace(/\s+/g, '');
+                    break;
+                  }
+                }
+                leader = tail.replace(/^[·•|-]\s*/, '').trim();
+              }
+
+              // Look backwards up to 4 lines for Tag and Name (skipping "#1" rank badge)
+              const headerLines = [];
+              for (let b = 1; b <= 4; b++) {
+                const prev = lines[i - b];
+                if (!prev) break;
+                if (/^#\d+$/.test(prev)) continue;
+                if (/^(Filter #|Indexed|Strongest|Missing|Servers|Apply Filter|Add search|Copy link|Clear|Selected server|Rank alliances)/i.test(prev)) break;
+                if (/^[\d.,]+\s*[TBMK]$/i.test(prev)) break;
+                headerLines.unshift(prev);
+                if (headerLines.length === 2) break;
+              }
+
+              let tag = '';
+              let name = '';
+              if (headerLines.length >= 2) {
+                tag = headerLines[0];
+                name = headerLines[1];
+              } else if (headerLines.length === 1) {
+                tag = headerLines[0];
+                name = headerLines[0];
+              }
+
+              if (!tag || !powerStr) continue;
+
+              results.push({
+                serverId,
+                rank,
+                tag,
+                name,
+                leader,
+                members,
+                maxMembers,
+                powerStr,
+                powerRaw: parsePowerToRaw(powerStr)
+              });
+            }
+
+            return results;
+          }
+
+          (async () => {
             const browser = await chromium.launch({ headless: true });
             const context = await browser.newContext({
-              userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'
+              userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+              viewport: { width: 1440, height: 1200 }
             });
             const page = await context.newPage();
 
             const serversMap = {};
-            let totalAlliances = 0;
 
-            for (const batch of SERVER_BATCHES) {
-              const url = `https://last-z.us/rankings?tab=alliances&allianceServers=${batch}`;
+            for (const batch of BATCHES) {
+              const url = `https://last-z.us/rankings?allianceServers=${encodeURIComponent(batch)}`;
               console.log(`Fetching batch: ${batch} -> ${url}`);
+
               try {
-                await page.goto(url, { waitUntil: 'networkidle', timeout: 45000 });
+                await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+
+                // Wait for alliance filter results ("Filter #1" or "members") to render
                 await page.waitForFunction(
-                  () => document.body && document.body.innerText.includes('members'),
+                  () => /Filter\s*#1/i.test(document.body.innerText) || /Server\s+\d+\s*#1/i.test(document.body.innerText),
                   { timeout: 25000 }
-                );
-                await page.waitForTimeout(1500);
+                ).catch(() => null);
 
-                const extracted = await page.evaluate(() => {
-                  const items = [];
-                  // 각 연맹 카드/행 요소에서 텍스트 기반 파싱
-                  const candidates = Array.from(document.querySelectorAll('li, [role="listitem"], div, tr'));
-                  const seenKeys = new Set();
-
-                  for (const el of candidates) {
-                    const txt = (el.innerText || '').trim();
-                    if (!txt.includes('members') || !txt.includes('Server ') || txt.length > 450) continue;
-
-                    const serverMatch = txt.match(/Server\s+(\d+)\s+#(\d+)/i);
-                    const memberMatch = txt.match(/(\d+)\s*\/\s*(\d+)\s*members/i);
-                    const powerMatch = txt.match(/([\d,.]+\s*[TBMK])\s*$/im) || txt.match(/\b([\d.]+[TBM])\b/);
-
-                    if (!serverMatch || !memberMatch || !powerMatch) continue;
-
-                    const serverId = serverMatch[1];
-                    const serverRank = parseInt(serverMatch[2], 10);
-                    const members = parseInt(memberMatch[1], 10);
-                    const maxMembers = parseInt(memberMatch[2], 10);
-                    const powerStr = powerMatch[1].replace(/\s+/g, '');
-
-                    // 태그와 연맹명 추출
-                    const lines = txt.split('\n').map(l => l.trim()).filter(Boolean);
-                    let tag = '';
-                    let name = '';
-                    let leader = '';
-
-                    // 패턴 1: "#1", "HoF", "Hall of Fame", "Filter #1 · Global #3 · Server 15 #1 · 99/100 members · Leader", "43.83B"
-                    const metaIdx = lines.findIndex(l => l.includes('members') && l.includes('Server '));
-                    if (metaIdx >= 1) {
-                      const beforeMeta = lines.slice(0, metaIdx).filter(l => !/^#\d+$/.test(l));
-                      if (beforeMeta.length >= 2) {
-                        tag = beforeMeta[0];
-                        name = beforeMeta[1];
-                      } else if (beforeMeta.length === 1) {
-                        const parts = beforeMeta[0].split(/\s+/);
-                        tag = parts[0];
-                        name = parts.slice(1).join(' ') || tag;
-                      }
-                      const metaLine = lines[metaIdx];
-                      const metaParts = metaLine.split('·').map(p => p.trim());
-                      const memberPartIdx = metaParts.findIndex(p => p.includes('members'));
-                      if (memberPartIdx !== -1 && metaParts[memberPartIdx + 1]) {
-                        leader = metaParts[memberPartIdx + 1].replace(powerStr, '').trim();
-                      }
-                    }
-
-                    if (!tag) continue;
-                    const key = `${serverId}_${serverRank}_${tag}`;
-                    if (seenKeys.has(key)) continue;
-                    seenKeys.add(key);
-
-                    items.push({
-                      server: serverId,
-                      serverRank,
-                      tag,
-                      name: name || tag,
-                      leader,
-                      members,
-                      maxMembers,
-                      powerStr
-                    });
+                // If query param didn't auto-trigger filter, click Alliances tab & apply filter manually
+                let bodyText = await page.evaluate(() => document.body.innerText);
+                if (!/Server\s+\d+\s*#\d+/i.test(bodyText)) {
+                  const alliancesTab = page.locator('button, a').filter({ hasText: /^Alliances$/i }).first();
+                  if (await alliancesTab.count() > 0) {
+                    await alliancesTab.click().catch(() => {});
+                    await page.waitForTimeout(1000);
                   }
-                  return items;
-                });
+                  const input = page.locator('input[placeholder*="401-500"], input[placeholder*="range"], input[type="text"]').first();
+                  if (await input.count() > 0) {
+                    await input.fill(batch);
+                    const applyBtn = page.locator('button').filter({ hasText: /Apply Filter/i }).first();
+                    if (await applyBtn.count() > 0) {
+                      await applyBtn.click();
+                      await page.waitForFunction(
+                        () => /Server\s+\d+\s*#\d+/i.test(document.body.innerText),
+                        { timeout: 15000 }
+                      ).catch(() => null);
+                    }
+                  }
+                }
 
+                // Scroll and expand any "Show more" / "Load more" buttons if present
+                for (let step = 0; step < 6; step++) {
+                  const moreBtn = page.locator('button').filter({ hasText: /(Show more|Load more|More)/i }).first();
+                  if (await moreBtn.count() > 0 && await moreBtn.isVisible().catch(() => false)) {
+                    await moreBtn.click().catch(() => {});
+                    await page.waitForTimeout(800);
+                  }
+                  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+                  await page.waitForTimeout(500);
+                }
+
+                bodyText = await page.evaluate(() => document.body.innerText);
+                const extracted = parseAlliancesFromText(bodyText);
                 console.log(`  -> Extracted ${extracted.length} alliances in batch ${batch}`);
+
+                if (extracted.length === 0) {
+                  const snippet = bodyText.replace(/\s+/g, ' ').slice(0, 350);
+                  console.log(`  -> Debug snippet: ${snippet}`);
+                }
+
                 for (const item of extracted) {
-                  if (!serversMap[item.server]) serversMap[item.server] = [];
-                  const exists = serversMap[item.server].some(
-                    a => a.tag === item.tag && a.serverRank === item.serverRank
+                  if (!serversMap[item.serverId]) {
+                    serversMap[item.serverId] = [];
+                  }
+                  const exists = serversMap[item.serverId].some(
+                    a => a.rank === item.rank && a.tag === item.tag
                   );
                   if (!exists) {
-                    serversMap[item.server].push({
-                      rank: item.serverRank,
+                    serversMap[item.serverId].push({
+                      rank: item.rank,
                       tag: item.tag,
                       name: item.name,
                       leader: item.leader,
                       members: item.members,
                       maxMembers: item.maxMembers,
                       powerStr: item.powerStr,
-                      powerRaw: parsePowerToRaw(item.powerStr)
+                      powerRaw: item.powerRaw
                     });
-                    totalAlliances++;
                   }
                 }
               } catch (err) {
-                console.warn(`Warning on batch ${batch}:`, err.message);
+                console.error(`  -> Error in batch ${batch}:`, err.message);
               }
             }
 
             await browser.close();
 
-            // 서버별 순위 오름차순 정렬
+            // Sort each server's alliances by rank ascending
+            let totalAlliances = 0;
             for (const srv of Object.keys(serversMap)) {
-              serversMap[srv].sort((a, b) => a.rank - b.rank || b.powerRaw - a.powerRaw);
+              serversMap[srv].sort((a, b) => a.rank - b.rank);
+              totalAlliances += serversMap[srv].length;
             }
 
-            // 396서버 데이터 검증 (비어있으면 기존 파일 보존)
+            const serverCount = Object.keys(serversMap).length;
+            console.log(`Summary: ${serverCount} servers, ${totalAlliances} alliances extracted.`);
+
             if (!serversMap['396'] || serversMap['396'].length === 0) {
               console.error('Server 396 data not found in scrape result. Aborting overwrite.');
               process.exit(1);
@@ -184,28 +259,26 @@ jobs:
             const output = {
               updatedAt: new Date().toISOString(),
               range: '300-480',
-              serverCount: Object.keys(serversMap).length,
+              serverCount,
               totalAlliances,
               servers: serversMap
             };
 
             fs.writeFileSync('rankings.json', JSON.stringify(output, null, 2), 'utf-8');
-            console.log(`Saved rankings.json (${output.serverCount} servers, ${totalAlliances} alliances).`);
-          }
-
-          main();
+            console.log('Successfully wrote rankings.json!');
+          })();
           EOF
           node scrape.mjs
-          rm -f scrape.mjs
 
-      - name: Commit and push rankings.json if updated
+      - name: Commit and push rankings.json
         run: |
+          rm -f scrape.mjs package.json package-lock.json
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
           git add rankings.json
           if git diff --staged --quiet; then
             echo "No changes to rankings.json"
           else
-            git commit -m "chore: update Last Z rankings snapshot ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git commit -m "chore: update Last Z rankings snapshot"
             git push
           fi
