@@ -70,11 +70,11 @@
             <h1 class="text-lg md:text-xl font-extrabold tracking-tight text-white">Last Z 연맹 통합 관리기</h1>
             <span class="px-2 py-0.5 text-xs font-mono-num font-semibold rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">Server 396</span>
           </div>
-          <p class="text-xs text-slate-400">전력 비교 정찰 · 협곡전 정산 · 경기장 2단 순위표 · 영문 우편 공지</p>
+          <p class="text-xs text-slate-400">전력 비교 정찰 · VS 리그 승부 판단 · 협곡전 정산 · 경기장 순위표 · 영문 우편</p>
         </div>
       </div>
 
-      <!-- Upgraded Gemini API Key Status & Management Bar -->
+      <!-- Gemini API Key Status & Management Bar -->
       <div id="apiKeyContainer" class="rounded-xl px-3 py-2 border transition-all duration-200 bg-slate-900/95 border-slate-800">
         <!-- State 1: Configured Summary View -->
         <div id="apiConfiguredView" class="hidden flex flex-wrap items-center gap-2">
@@ -143,7 +143,7 @@
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
 
     <!-- =========================================================
-         TAB 1: 전력 비교 분석 (SvS / VS / 영광의 전투)
+         TAB 1: 전력 비교 분석 (SvS / VS + 리그 결산 판단 / 영광의 전투)
     ========================================================== -->
     <section id="panel-power" class="space-y-5">
 
@@ -208,9 +208,9 @@
         <button id="mode-btn-vs" onclick="setPowerMode('vs')" class="mode-btn glass-card rounded-2xl p-4 text-left border-2 border-transparent transition">
           <div class="flex items-center justify-between">
             <span class="text-base font-bold">🔥 연맹 대결 (VS)</span>
-            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">1:1 연맹 매칭</span>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">1:1 · 리그 승부 판단</span>
           </div>
-          <p class="text-xs text-slate-400 mt-1.5">ViVa vs 상대 연맹 총전투력 · 가용 인원수(X/100) · 1인당 평균 전투력 정밀 대조</p>
+          <p class="text-xs text-slate-400 mt-1.5">1:1 연맹 전력 비교 + 4주 리그 승패 현황·결산 보상 기반 [총력전 vs 자원 비축] 판단</p>
         </button>
 
         <button id="mode-btn-glory" onclick="setPowerMode('glory')" class="mode-btn glass-card rounded-2xl p-4 text-left border-2 border-transparent transition">
@@ -270,10 +270,61 @@
           <div id="svsLineupGrid" class="hidden grid grid-cols-1 md:grid-cols-2 gap-3"></div>
         </div>
 
+        <!-- VS League Standing & Win/Save Decision Simulator (Shown ONLY in VS mode) -->
+        <div id="vsLeaguePanel" class="hidden pt-4 border-t border-slate-800 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-amber-300">🏅 4주 리그 승패 현황 & 결산 보상 기반 승부 결정기</h3>
+              <p class="text-xs text-slate-400">주차별 승패(버튼 클릭 전환)와 리그 티어를 선택하면 이번 주 총력전(승리 목표) vs 자원 비축(패배 허용) 전략을 시뮬레이션합니다.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <label class="text-xs text-slate-400 whitespace-nowrap">현재 리그 티어:</label>
+              <select id="vsLeagueTierSelect" onchange="saveVsLeagueState(); runPowerAnalysis();"
+                class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-amber-300 focus:border-amber-500 focus:outline-none">
+                <option value="diamond">💎 다이아몬드 리그</option>
+                <option value="gold">🥇 골드 리그</option>
+                <option value="silver">🥈 실버 리그</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 4-Week Record Toggles + Stance Override -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center bg-slate-900/90 border border-slate-800 rounded-xl p-3.5">
+            <div class="lg:col-span-7 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-300">주차별 승리 현황 (클릭하여 승 / 패 / 예정 전환)</span>
+                <span id="vsRecordSummaryBadge" class="text-xs font-mono-num font-bold text-amber-300">현재 2승 1패 (4주차 진행중)</span>
+              </div>
+              <div class="grid grid-cols-4 gap-2">
+                <button id="vs-week-btn-0" onclick="cycleVsWeek(0)" class="py-2 px-2 rounded-lg border text-xs font-bold transition"></button>
+                <button id="vs-week-btn-1" onclick="cycleVsWeek(1)" class="py-2 px-2 rounded-lg border text-xs font-bold transition"></button>
+                <button id="vs-week-btn-2" onclick="cycleVsWeek(2)" class="py-2 px-2 rounded-lg border text-xs font-bold transition"></button>
+                <button id="vs-week-btn-3" onclick="cycleVsWeek(3)" class="py-2 px-2 rounded-lg border text-xs font-bold transition"></button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-1.5">
+              <label class="block text-xs font-semibold text-slate-300">금주 연맹 운영 방침 (우편 공지 반영)</label>
+              <select id="vsStrategyStanceSelect" onchange="saveVsLeagueState(); runPowerAnalysis();"
+                class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs font-bold text-white focus:border-amber-500 focus:outline-none">
+                <option value="auto">🤖 자동 판정 (전력 차이 + 리그 결산 보상 기준)</option>
+                <option value="push">🔥 총력전 (승급·상위 결산 보상 목표 — 자원 집중 투입)</option>
+                <option value="save">🛡️ 자원 비축 (잔류 안정권/강적 회피 — 가속·경찰 휘장 아끼기)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Strategic Verdict Banner -->
+          <div id="vsDecisionBanner" class="rounded-xl border p-3.5 text-xs leading-relaxed"></div>
+
+          <!-- Win vs Loss League Settlement Comparison Cards -->
+          <div id="vsOutcomeGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+
         <!-- Generated Text Report Box -->
         <div class="space-y-2 pt-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-semibold text-slate-300">📋 생성된 순수 전력 분석 브리핑 (작전 수칙 제외 · 객관적 지표)</span>
+            <span class="text-xs font-semibold text-slate-300">📋 생성된 전력 & 전략 브리핑 리포트</span>
             <div class="flex items-center gap-2">
               <span id="analysisCharCount" class="text-xs font-mono-num text-slate-400">0 / 3,000자</span>
               <button onclick="copyAnalysisText()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-amber-300 border border-slate-700 transition">
@@ -284,7 +335,7 @@
               </button>
             </div>
           </div>
-          <textarea id="analysisOutputArea" rows="12" readonly placeholder="상대 서버 번호(및 상대 연맹)를 선택하면 전력 비교 리포트가 자동으로 생성됩니다."
+          <textarea id="analysisOutputArea" rows="13" readonly placeholder="상대 서버 번호(및 상대 연맹)를 선택하면 전력 비교 및 리그 전략 리포트가 자동으로 생성됩니다."
             class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed focus:outline-none font-sans"></textarea>
         </div>
       </div>
@@ -420,7 +471,7 @@
     </section>
 
     <!-- =========================================================
-         TAB 4: 우편 공지 (템플릿 + Gemini 영문 번역 + 3,000자 카운터)
+         TAB 4: 우편 공지 (템플릿 + Gemini 영문 번역 + R등급 공지 생성기)
     ========================================================== -->
     <section id="panel-mail" class="hidden space-y-5">
 
@@ -434,10 +485,30 @@
         </button>
       </div>
 
+      <!-- Mail Sub-Navigation Bar (Option A: Unified Mail & R-Rank Generator) -->
+      <div class="glass-card rounded-2xl p-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
+        <div class="grid grid-cols-2 gap-1.5 flex-1">
+          <button type="button" id="mailSubBtn-general" onclick="switchMailSubTab('general')"
+            class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-amber-500 text-slate-950 shadow">
+            <span>✉️</span><span>일반 / 템플릿 우편 &amp; 영문 번역</span>
+          </button>
+          <button type="button" id="mailSubBtn-rrank" onclick="switchMailSubTab('rrank')"
+            class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-300 hover:bg-slate-800/70">
+            <span>🎖️</span><span>연맹 대결(VS) R등급 공지 생성기</span>
+          </button>
+        </div>
+        <span class="hidden md:inline-flex items-center px-3 py-1 text-[11px] text-slate-400">
+          생성 후 영문 번역 에디터로 바로 연동 가능
+        </span>
+      </div>
+
+      <!-- SUB-VIEW 1: 일반 / 템플릿 우편 작성 & 영문 번역 -->
+      <div id="mailSubView-general" class="space-y-5">
+
       <!-- Quick Link Banner to Power Comparison -->
       <div class="rounded-2xl bg-gradient-to-r from-amber-500/15 via-slate-900 to-slate-900 border border-amber-500/30 p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div class="text-xs text-slate-200">
-          <span class="font-bold text-amber-300">💡 SvS · 연맹 대결(VS) · 영광의 전투 전력 비교</span> 데이터가 필요하신가요? 분석 결과를 우편 본문에 바로 불러올 수 있습니다.
+          <span class="font-bold text-amber-300">💡 SvS · 연맹 대결(VS) 리그 승부 판단 · 영광의 전투</span> 분석 결과를 우편 본문에 바로 불러올 수 있습니다.
         </div>
         <button onclick="switchTab('power')" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs whitespace-nowrap transition">
           📊 전력 비교 분석 열기 →
@@ -516,6 +587,248 @@
           </div>
         </div>
       </div>
+      </div><!-- End of #mailSubView-general -->
+
+      <!-- SUB-VIEW 2: 연맹 대결(VS) R등급 공지문구 생성기 -->
+      <div id="mailSubView-rrank" class="hidden space-y-5">
+        <!-- Top Banner & Sample Loader -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center text-indigo-300 text-lg shrink-0">
+              🎖️
+            </div>
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-white">연맹 대결(VS) R등급 공지문구 생성기</h2>
+              <p class="text-xs text-slate-400">주간 운영 옵션(강등 적용/미적용) 선택 및 인게임 우편 전용 공지 자동 작성</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            id="rr_btnLoadSample"
+            class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/40 text-xs font-semibold transition active:scale-[0.98]"
+          >
+            <span>🧪</span>
+            <span>시뮬레이션 샘플 데이터 불러오기</span>
+          </button>
+        </div>
+
+        <!-- Two-Column Workspace -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Left Column: Controls & Score Input (7 cols) -->
+          <div class="lg:col-span-7 space-y-5">
+
+            <!-- Step 1: Weekly Operation Mode -->
+            <div class="glass-card rounded-2xl p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">STEP 1 · 주간 운영 옵션</span>
+                <span id="rr_modeSummaryChip" class="text-[11px] px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30 font-semibold">
+                  패배 시 강등 적용
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="주간 운영 옵션">
+                <!-- Option A: Demotion Applied -->
+                <button
+                  type="button"
+                  data-rr-mode="strict"
+                  class="rr-mode-btn text-left p-4 rounded-xl border-2 transition-all border-amber-500 bg-amber-500/15 shadow-md"
+                >
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="font-bold text-sm text-white">강등 적용 (필승 주간)</span>
+                    <span class="w-4 h-4 rounded-full border-4 border-amber-400 bg-slate-950 rr-mode-dot"></span>
+                  </div>
+                  <p class="text-xs text-slate-300 leading-relaxed">
+                    일일/주간 패배 시 점수 하위 인원 강등 (0점 미접속 제외), 주간 승리 시 전원 1단계 승급
+                  </p>
+                </button>
+
+                <!-- Option B: No Demotion -->
+                <button
+                  type="button"
+                  data-rr-mode="safe"
+                  class="rr-mode-btn text-left p-4 rounded-xl border-2 transition-all border-slate-800 bg-slate-950/60 hover:border-slate-700"
+                >
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="font-bold text-sm text-white">강등 미적용 (안전 / 도전 주간)</span>
+                    <span class="w-4 h-4 rounded-full border-2 border-slate-600 bg-slate-950 rr-mode-dot"></span>
+                  </div>
+                  <p class="text-xs text-slate-400 leading-relaxed">
+                    패배해도 리그 강등이 확정되지 않아 R등급 강등 없음, 주간 승리 시 전원 1단계 승급 유지
+                  </p>
+                </button>
+              </div>
+
+              <!-- Fine-tuning Sub-options -->
+              <div id="rr_strictSubOptions" class="pt-4 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 flex items-center justify-between">
+                  <div>
+                    <label for="rr_demoteCountInput" class="block text-xs font-semibold text-slate-200">강등 하위 인원 수</label>
+                    <span class="text-[11px] text-slate-400">기본 5명 (0점자 제외 후 산정)</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <input
+                      id="rr_demoteCountInput"
+                      type="number"
+                      min="1"
+                      max="30"
+                      value="5"
+                      class="w-16 text-center bg-slate-900 border border-slate-700 rounded-lg py-1.5 text-sm font-mono-num font-bold text-white focus:outline-none focus:border-amber-500"
+                    />
+                    <span class="text-xs text-slate-400">명</span>
+                  </div>
+                </div>
+
+                <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 flex items-center justify-between">
+                  <div>
+                    <span class="block text-xs font-semibold text-slate-200">동점자 처리 기준</span>
+                    <span class="text-[11px] text-slate-400">커트라인 동점 발생 시</span>
+                  </div>
+                  <select
+                    id="rr_tieRuleSelect"
+                    class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-200 focus:outline-none focus:border-amber-500"
+                  >
+                    <option value="exact">정확히 N명만 컷</option>
+                    <option value="include">동점자 전원 포함</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Announcement Stage & Outcome -->
+            <div class="glass-card rounded-2xl p-5 space-y-4">
+              <span class="block text-xs font-bold uppercase tracking-wider text-amber-400">STEP 2 · 공지 시점 및 승패 선택</span>
+
+              <div class="grid grid-cols-3 gap-2 bg-slate-950/80 p-1.5 rounded-xl border border-slate-800">
+                <button type="button" data-rr-stage="start" class="rr-stage-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-bold transition bg-amber-500 text-slate-950 shadow">
+                  주간 시작 공지
+                </button>
+                <button type="button" data-rr-stage="daily" class="rr-stage-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-400 hover:text-slate-200">
+                  일일 대결 결과
+                </button>
+                <button type="button" data-rr-stage="weekly" class="rr-stage-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-400 hover:text-slate-200">
+                  주간 최종 결과
+                </button>
+              </div>
+
+              <!-- Dynamic Stage Details -->
+              <div id="rr_stageDetailControls" class="hidden pt-1 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div id="rr_daySelectorWrap" class="bg-slate-950/70 border border-slate-800 rounded-xl p-3">
+                  <label for="rr_daySelect" class="block text-xs font-semibold text-slate-300 mb-1.5">진행 일차 선택</label>
+                  <select
+                    id="rr_daySelect"
+                    class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs sm:text-sm font-medium text-white focus:outline-none focus:border-amber-500"
+                  >
+                    <option value="1일차 (개조 차량 강화)">1일차 (월 · 개조 차량 강화)</option>
+                    <option value="2일차 (대피소 업그레이드)">2일차 (화 · 대피소 업그레이드)</option>
+                    <option value="3일차 (과학의 시대)">3일차 (수 · 과학의 시대)</option>
+                    <option value="4일차 (영웅 주도권)">4일차 (목 · 영웅 주도권)</option>
+                    <option value="5일차 (종합 성장)">5일차 (금 · 종합 성장)</option>
+                    <option value="6일차 (적 섬멸자)">6일차 (토 · 적 섬멸자)</option>
+                  </select>
+                </div>
+
+                <div id="rr_outcomeSelectorWrap" class="bg-slate-950/70 border border-slate-800 rounded-xl p-3">
+                  <span class="block text-xs font-semibold text-slate-300 mb-1.5">대결 결과</span>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      data-rr-outcome="win"
+                      class="rr-outcome-btn py-2 px-3 rounded-lg text-xs sm:text-sm font-bold border transition border-emerald-500 bg-emerald-500/20 text-emerald-300"
+                    >
+                      승리 (WIN)
+                    </button>
+                    <button
+                      type="button"
+                      data-rr-outcome="loss"
+                      class="rr-outcome-btn py-2 px-3 rounded-lg text-xs sm:text-sm font-bold border transition border-slate-800 bg-slate-900 text-slate-400 hover:border-slate-700"
+                    >
+                      패배 (LOSS)
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Score Input -->
+            <div class="glass-card rounded-2xl p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">STEP 3 · 대결 점수표 입력</span>
+                <span id="rr_scoreRequirementBadge" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 font-medium">
+                  점수 입력 불필요 (주간 시작 공지)
+                </span>
+              </div>
+
+              <div id="rr_scoreDisabledNotice" class="rounded-xl bg-slate-950/70 border border-slate-800/90 p-3.5 text-xs text-slate-300 flex items-start gap-2.5">
+                <span class="text-amber-400 shrink-0">ℹ️</span>
+                <span id="rr_scoreDisabledReason">주간 시작 안내 공지이므로 점수 입력 없이 규칙 안내 문구만 즉시 생성됩니다.</span>
+              </div>
+
+              <div id="rr_scoreInputContainer" class="hidden space-y-2">
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                  <span>형식: <code class="text-slate-300">닉네임 점수</code>, <code class="text-slate-300">닉네임, 점수</code> 또는 엑셀/순위표 붙여넣기</span>
+                  <button type="button" id="rr_btnClearScore" class="text-slate-400 hover:text-rose-400 underline">입력 지우기</button>
+                </div>
+                <textarea
+                  id="rr_scoreTextarea"
+                  rows="7"
+                  placeholder="예시:&#10;별빛기사 4,820,000&#10;강철심장 3,150,000&#10;새벽바람 1,240,000&#10;잠수유저 0"
+                  class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-500 focus:outline-none p-3.5 text-xs sm:text-sm text-slate-100 placeholder-slate-600 leading-relaxed"
+                ></textarea>
+                <div id="rr_parseStatusLine" class="text-xs text-slate-400 flex flex-wrap items-center justify-between gap-2">
+                  <span>인식된 인원: 0명 (0점 미접속 제외: 0명)</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Ready-to-Copy Announcement Output (5 cols) -->
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <div class="glass-card rounded-2xl p-5 border border-amber-500/30 space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-3.5">
+                <div>
+                  <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <span>생성된 우편 공지문구</span>
+                    <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">공지문구 전용</span>
+                  </h3>
+                  <p class="text-xs text-slate-400 mt-0.5">부가 설명 없이 인게임 우편에 바로 붙여넣을 수 있습니다.</p>
+                </div>
+                <span id="rr_charCountBadge" class="text-xs font-mono-num font-semibold text-slate-300 bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800">
+                  현재 글자 수: 0자
+                </span>
+              </div>
+
+              <textarea
+                id="rr_outputAnnouncement"
+                rows="16"
+                readonly
+                class="w-full rounded-xl bg-slate-950 border border-slate-800 p-4 text-xs sm:text-sm text-slate-100 leading-relaxed focus:outline-none resize-y"
+              ></textarea>
+
+              <div class="space-y-2.5">
+                <button
+                  type="button"
+                  id="rr_btnCopyOutput"
+                  class="w-full py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-[0.99] text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2"
+                >
+                  <span id="rr_copyBtnIcon">📋</span>
+                  <span id="rr_copyBtnText">공지문구 복사</span>
+                </button>
+
+                <button
+                  type="button"
+                  id="rr_btnSendToMail"
+                  class="w-full py-2.5 px-4 rounded-xl bg-indigo-600/25 hover:bg-indigo-600/35 active:scale-[0.99] text-indigo-200 border border-indigo-500/40 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2"
+                >
+                  <span>🌐</span>
+                  <span>영문 번역 우편으로 보내기</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- End of #mailSubView-rrank -->
+
     </section>
 
   </main>
@@ -534,12 +847,14 @@
     let uploadedImages = { canyon: [], arena: [] };
     let arenaMembers = [];
 
+    // 4-Week VS League Record State: 'W' | 'L' | 'P' (Pending/Current)
+    let vsWeeklyRecord = ['L', 'W', 'W', 'P'];
+
     // Latest active Gemini Flash models (with auto-discovery fallback)
     const GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash'];
     let discoveredFlashModel = null;
 
     window.addEventListener('DOMContentLoaded', () => {
-      // Initialize Gemini API Key UI state
       refreshApiKeyUI();
 
       // Load power analyzer config
@@ -549,6 +864,10 @@
       if (savedServer) document.getElementById('myServerInput').value = savedServer;
       if (savedTag) document.getElementById('myTagInput').value = savedTag;
       if (savedLang) document.getElementById('analysisLangSelect').value = savedLang;
+
+      // Load VS league state
+      loadVsLeagueState();
+      renderVsWeekButtons();
 
       renderCustomTemplates();
       drawEmptyArenaCanvas();
@@ -613,7 +932,6 @@
       const unsetBadge = document.getElementById('apiUnsetBadge');
       const missingBanners = document.querySelectorAll('.api-missing-banner');
 
-      // Toggle contextual missing banners in AI tabs
       missingBanners.forEach(b => b.classList.toggle('hidden', Boolean(key)));
 
       if (key && !isEditing) {
@@ -711,7 +1029,6 @@
         .map(m => m.name.replace(/^models\//, ''))
         .filter(name => /flash/i.test(name) && !/(embedding|tts|image|audio|live)/i.test(name));
 
-      // Prefer newest flash version
       models.sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
       return models[0] || null;
     }
@@ -745,6 +1062,172 @@
       localStorage.setItem('viva_my_server', document.getElementById('myServerInput').value.trim() || '396');
       localStorage.setItem('viva_my_tag', document.getElementById('myTagInput').value.trim() || 'ViVa');
       localStorage.setItem('viva_analysis_lang', document.getElementById('analysisLangSelect').value);
+    }
+
+    // =========================================================
+    // VS 4-WEEK LEAGUE STATE & REWARD DATA
+    // =========================================================
+    const VS_LEAGUE_TIERS = {
+      diamond: {
+        nameKo: '다이아몬드 리그',
+        nameEn: 'Diamond League',
+        promoteKo: '최상위 티어 유지 / 명예의 전당권 (1~3위)',
+        promoteEn: 'Top-tier Diamond Elite contention (Rank 1–3)',
+        relegateKo: '골드 리그 강등 (13~16위)',
+        relegateEn: 'Relegation to Gold League (Rank 13–16)',
+        rewards: {
+          rank1: '경찰 휘장 약 20,000개 + 연구 가속 약 300시간',
+          rank2_3: '경찰 휘장 약 17,500개 + 가속 약 280시간',
+          rank4_8: '경찰 휘장 약 11,000~14,000개 + 가속 약 250시간',
+          rank9_16: '경찰 휘장 약 7,000~9,500개 + 가속 약 220시간'
+        },
+        rewardsEn: {
+          rank1: '~20,000 Police Badges + ~300h Speedups',
+          rank2_3: '~17,500 Police Badges + ~280h Speedups',
+          rank4_8: '~11,000–14,000 Police Badges + ~250h Speedups',
+          rank9_16: '~7,000–9,500 Police Badges + ~220h Speedups'
+        }
+      },
+      gold: {
+        nameKo: '골드 리그',
+        nameEn: 'Gold League',
+        promoteKo: '다이아몬드 리그 승급 (1~3위)',
+        promoteEn: 'Promotion to Diamond League (Rank 1–3)',
+        relegateKo: '실버 리그 강등 (13~16위)',
+        relegateEn: 'Relegation to Silver League (Rank 13–16)',
+        rewards: {
+          rank1: '다이아 승급 + 골드 1위 결산 경찰 휘장·가속 패키지',
+          rank2_3: '다이아 승급 + 골드 2~3위 결산 경찰 휘장·가속 패키지',
+          rank4_8: '골드 잔류 + 4~8위 중상위 결산 보상',
+          rank9_16: '9~12위 잔류 / 13~16위 강등 및 하위 결산 보상'
+        },
+        rewardsEn: {
+          rank1: 'Diamond Promotion + Gold Rank 1 Police Badges & Speedups',
+          rank2_3: 'Diamond Promotion + Gold Rank 2–3 Police Badges & Speedups',
+          rank4_8: 'Gold Stay + Rank 4–8 Mid-Upper Settlement Rewards',
+          rank9_16: 'Rank 9–12 Stay / Rank 13–16 Relegation & Lower Rewards'
+        }
+      },
+      silver: {
+        nameKo: '실버 리그',
+        nameEn: 'Silver League',
+        promoteKo: '골드 리그 승급 (1~3위)',
+        promoteEn: 'Promotion to Gold League (Rank 1–3)',
+        relegateKo: '최하위 티어 (강등 없음)',
+        relegateEn: 'Base Tier (No Relegation)',
+        rewards: {
+          rank1: '골드 승급 + 실버 1위 결산 경찰 휘장·가속 패키지',
+          rank2_3: '골드 승급 + 실버 2~3위 결산 경찰 휘장·가속 패키지',
+          rank4_8: '실버 4~8위 중상위 결산 보상',
+          rank9_16: '실버 9~16위 기본 결산 보상'
+        },
+        rewardsEn: {
+          rank1: 'Gold Promotion + Silver Rank 1 Police Badges & Speedups',
+          rank2_3: 'Gold Promotion + Silver Rank 2–3 Police Badges & Speedups',
+          rank4_8: 'Silver Rank 4–8 Mid-Upper Settlement Rewards',
+          rank9_16: 'Silver Rank 9–16 Base Settlement Rewards'
+        }
+      }
+    };
+
+    function loadVsLeagueState() {
+      try {
+        const savedRec = JSON.parse(localStorage.getItem('viva_vs_weekly_record') || 'null');
+        if (Array.isArray(savedRec) && savedRec.length === 4) {
+          vsWeeklyRecord = savedRec;
+        }
+        const savedTier = localStorage.getItem('viva_vs_league_tier');
+        if (savedTier && VS_LEAGUE_TIERS[savedTier]) {
+          document.getElementById('vsLeagueTierSelect').value = savedTier;
+        }
+        const savedStance = localStorage.getItem('viva_vs_stance');
+        if (savedStance) {
+          document.getElementById('vsStrategyStanceSelect').value = savedStance;
+        }
+      } catch (_) {}
+    }
+
+    function saveVsLeagueState() {
+      localStorage.setItem('viva_vs_weekly_record', JSON.stringify(vsWeeklyRecord));
+      localStorage.setItem('viva_vs_league_tier', document.getElementById('vsLeagueTierSelect').value);
+      localStorage.setItem('viva_vs_stance', document.getElementById('vsStrategyStanceSelect').value);
+    }
+
+    function cycleVsWeek(idx) {
+      const order = ['P', 'W', 'L'];
+      const cur = vsWeeklyRecord[idx] || 'P';
+      const next = order[(order.indexOf(cur) + 1) % order.length];
+      vsWeeklyRecord[idx] = next;
+      saveVsLeagueState();
+      renderVsWeekButtons();
+      runPowerAnalysis();
+    }
+
+    function renderVsWeekButtons() {
+      let wins = 0;
+      let losses = 0;
+      let pending = 0;
+
+      vsWeeklyRecord.forEach((state, idx) => {
+        const btn = document.getElementById(`vs-week-btn-${idx}`);
+        if (!btn) return;
+        if (state === 'W') {
+          wins++;
+          btn.className = 'py-2 px-2 rounded-lg border border-emerald-500/50 bg-emerald-500/15 text-emerald-300 text-xs font-bold transition';
+          btn.textContent = `${idx + 1}주차: 승리 (W)`;
+        } else if (state === 'L') {
+          losses++;
+          btn.className = 'py-2 px-2 rounded-lg border border-rose-500/50 bg-rose-500/15 text-rose-300 text-xs font-bold transition';
+          btn.textContent = `${idx + 1}주차: 패배 (L)`;
+        } else {
+          pending++;
+          btn.className = 'py-2 px-2 rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-300 text-xs font-bold transition';
+          btn.textContent = `${idx + 1}주차: 진행/예정`;
+        }
+      });
+
+      const currentWeekNum = Math.min(4, wins + losses + 1);
+      const badge = document.getElementById('vsRecordSummaryBadge');
+      if (badge) {
+        badge.textContent = pending > 0
+          ? `현재 ${wins}승 ${losses}패 (${currentWeekNum}주차 기준)`
+          : `4주 최종 ${wins}승 ${losses}패`;
+      }
+    }
+
+    function getLeagueProjection(wins, losses) {
+      // Based on 16-alliance Swiss-style 4-week bracket distribution:
+      // 4W0L (1 team: #1)
+      // 3W1L (4 teams: #2-#5)
+      // 2W2L (6 teams: #6-#11)
+      // 1W3L (4 teams: #12-#15)
+      // 0W4L (1 team: #16)
+      const totalPlayed = wins + losses;
+      const rem = Math.max(0, 4 - totalPlayed);
+      const bestW = wins + rem;
+      const bestL = losses;
+      const worstW = wins;
+      const worstL = losses + rem;
+
+      function mapRecordToBracket(w, l) {
+        if (w >= 4) return { rankRange: '1위 확정권', bracketKey: 'rank1', statusKo: '우승 및 상위 리그 승급 확정', statusEn: 'Champion & Promotion Secured' };
+        if (w === 3) return { rankRange: '2위 ~ 5위', bracketKey: 'rank2_3', statusKo: '상위 리그 승급권(1~3위) 도전 & 2~3위/4~8위 보상', statusEn: 'Promotion Contention (Top 3) & Rank 2–3 / 4–8 Rewards' };
+        if (w === 2) return { rankRange: '6위 ~ 11위', bracketKey: 'rank4_8', statusKo: '현 리그 잔류 확정(강등 면제) & 4~8위 / 9~16위 경계', statusEn: 'League Stay Secured (No Relegation) & Rank 4–8 / 9–16 Borderline' };
+        if (w === 1) return { rankRange: '12위 ~ 15위', bracketKey: 'rank9_16', statusKo: '강등 위험권 (13~16위 강등 주의)', statusEn: 'Relegation Danger Zone (Rank 13–16 Relegated)' };
+        return { rankRange: '16위', bracketKey: 'rank9_16', statusKo: '최하위 강등권', statusEn: 'Bottom Relegation Zone' };
+      }
+
+      return {
+        wins,
+        losses,
+        rem,
+        bestW,
+        bestL,
+        worstW,
+        worstL,
+        winCase: mapRecordToBracket(bestW, bestL),
+        lossCase: mapRecordToBracket(worstW, worstL)
+      };
     }
 
     // =========================================================
@@ -877,6 +1360,9 @@
       const btnWrap = document.getElementById('analyzeBtnWrap');
       const atkBtn = document.getElementById('pos-btn-atk');
       const defBtn = document.getElementById('pos-btn-def');
+      const vsLeaguePanel = document.getElementById('vsLeaguePanel');
+
+      vsLeaguePanel.classList.toggle('hidden', mode !== 'vs');
 
       if (mode === 'svs') {
         posWrap.classList.remove('hidden');
@@ -949,7 +1435,7 @@
     }
 
     // =========================================================
-    // CORE POWER ANALYSIS ENGINE (PURE POWER INTEL ONLY)
+    // CORE POWER ANALYSIS ENGINE
     // =========================================================
     function runPowerAnalysis() {
       if (!rankingsData || !rankingsData.servers) return;
@@ -1167,7 +1653,7 @@
       setAnalysisOutput(subject, enText, koText, lang);
     }
 
-    // 2) Alliance Duel (VS) 1:1 Power Analysis
+    // 2) Alliance Duel (VS) 1:1 Power + 4-Week League Decision Simulator
     function analyzeVS(mySrv, oppSrv, myA, oppA, lang) {
       const powerDiff = myA.powerRaw - oppA.powerRaw;
       const powerPct = oppA.powerRaw > 0 ? (powerDiff / oppA.powerRaw) * 100 : 0;
@@ -1208,32 +1694,125 @@
         }
       ]);
 
-      let diagEn = '';
-      let diagKo = '';
-      if (powerPct >= 8) {
-        diagEn = `[${myA.tag}] holds a solid ${formatSignedPct(powerPct)} total power advantage and ${memberDiff >= 0 ? `+${memberDiff} more active members` : `${memberDiff} members`}. Consistent daily VS chest progression gives [${myA.tag}] a strong edge across the week.`;
-        diagKo = `[${myA.tag}]가 연맹 총전투력에서 ${formatSignedPct(powerPct)} 앞서며, 가용 인원도 ${memberDiff >= 0 ? `+${memberDiff}명 우위` : `${memberDiff}명 차이`}입니다. 주간 일일 상자 포인트 누적 싸움에서 유리한 체급입니다.`;
-      } else if (powerPct <= -8) {
-        diagEn = `[${oppA.tag}] leads in total power by ${Math.abs(powerPct).toFixed(1)}% (Avg ${formatPower(oppAvg)}/member vs ${formatPower(myAvg)}/member). Matching their daily VS point pace will depend on active roster participation (${myA.members} vs ${oppA.members}).`;
-        diagKo = `상대 [${oppA.tag}]가 연맹 총전투력에서 ${Math.abs(powerPct).toFixed(1)}% 앞서 있습니다(1인당 평균 ${formatPower(oppAvg)} vs ${formatPower(myAvg)}). 가용 인원(${myA.members}명 vs ${oppA.members}명)의 일일 참여 밀도가 핵심 변수입니다.`;
+      // League Record & Settlement Reward Simulation
+      const tierKey = document.getElementById('vsLeagueTierSelect').value || 'diamond';
+      const tierInfo = VS_LEAGUE_TIERS[tierKey] || VS_LEAGUE_TIERS.diamond;
+      const stance = document.getElementById('vsStrategyStanceSelect').value || 'auto';
+
+      const wins = vsWeeklyRecord.filter(s => s === 'W').length;
+      const losses = vsWeeklyRecord.filter(s => s === 'L').length;
+      const patternKo = vsWeeklyRecord.map(s => s === 'W' ? '승' : s === 'L' ? '패' : '예정').join(' · ');
+      const patternEn = vsWeeklyRecord.map(s => s === 'W' ? 'W' : s === 'L' ? 'L' : 'TBD').join(' - ');
+      const proj = getLeagueProjection(wins, losses);
+
+      const winRewardDescKo = tierInfo.rewards[proj.winCase.bracketKey];
+      const lossRewardDescKo = tierInfo.rewards[proj.lossCase.bracketKey];
+      const winRewardDescEn = tierInfo.rewardsEn[proj.winCase.bracketKey];
+      const lossRewardDescEn = tierInfo.rewardsEn[proj.lossCase.bracketKey];
+
+      // Determine recommended stance ('push' vs 'save')
+      let effectiveStance = stance;
+      let autoReasonKo = '';
+      let autoReasonEn = '';
+
+      if (stance === 'auto') {
+        if (wins >= 3 && losses === 0 && powerPct <= -15) {
+          effectiveStance = 'save';
+          autoReasonKo = `이미 ${wins}승 무패로 승급·최상위 결산 보상권이 확보된 상태에서 상대 [${oppA.tag}]가 +${Math.abs(powerPct).toFixed(1)}% 강적이므로, 무리한 출혈 대신 가속·경찰 휘장을 비축하는 것이 유리합니다.`;
+          autoReasonEn = `With ${wins}W 0L already securing promotion/top rewards against a +${Math.abs(powerPct).toFixed(1)}% stronger opponent [${oppA.tag}], conserving speedups and Police Badges is optimal.`;
+        } else if (wins === 2 && losses === 1 && powerPct <= -18) {
+          effectiveStance = 'save';
+          autoReasonKo = `현재 2승 1패로 패배하더라도(2승 2패) 현 리그 잔류가 확정되는 안전권인 반면, 상대 [${oppA.tag}]의 총전투력이 +${Math.abs(powerPct).toFixed(1)}% 앞서 출혈이 큰 매치업입니다. 승부 여부를 신중히 저울질하거나 자원 비축을 권장합니다.`;
+          autoReasonEn = `At 2W 1L, league stay is already safe even with a loss (2W 2L), while [${oppA.tag}] holds a +${Math.abs(powerPct).toFixed(1)}% power lead. Conserving resources unless opponent shows low activity is recommended.`;
+        } else if (wins === 1 && losses === 2) {
+          effectiveStance = 'push';
+          autoReasonKo = `현재 1승 2패로 패배 시 1승 3패(12~15위 강등 위험권)에 빠지므로, 현 리그 잔류 및 경찰 휘장 결산 보상을 지키기 위해 금주 총력 승리가 필수적입니다.`;
+          autoReasonEn = `At 1W 2L, a loss drops the alliance into 1W 3L (Rank 12–15 relegation danger). Pushing for a win this week is critical to avoid relegation.`;
+        } else if (wins === 2 && losses === 1) {
+          effectiveStance = 'push';
+          autoReasonKo = `현재 2승 1패 상태에서 승리 시 3승 1패(2~5위권)로 상위 리그 승급 도전과 대폭 상향된 결산 보상을 노릴 수 있고, 상대 [${oppA.tag}]와의 전력 차(${formatSignedPct(powerPct)})도 승부해 볼 만한 구간입니다.`;
+          autoReasonEn = `At 2W 1L, winning reaches 3W 1L (Rank 2–5) for promotion contention and a major Police Badge reward jump, with a contestable power gap (${formatSignedPct(powerPct)}) against [${oppA.tag}].`;
+        } else if (powerPct >= -8) {
+          effectiveStance = 'push';
+          autoReasonKo = `상대 [${oppA.tag}]와의 전력 비교(${formatSignedPct(powerPct)})상 충분히 승리를 노릴 수 있는 대진이며, 주간 승리 보상(경찰 휘장 1,500개·주황 조각 6개·다이아 1,000개) 및 상위 결산 구간 확보 가치가 큽니다.`;
+          autoReasonEn = `Against [${oppA.tag}] (${formatSignedPct(powerPct)}), [${myA.tag}] has strong win potential to capture weekly victory rewards (1,500 Police Badges, 6 Orange Frags, 1,000 Diamonds) and climb the league table.`;
+        } else {
+          effectiveStance = 'save';
+          autoReasonKo = `상대 [${oppA.tag}]의 전력 우위(+${Math.abs(powerPct).toFixed(1)}%)가 커 무리한 자원 소모 시 효율이 떨어지므로, 개인 상자 목표만 달성하며 자원을 비축하는 전략이 유리합니다.`;
+          autoReasonEn = `Due to [${oppA.tag}]'s +${Math.abs(powerPct).toFixed(1)}% power advantage, focusing on personal chest milestones while saving resources for favorable matchups is recommended.`;
+        }
+      } else if (stance === 'push') {
+        autoReasonKo = `간부진 전략 설정: 이번 주는 리그 승급 및 상위 결산 보상 확보를 위해 자원(가속·경찰 휘장)을 집중 투입하는 총력전 주간입니다.`;
+        autoReasonEn = `Officer Directive: Full-push week to secure league promotion and higher settlement rewards.`;
       } else {
-        diagEn = `Close 1:1 matchup (${formatSignedPct(powerPct)} total power gap). ${memberDiff > 0 ? `[${myA.tag}]'s +${memberDiff} roster headcount advantage` : memberDiff < 0 ? `[${oppA.tag}]'s +${Math.abs(memberDiff)} roster headcount` : 'Equal roster size'} and individual power density (${formatPower(myAvg)} vs ${formatPower(oppAvg)}) make daily point consistency decisive.`;
-        diagKo = `총전투력 격차 ${formatSignedPct(powerPct)}의 팽팽한 1:1 대진입니다. ${memberDiff > 0 ? `[${myA.tag}]의 가용 인원 +${memberDiff}명 우위` : memberDiff < 0 ? `상대 [${oppA.tag}]의 가용 인원 +${Math.abs(memberDiff)}명 우위` : '동일한 인원수'}와 1인당 평균 전투력(${formatPower(myAvg)} vs ${formatPower(oppAvg)})을 감안할 때 일일 포인트 누락 여부가 승부를 가릅니다.`;
+        autoReasonKo = `간부진 전략 설정: 이번 주는 무리한 경쟁을 피하고 개인 보상 상자 위주로 운영하며 다음 주/다음 시즌을 위해 가속·경찰 휘장을 비축합니다.`;
+        autoReasonEn = `Officer Directive: Resource-conservation week — secure personal chests while saving speedups and Police Badges.`;
       }
 
-      const subject = `[${myA.tag}] Alliance Duel (VS) Intel vs [${oppA.tag}] (S${oppSrv})`;
+      const isPush = effectiveStance === 'push';
+      const bannerEl = document.getElementById('vsDecisionBanner');
+      bannerEl.className = isPush
+        ? 'rounded-xl border border-emerald-500/40 bg-emerald-950/35 p-3.5 text-xs leading-relaxed text-emerald-100'
+        : 'rounded-xl border border-amber-500/40 bg-amber-950/35 p-3.5 text-xs leading-relaxed text-amber-100';
 
-      const enText = `[Alliance Duel (VS) 1:1 Power Analysis: [${myA.tag}] vs [${oppA.tag}]]
-- Total Alliance Power: [${myA.tag}] (S${mySrv} #${myA.rank}) ${myA.powerStr} vs [${oppA.tag}] (S${oppSrv} #${oppA.rank}) ${oppA.powerStr} → ${formatSignedPct(powerPct)} (${formatSignedPower(powerDiff)})
-- Active Roster: [${myA.tag}] ${myA.members}/${myA.maxMembers || 100} vs [${oppA.tag}] ${oppA.members}/${oppA.maxMembers || 100} (${memberDiff >= 0 ? `+${memberDiff}` : memberDiff} members)
-- Avg Power / Member: [${myA.tag}] ${formatPower(myAvg)} vs [${oppA.tag}] ${formatPower(oppAvg)} (${formatSignedPct(avgPct)})
-- Matchup Assessment: ${diagEn}`;
+      bannerEl.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+          <span class="font-extrabold text-sm ${isPush ? 'text-emerald-300' : 'text-amber-300'}">
+            ${isPush ? '🔥 금주 전략 권고: 총력전 (승리 목표 추진)' : '🛡️ 금주 전략 권고: 자원 비축 (무리한 출혈 자제)'}
+          </span>
+          <span class="text-[11px] font-mono-num px-2 py-0.5 rounded bg-black/30">
+            ${tierInfo.nameKo} · 전적 [${patternKo}] · 상대 전력차 ${formatSignedPct(powerPct)}
+          </span>
+        </div>
+        <p>${autoReasonKo}</p>
+      `;
 
-      const koText = `[연맹 대결(VS) 1:1 전력 비교 분석: [${myA.tag}] vs ${oppSrv}서버 [${oppA.tag}]]
-- 연맹 총전투력: [${myA.tag}] (${mySrv}서버 ${myA.rank}위) ${myA.powerStr} vs [${oppA.tag}] (${oppSrv}서버 ${oppA.rank}위) ${oppA.powerStr} → ${formatSignedPct(powerPct)} (${formatSignedPower(powerDiff)})
-- 가용 인원수: [${myA.tag}] ${myA.members}/${myA.maxMembers || 100}명 vs [${oppA.tag}] ${oppA.members}/${oppA.maxMembers || 100}명 (${memberDiff >= 0 ? `+${memberDiff}명` : `${memberDiff}명`})
-- 1인당 평균 전투력: [${myA.tag}] ${formatPower(myAvg)} vs [${oppA.tag}] ${formatPower(oppAvg)} (${formatSignedPct(avgPct)})
-- 전력 진단: ${diagKo}`;
+      document.getElementById('vsOutcomeGrid').innerHTML = `
+        <div class="bg-slate-900/95 border border-emerald-500/30 rounded-xl p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-emerald-300">✅ 이번 주 승리 시 (${proj.bestW}승 ${proj.bestL}패)</span>
+            <span class="text-[11px] font-mono-num px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">예상 ${proj.winCase.rankRange}</span>
+          </div>
+          <div class="text-xs text-slate-200 font-semibold">${proj.winCase.statusKo}</div>
+          <div class="text-[11px] text-slate-400">• 주간 승리 보상: <span class="text-slate-200">경찰 휘장 1,500개 · 주황 영웅 조각 6개 · 다이아 1,000개</span></div>
+          <div class="text-[11px] text-slate-400">• 리그 결산 예상: <span class="text-emerald-300">${winRewardDescKo}</span></div>
+        </div>
+
+        <div class="bg-slate-900/95 border border-rose-500/30 rounded-xl p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-rose-300">❌ 이번 주 패배 시 (${proj.worstW}승 ${proj.worstL}패)</span>
+            <span class="text-[11px] font-mono-num px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">예상 ${proj.lossCase.rankRange}</span>
+          </div>
+          <div class="text-xs text-slate-200 font-semibold">${proj.lossCase.statusKo}</div>
+          <div class="text-[11px] text-slate-400">• 주간 패배 보상: <span class="text-slate-200">경찰 휘장 1,000개 (승리 대비 -500개)</span></div>
+          <div class="text-[11px] text-slate-400">• 리그 결산 예상: <span class="text-amber-300">${lossRewardDescKo}</span></div>
+        </div>
+      `;
+
+      const stanceLabelEn = isPush ? 'FULL PUSH (Target Victory)' : 'CONSERVE RESOURCES (Personal Chests Focus)';
+      const stanceLabelKo = isPush ? '총력전 (금주 승리 목표)' : '자원 비축 (개인 보상 위주 · 출혈 자제)';
+
+      const subject = isPush
+        ? `[${myA.tag}] VS League Push vs [${oppA.tag}] (S${oppSrv}) — ${tierInfo.nameEn}`
+        : `[${myA.tag}] VS Resource Save Plan vs [${oppA.tag}] (S${oppSrv})`;
+
+      const enText = `[Alliance Duel (VS) Power & League Decision Briefing: [${myA.tag}] vs [${oppA.tag}]]
+- Opponent Intel: [${oppA.tag}] (S${oppSrv} #${oppA.rank}) ${oppA.powerStr} vs [${myA.tag}] (S${mySrv} #${myA.rank}) ${myA.powerStr} → ${formatSignedPct(powerPct)} (${formatSignedPower(powerDiff)})
+- Active Roster & Avg Power: [${myA.tag}] ${myA.members}/${myA.maxMembers || 100} (Avg ${formatPower(myAvg)}) vs [${oppA.tag}] ${oppA.members}/${oppA.maxMembers || 100} (Avg ${formatPower(oppAvg)})
+- League Standing (${tierInfo.nameEn}): Record [${patternEn}] (${wins}W ${losses}L)
+  • If Win (${proj.bestW}W ${proj.bestL}L → Est. ${proj.winCase.rankRange}): ${proj.winCase.statusEn} | Settlement: ${winRewardDescEn}
+  • If Loss (${proj.worstW}W ${proj.worstL}L → Est. ${proj.lossCase.rankRange}): ${proj.lossCase.statusEn} | Settlement: ${lossRewardDescEn}
+- Weekly Alliance Directive: ${stanceLabelEn}
+  → ${autoReasonEn}`;
+
+      const koText = `[연맹 대결(VS) 전력 비교 및 리그 승부 결정 브리핑: [${myA.tag}] vs ${oppSrv}서버 [${oppA.tag}]]
+- 상대 연맹 전력: [${myA.tag}] (${mySrv}서버 ${myA.rank}위) ${myA.powerStr} vs [${oppA.tag}] (${oppSrv}서버 ${oppA.rank}위) ${oppA.powerStr} → ${formatSignedPct(powerPct)} (${formatSignedPower(powerDiff)})
+- 가용 인원 & 1인 평균: [${myA.tag}] ${myA.members}/${myA.maxMembers || 100}명 (평균 ${formatPower(myAvg)}) vs [${oppA.tag}] ${oppA.members}/${oppA.maxMembers || 100}명 (평균 ${formatPower(oppAvg)})
+- 리그 현황 (${tierInfo.nameKo}): 주차별 전적 [${patternKo}] (${wins}승 ${losses}패)
+  • 이번 주 승리 시 (${proj.bestW}승 ${proj.bestL}패 → 예상 ${proj.winCase.rankRange}): ${proj.winCase.statusKo} (주간 보상 경찰 휘장 1,500개·주황 조각 6개·다이아 1,000개 + 결산: ${winRewardDescKo})
+  • 이번 주 패배 시 (${proj.worstW}승 ${proj.worstL}패 → 예상 ${proj.lossCase.rankRange}): ${proj.lossCase.statusKo} (주간 보상 경찰 휘장 1,000개 + 결산: ${lossRewardDescKo})
+- 금주 연맹 운영 방침: ${stanceLabelKo}
+  → ${autoReasonKo}`;
 
       setAnalysisOutput(subject, enText, koText, lang);
     }
@@ -1512,7 +2091,6 @@
         }
       }
 
-      // Auto-discover active Flash model from /v1beta/models if all presets failed
       try {
         const autoModel = await discoverBestFlashModel(apiKey);
         if (autoModel && !candidates.includes(autoModel)) {
@@ -1692,11 +2270,9 @@ Rules:
       canvas.width = 1040;
       canvas.height = headerH + colHeaderH + half * rowH + pad;
 
-      // Background
       ctx.fillStyle = '#0b0f19';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Title Banner
       const grad = ctx.createLinearGradient(0, 0, canvas.width, 0);
       grad.addColorStop(0, '#1e293b');
       grad.addColorStop(0.5, '#0f172a');
@@ -1719,13 +2295,11 @@ Rules:
       ctx.textAlign = 'right';
       ctx.fillText(`Server 396 · 기준일: ${dateStr} · 총 ${list.length}명`, canvas.width - pad - 18, 50);
 
-      // Two columns layout
       const colW = (canvas.width - pad * 3) / 2;
       [0, 1].forEach(colIdx => {
         const x0 = pad + colIdx * (colW + pad);
         const y0 = headerH;
 
-        // Column header
         ctx.fillStyle = '#1e293b';
         ctx.fillRect(x0, y0, colW, colHeaderH);
         ctx.fillStyle = '#e2e8f0';
@@ -1804,7 +2378,7 @@ Rules:
       },
       vs: {
         subject: '[ViVa] Alliance Duel (VS) Weekly Focus',
-        ko: `안녕하세요, ViVa 연맹원 여러분.\n이번 주 연맹 대결(VS) 안내입니다.\n\n- 1~5일차: 해당 요일 테마에 맞춰 가속 및 배지를 소모하고 개인 보상 상자를 모두 확보해 주세요.\n- 6일차(적 처치): 오프라인 시 보호막을 반드시 유지해 주세요.`
+        ko: `안녕하세요, ViVa 연맹원 여러분.\n이번 주 연맹 대결(VS) 안내입니다.\n\n- 1~5일차: 해당 요일 테마에 맞춰 가속 및 경찰 휘장을 소모하고 개인 보상 상자를 모두 확보해 주세요.\n- 6일차(적 섬멸자): 오프라인 시 보호막을 반드시 유지해 주세요.`
       },
       glory: {
         subject: '[ViVa] Glory War Schedule & Assembly',
@@ -1884,7 +2458,7 @@ Rules:
 
       try {
         const prompt = `Translate the following Korean alliance notice for the mobile strategy game "Last Z: Survival Shooter" into natural, concise, military/tactical English suitable for global alliance members.
-Preserve exact game terms (e.g., SvS, VS, Glory War, Warlord Missile, AC1, Peace Shield, Rally, R4/R5, Server Time, Canyon Clash) and keep formatting clean.
+Preserve exact game terms (e.g., SvS, VS, Glory War, Warlord Missile, AC1, Peace Shield, Rally, R4/R5, Server Time, Canyon Clash, Police Badges) and keep formatting clean.
 Return JSON strictly: {"english": "..."}
 
 Korean text:
@@ -1935,6 +2509,459 @@ ${ko}`;
       navigator.clipboard.writeText(el.value);
       showToast('📋 클립보드에 복사되었습니다.');
     }
+
+    // =========================================================
+    // TAB 4 SUB-MODULE: ALLIANCE DUEL (VS) R-RANK NOTICE GENERATOR
+    // =========================================================
+    function switchMailSubTab(subName) {
+      const isGeneral = subName === 'general';
+      document.getElementById('mailSubView-general').classList.toggle('hidden', !isGeneral);
+      document.getElementById('mailSubView-rrank').classList.toggle('hidden', isGeneral);
+
+      const btnGen = document.getElementById('mailSubBtn-general');
+      const btnRrk = document.getElementById('mailSubBtn-rrank');
+
+      if (isGeneral) {
+        btnGen.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-amber-500 text-slate-950 shadow';
+        btnRrk.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-300 hover:bg-slate-800/70';
+      } else {
+        btnGen.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-300 hover:bg-slate-800/70';
+        btnRrk.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-amber-500 text-slate-950 shadow';
+      }
+    }
+
+    (() => {
+      const rrState = {
+        mode: 'strict',     // 'strict' | 'safe'
+        stage: 'start',     // 'start' | 'daily' | 'weekly'
+        outcome: 'win',     // 'win' | 'loss'
+        dayLabel: '1일차 (개조 차량 강화)',
+        demoteCount: 5,
+        tieRule: 'exact',   // 'exact' | 'include'
+        rawScores: ''
+      };
+
+      const RR_SAMPLE_DATA = [
+        '불꽃군주	18,450,000',
+        '백야의기사	16,920,000',
+        '그림자사냥꾼	14,300,000',
+        '강철방패	12,110,000',
+        '붉은여우	9,840,000',
+        '새벽바람	7,520,000',
+        '푸른늑대	5,410,000',
+        '달빛수호자	3,890,000',
+        '별빛산책	2,640,000',
+        '모래폭풍	1,950,000',
+        '고요한호수	1,420,000',
+        '작은불씨	1,420,000',
+        '초원길손	980,000',
+        '미접속자A	0',
+        '장기휴면B	0'
+      ].join('\n');
+
+      const modeBtns = document.querySelectorAll('.rr-mode-btn');
+      const stageBtns = document.querySelectorAll('.rr-stage-btn');
+      const outcomeBtns = document.querySelectorAll('.rr-outcome-btn');
+      const modeSummaryChip = document.getElementById('rr_modeSummaryChip');
+      const strictSubOptions = document.getElementById('rr_strictSubOptions');
+      const demoteCountInput = document.getElementById('rr_demoteCountInput');
+      const tieRuleSelect = document.getElementById('rr_tieRuleSelect');
+      const stageDetailControls = document.getElementById('rr_stageDetailControls');
+      const daySelectorWrap = document.getElementById('rr_daySelectorWrap');
+      const outcomeSelectorWrap = document.getElementById('rr_outcomeSelectorWrap');
+      const daySelect = document.getElementById('rr_daySelect');
+      const scoreRequirementBadge = document.getElementById('rr_scoreRequirementBadge');
+      const scoreDisabledNotice = document.getElementById('rr_scoreDisabledNotice');
+      const scoreDisabledReason = document.getElementById('rr_scoreDisabledReason');
+      const scoreInputContainer = document.getElementById('rr_scoreInputContainer');
+      const scoreTextarea = document.getElementById('rr_scoreTextarea');
+      const parseStatusLine = document.getElementById('rr_parseStatusLine');
+      const outputAnnouncement = document.getElementById('rr_outputAnnouncement');
+      const charCountBadge = document.getElementById('rr_charCountBadge');
+      const btnCopyOutput = document.getElementById('rr_btnCopyOutput');
+      const btnSendToMail = document.getElementById('rr_btnSendToMail');
+      const btnLoadSample = document.getElementById('rr_btnLoadSample');
+      const btnClearScore = document.getElementById('rr_btnClearScore');
+
+      function parseScores(rawText) {
+        const lines = rawText.split(/\r?\n/);
+        const memberMap = new Map();
+        let totalParsed = 0;
+        let zeroExcluded = 0;
+
+        for (const line of lines) {
+          let trimmed = line.trim();
+          if (!trimmed) continue;
+
+          // Strip optional leading rank marker such as "#1 ", "1. ", "1) ", or "1\t" when followed by name & score
+          trimmed = trimmed.replace(/^(?:#\d+\s*|\d+[\.\)]\s*|\d+\t+)/, '').trim();
+
+          const match = trimmed.match(/^(.*?)[\t,\s]+([\d,]+(?:\.\d+)?)\s*$/);
+          if (!match) continue;
+
+          const name = match[1].replace(/[,\t]+$/, '').trim();
+          const numericStr = match[2].replace(/,/g, '');
+          const score = Number(numericStr);
+
+          if (!name || Number.isNaN(score)) continue;
+          if (!memberMap.has(name) || memberMap.get(name) < score) {
+            memberMap.set(name, score);
+          }
+        }
+
+        const validMembers = [];
+        for (const [name, score] of memberMap.entries()) {
+          totalParsed++;
+          if (score <= 0) {
+            zeroExcluded++;
+          } else {
+            validMembers.push({ name, score });
+          }
+        }
+
+        validMembers.sort((a, b) => a.score - b.score);
+        return { validMembers, totalParsed, zeroExcluded };
+      }
+
+      function getDemotedMembers(sortedAscMembers, count, tieRule) {
+        if (sortedAscMembers.length === 0) return [];
+        if (sortedAscMembers.length <= count) return [...sortedAscMembers];
+
+        if (tieRule === 'include') {
+          const cutoffScore = sortedAscMembers[count - 1].score;
+          return sortedAscMembers.filter(m => m.score <= cutoffScore);
+        }
+        return sortedAscMembers.slice(0, count);
+      }
+
+      function isScoreInputNeeded() {
+        return rrState.mode === 'strict' && (rrState.stage === 'daily' || rrState.stage === 'weekly') && rrState.outcome === 'loss';
+      }
+
+      function buildAnnouncementText() {
+        const isStrict = rrState.mode === 'strict';
+        const n = Math.max(1, parseInt(rrState.demoteCount, 10) || 5);
+
+        if (rrState.stage === 'start') {
+          if (isStrict) {
+            return `[연맹 대결 주간 안내 - 필승 주간]
+
+이번 주 연맹 대결은 '강등 적용(필승 주간)'으로 운영됩니다.
+연맹원 여러분의 적극적인 참여 부탁드립니다.
+
+▶ R등급 조정 기준
+1. 일일 대결 패배 시: 당일 점수 하위 ${n}명 강등
+   (※ 0점자는 미접속자로 간주하여 순위에서 제외)
+2. 주차 패배 확정 시: 주간 총점 하위 ${n}명 강등
+3. 주간 최종 승리 시: 연맹원 전원 R등급 1단계 일괄 승급
+
+모두 힘을 모아 이번 주 승리 보상을 확보합시다!`;
+          } else {
+            return `[연맹 대결 주간 안내 - 강등 미적용 주간]
+
+이번 주 연맹 대결은 패배하더라도 리그 강등이 확정되지 않아 'R등급 강등 미적용 주간'으로 운영됩니다.
+강등 부담 없이 개인 보상 상자 확보와 승리에 집중해 주시기 바랍니다.
+
+▶ R등급 조정 기준
+1. 일일 및 주간 패배 시: R등급 강등 없음
+2. 주간 최종 승리 시: 연맹원 전원 R등급 1단계 일괄 승급
+
+무리하지 않는 선에서 일일 포인트를 챙기며 함께 승리를 노려봅시다!`;
+          }
+        }
+
+        if (rrState.stage === 'daily') {
+          if (rrState.outcome === 'win') {
+            return `[연맹 대결 일일 결과 안내]
+
+■ ${rrState.dayLabel} 결과: 승리
+
+연맹원 여러분의 적극적인 참여 덕분에 오늘 대결에서 승리했습니다!
+R등급 강등 대상자는 없으며, 주간 최종 승리 시 전원 R등급 1단계 승급이 진행됩니다.
+
+내일 일정도 함께 파이팅합시다!`;
+          } else {
+            if (!isStrict) {
+              return `[연맹 대결 일일 결과 안내]
+
+■ ${rrState.dayLabel} 결과: 패배
+
+오늘 대결은 아쉽게 패배했으나, 이번 주는 '강등 미적용 주간'이므로 R등급 강등은 진행되지 않습니다.
+
+남은 일정에서도 개인 보상 상자를 꾸준히 챙겨주시기 바랍니다!`;
+            }
+
+            const { validMembers } = parseScores(rrState.rawScores);
+            const demoted = getDemotedMembers(validMembers, n, rrState.tieRule);
+            const namesLine = demoted.length > 0
+              ? demoted.map(m => m.name).join(', ')
+              : '[점수표를 입력하면 하위 명단이 자동 표시됩니다]';
+
+            return `[연맹 대결 일일 결과 및 R등급 조정 안내]
+
+■ ${rrState.dayLabel} 결과: 패배
+
+▶ R등급 강등 대상 (하위 ${n}명 / 0점 미접속자 제외)
+${namesLine}
+
+위 인원은 운영 기준에 따라 R등급이 1단계 강등됩니다.
+남은 일정에서는 승리할 수 있도록 많은 참여 부탁드립니다!`;
+          }
+        }
+
+        if (rrState.stage === 'weekly') {
+          if (rrState.outcome === 'win') {
+            return `[연맹 대결 주간 최종 결과 및 R등급 승급 안내]
+
+■ 주간 최종 결과: 승리
+
+한 주간 연맹원 모두가 힘을 합쳐 주간 승리를 달성했습니다!
+공지된 운영 기준에 따라 연맹원 전원의 R등급을 1단계씩 승급합니다.
+
+모두 정말 수고 많으셨습니다!`;
+          } else {
+            if (!isStrict) {
+              return `[연맹 대결 주간 최종 결과 안내]
+
+■ 주간 최종 결과: 패배
+
+이번 주 연맹 대결은 아쉽게 패배로 마무리되었습니다.
+이번 주는 '강등 미적용 주간'으로 운영되었으므로 R등급 강등 없이 현 등급이 유지됩니다.
+
+한 주간 참여해 주신 모든 연맹원 여러분 수고 많으셨습니다!`;
+            }
+
+            const { validMembers } = parseScores(rrState.rawScores);
+            const demoted = getDemotedMembers(validMembers, n, rrState.tieRule);
+            const namesLine = demoted.length > 0
+              ? demoted.map(m => m.name).join(', ')
+              : '[주간 총점표를 입력하면 하위 명단이 자동 표시됩니다]';
+
+            return `[연맹 대결 주간 최종 결과 및 R등급 조정 안내]
+
+■ 주간 최종 결과: 패배
+
+▶ R등급 강등 대상 (주간 총점 하위 ${n}명 / 0점 미접속자 제외)
+${namesLine}
+
+위 인원은 주간 패배 기준에 따라 R등급이 1단계 강등됩니다.
+다음 주 대결에서는 함께 승리를 거둘 수 있도록 많은 참여 부탁드립니다!`;
+          }
+        }
+
+        return '';
+      }
+
+      function renderRRankAll() {
+        modeBtns.forEach(btn => {
+          const active = btn.dataset.rrMode === rrState.mode;
+          btn.classList.toggle('border-amber-500', active);
+          btn.classList.toggle('bg-amber-500/15', active);
+          btn.classList.toggle('shadow-md', active);
+          btn.classList.toggle('border-slate-800', !active);
+          btn.classList.toggle('bg-slate-950/60', !active);
+
+          const dot = btn.querySelector('.rr-mode-dot');
+          if (dot) {
+            dot.className = active
+              ? 'w-4 h-4 rounded-full border-4 border-amber-400 bg-slate-950 rr-mode-dot'
+              : 'w-4 h-4 rounded-full border-2 border-slate-600 bg-slate-950 rr-mode-dot';
+          }
+        });
+
+        if (rrState.mode === 'strict') {
+          modeSummaryChip.textContent = '패배 시 강등 적용';
+          modeSummaryChip.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30 font-semibold';
+          strictSubOptions.classList.remove('hidden');
+        } else {
+          modeSummaryChip.textContent = '패배 시 강등 미적용';
+          modeSummaryChip.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold';
+          strictSubOptions.classList.add('hidden');
+        }
+
+        stageBtns.forEach(btn => {
+          const active = btn.dataset.rrStage === rrState.stage;
+          btn.className = active
+            ? 'rr-stage-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-bold transition bg-amber-500 text-slate-950 shadow'
+            : 'rr-stage-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-400 hover:text-slate-200';
+        });
+
+        if (rrState.stage === 'start') {
+          stageDetailControls.classList.add('hidden');
+        } else {
+          stageDetailControls.classList.remove('hidden');
+          if (rrState.stage === 'daily') {
+            daySelectorWrap.classList.remove('hidden');
+            outcomeSelectorWrap.classList.remove('sm:col-span-2');
+          } else {
+            daySelectorWrap.classList.add('hidden');
+            outcomeSelectorWrap.classList.add('sm:col-span-2');
+          }
+        }
+
+        outcomeBtns.forEach(btn => {
+          const isWinBtn = btn.dataset.rrOutcome === 'win';
+          const active = btn.dataset.rrOutcome === rrState.outcome;
+          if (active && isWinBtn) {
+            btn.className = 'rr-outcome-btn py-2 px-3 rounded-lg text-xs sm:text-sm font-bold border transition border-emerald-500 bg-emerald-500/20 text-emerald-300';
+          } else if (active && !isWinBtn) {
+            btn.className = 'rr-outcome-btn py-2 px-3 rounded-lg text-xs sm:text-sm font-bold border transition border-rose-500 bg-rose-500/20 text-rose-300';
+          } else {
+            btn.className = 'rr-outcome-btn py-2 px-3 rounded-lg text-xs sm:text-sm font-bold border transition border-slate-800 bg-slate-900 text-slate-400 hover:border-slate-700';
+          }
+        });
+
+        const needScores = isScoreInputNeeded();
+        if (needScores) {
+          scoreInputContainer.classList.remove('hidden');
+          scoreDisabledNotice.classList.add('hidden');
+          scoreRequirementBadge.textContent = '점수 입력 필요 (하위 인원 자동 추출)';
+          scoreRequirementBadge.className = 'text-xs px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30 font-medium';
+
+          const { validMembers, totalParsed, zeroExcluded } = parseScores(rrState.rawScores);
+          const demoted = getDemotedMembers(validMembers, Math.max(1, parseInt(rrState.demoteCount, 10) || 5), rrState.tieRule);
+          parseStatusLine.innerHTML = `
+            <span>전체 인식: <strong class="text-slate-200">${totalParsed}명</strong> · 0점 제외: <strong class="text-slate-200">${zeroExcluded}명</strong> · 유효 인원: <strong class="text-amber-300">${validMembers.length}명</strong></span>
+            <span>추출된 강등 대상: <strong class="text-rose-300">${demoted.length}명</strong></span>
+          `;
+        } else {
+          scoreInputContainer.classList.add('hidden');
+          scoreDisabledNotice.classList.remove('hidden');
+          scoreRequirementBadge.textContent = '점수 입력 불필요';
+          scoreRequirementBadge.className = 'text-xs px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 font-medium';
+
+          if (rrState.stage === 'start') {
+            scoreDisabledReason.textContent = '주간 시작 안내 공지이므로 점수 입력 없이 이번 주 운영 규칙 문구만 즉시 생성됩니다.';
+          } else if (rrState.outcome === 'win') {
+            scoreDisabledReason.textContent = '승리 결과 공지에서는 R등급 강등이 발생하지 않으므로 점수표를 입력할 필요가 없습니다.';
+          } else {
+            scoreDisabledReason.textContent = "'강등 미적용' 옵션이 선택되어 패배 시에도 R등급 강등이 없으므로 점수 입력이 필요하지 않습니다.";
+          }
+        }
+
+        const finalText = buildAnnouncementText();
+        outputAnnouncement.value = finalText;
+        charCountBadge.textContent = `현재 글자 수: ${finalText.length.toLocaleString()}자`;
+      }
+
+      modeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          rrState.mode = btn.dataset.rrMode;
+          renderRRankAll();
+        });
+      });
+
+      stageBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          rrState.stage = btn.dataset.rrStage;
+          renderRRankAll();
+        });
+      });
+
+      outcomeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          rrState.outcome = btn.dataset.rrOutcome;
+          renderRRankAll();
+        });
+      });
+
+      daySelect.addEventListener('change', (e) => {
+        rrState.dayLabel = e.target.value;
+        renderRRankAll();
+      });
+
+      demoteCountInput.addEventListener('input', (e) => {
+        rrState.demoteCount = e.target.value;
+        renderRRankAll();
+      });
+
+      tieRuleSelect.addEventListener('change', (e) => {
+        rrState.tieRule = e.target.value;
+        renderRRankAll();
+      });
+
+      scoreTextarea.addEventListener('input', (e) => {
+        rrState.rawScores = e.target.value;
+        renderRRankAll();
+      });
+
+      btnClearScore.addEventListener('click', () => {
+        rrState.rawScores = '';
+        scoreTextarea.value = '';
+        renderRRankAll();
+        showToast('🗑️ 입력된 점수표를 초기화했습니다.');
+      });
+
+      btnLoadSample.addEventListener('click', () => {
+        rrState.rawScores = RR_SAMPLE_DATA;
+        scoreTextarea.value = RR_SAMPLE_DATA;
+        if (rrState.stage === 'start') {
+          rrState.stage = 'daily';
+        }
+        rrState.outcome = 'loss';
+        renderRRankAll();
+        showToast('🧪 시뮬레이션 샘플 데이터(15명, 0점자 2명 포함)를 불러왔습니다.');
+      });
+
+      btnCopyOutput.addEventListener('click', () => {
+        const textToCopy = outputAnnouncement.value;
+        if (!textToCopy) return;
+
+        outputAnnouncement.focus();
+        outputAnnouncement.select();
+        outputAnnouncement.setSelectionRange(0, 99999);
+
+        let copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } catch (err) {
+          copied = false;
+        }
+
+        if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(textToCopy).catch(() => {});
+        }
+
+        const iconEl = document.getElementById('rr_copyBtnIcon');
+        const textEl = document.getElementById('rr_copyBtnText');
+
+        iconEl.textContent = '✅';
+        textEl.textContent = '복사 완료! 인게임 우편에 붙여넣기 하세요';
+        btnCopyOutput.classList.remove('bg-amber-500', 'hover:bg-amber-400', 'text-slate-950');
+        btnCopyOutput.classList.add('bg-emerald-600', 'hover:bg-emerald-500', 'text-white');
+        showToast('📋 R등급 공지문구가 클립보드에 복사되었습니다.');
+
+        setTimeout(() => {
+          iconEl.textContent = '📋';
+          textEl.textContent = '공지문구 복사';
+          btnCopyOutput.classList.remove('bg-emerald-600', 'hover:bg-emerald-500', 'text-white');
+          btnCopyOutput.classList.add('bg-amber-500', 'hover:bg-amber-400', 'text-slate-950');
+        }, 2000);
+      });
+
+      btnSendToMail.addEventListener('click', () => {
+        const text = outputAnnouncement.value.trim();
+        if (!text) return showToast('⚠️ 전송할 공지문구가 없습니다.');
+
+        let subject = '[ViVa] Alliance Duel (VS) Notice';
+        if (rrState.stage === 'start') {
+          subject = '[ViVa] Alliance Duel (VS) Weekly Rules & R-Rank Policy';
+        } else if (rrState.stage === 'daily') {
+          subject = '[ViVa] Alliance Duel (VS) Daily Result & R-Rank Update';
+        } else if (rrState.stage === 'weekly') {
+          subject = '[ViVa] Alliance Duel (VS) Weekly Final Result & R-Rank Update';
+        }
+
+        document.getElementById('mailSubjectInput').value = subject;
+        document.getElementById('mailKoreanInput').value = text;
+        lastTranslatedEnglish = '';
+        updateFinalMailOutput();
+        switchMailSubTab('general');
+        showToast('✉️ 공지문구가 우편 에디터로 전송되었습니다. [Gemini 영문 번역]을 눌러 영문화할 수 있습니다.');
+      });
+
+      renderRRankAll();
+    })();
   </script>
 </body>
 </html>
