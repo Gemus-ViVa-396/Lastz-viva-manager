@@ -165,14 +165,11 @@
               📂 JSON 직접 열기
               <input type="file" accept=".json" onchange="handleManualJsonUpload(event)" class="hidden" />
             </label>
-            <button onclick="loadSampleRankings()" class="px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-xs font-medium text-amber-300 border border-amber-500/30 transition" title="rankings.json 생성 전 테스트용 샘플 데이터">
-              🧪 샘플 데이터 테스트
-            </button>
           </div>
         </div>
 
-        <!-- My Server / Tag / Language Config -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <!-- My Server / Tag Config -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
             <label class="block text-[11px] text-slate-400 mb-1">내 서버 번호</label>
             <input id="myServerInput" type="text" value="396" onchange="savePowerConfig(); runPowerAnalysis();"
@@ -183,15 +180,6 @@
             <input id="myTagInput" type="text" value="ViVa" onchange="savePowerConfig(); runPowerAnalysis();"
               class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-sm font-mono-num text-white focus:border-amber-500 focus:outline-none" />
             <p id="myTagWarningBadge" class="hidden text-[11px] text-amber-300 mt-1"></p>
-          </div>
-          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
-            <label class="block text-[11px] text-slate-400 mb-1">분석 리포트 출력 언어</label>
-            <select id="analysisLangSelect" onchange="savePowerConfig(); runPowerAnalysis();"
-              class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white focus:border-amber-500 focus:outline-none">
-              <option value="bilingual">🌐 영어 + 한글 병기</option>
-              <option value="en">🇺🇸 영어만 출력 (인게임 우편용)</option>
-              <option value="ko">🇰🇷 한글만 출력 (간부진 검토용)</option>
-            </select>
           </div>
         </div>
       </div>
@@ -527,15 +515,7 @@
       <!-- SUB-VIEW 1: 일반 / 템플릿 우편 작성 & 영문 번역 -->
       <div id="mailSubView-general" class="space-y-5">
 
-      <!-- Quick Link Banner to Power Comparison -->
-      <div class="rounded-2xl bg-gradient-to-r from-amber-500/15 via-slate-900 to-slate-900 border border-amber-500/30 p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <div class="text-xs text-slate-200">
-          <span class="font-bold text-amber-300">💡 SvS · 연맹 대결(VS) 리그 승부 판단 · 영광의 전투</span> 분석 결과를 우편 본문에 바로 불러올 수 있습니다.
-        </div>
-        <button onclick="switchTab('power')" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs whitespace-nowrap transition">
-          📊 전력 비교 분석 열기 →
-        </button>
-      </div>
+
 
       <!-- Preset & Custom Templates -->
       <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
@@ -627,14 +607,7 @@
               <p class="text-xs text-slate-400">주간 운영 옵션(강등 적용/미적용) 선택 및 인게임 우편 전용 공지 자동 작성</p>
             </div>
           </div>
-          <button
-            type="button"
-            id="rr_btnLoadSample"
-            class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/40 text-xs font-semibold transition active:scale-[0.98]"
-          >
-            <span>🧪</span>
-            <span>시뮬레이션 샘플 데이터 불러오기</span>
-          </button>
+
         </div>
 
         <!-- Two-Column Workspace -->
@@ -684,11 +657,11 @@
               </div>
 
               <!-- Fine-tuning Sub-options -->
-              <div id="rr_strictSubOptions" class="pt-4 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div id="rr_strictSubOptions" class="pt-4 border-t border-slate-800/80">
                 <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 flex items-center justify-between">
                   <div>
                     <label for="rr_demoteCountInput" class="block text-xs font-semibold text-slate-200">강등 하위 인원 수</label>
-                    <span class="text-[11px] text-slate-400">기본 5명 (0점자 제외 후 산정)</span>
+                    <span class="text-[11px] text-slate-400">기본 5명 (0점자 제외 후 정확히 N명 산정)</span>
                   </div>
                   <div class="flex items-center gap-1.5">
                     <input
@@ -701,20 +674,6 @@
                     />
                     <span class="text-xs text-slate-400">명</span>
                   </div>
-                </div>
-
-                <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 flex items-center justify-between">
-                  <div>
-                    <span class="block text-xs font-semibold text-slate-200">동점자 처리 기준</span>
-                    <span class="text-[11px] text-slate-400">커트라인 동점 발생 시</span>
-                  </div>
-                  <select
-                    id="rr_tieRuleSelect"
-                    class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-200 focus:outline-none focus:border-amber-500"
-                  >
-                    <option value="exact">정확히 N명만 컷</option>
-                    <option value="include">동점자 전원 포함</option>
-                  </select>
                 </div>
               </div>
             </div>
@@ -886,14 +845,12 @@
       // Load saved configs
       const savedServer = localStorage.getItem('viva_my_server');
       const savedTag = localStorage.getItem('viva_my_tag');
-      const savedLang = localStorage.getItem('viva_analysis_lang');
       const savedOppServer = localStorage.getItem('viva_opp_server');
       const savedCanyonThreshold = localStorage.getItem('viva_canyon_threshold');
       const savedArenaTitle = localStorage.getItem('viva_arena_title');
 
       if (savedServer) document.getElementById('myServerInput').value = savedServer;
       if (savedTag) document.getElementById('myTagInput').value = savedTag;
-      if (savedLang) document.getElementById('analysisLangSelect').value = savedLang;
       if (savedOppServer) document.getElementById('oppServerInput').value = savedOppServer;
       if (savedCanyonThreshold !== null && savedCanyonThreshold !== '') {
         document.getElementById('canyonThreshold').value = savedCanyonThreshold;
@@ -1156,7 +1113,6 @@
     function savePowerConfig() {
       localStorage.setItem('viva_my_server', document.getElementById('myServerInput').value.trim() || '396');
       localStorage.setItem('viva_my_tag', document.getElementById('myTagInput').value.trim() || 'ViVa');
-      localStorage.setItem('viva_analysis_lang', document.getElementById('analysisLangSelect').value);
     }
 
     function saveOppServerConfig() {
@@ -1385,51 +1341,7 @@
       reader.readAsText(file);
     }
 
-    function loadSampleRankings() {
-      rankingsData = {
-        updatedAt: new Date().toISOString(),
-        range: '300-480 (Sample)',
-        serverCount: 3,
-        totalAlliances: 22,
-        servers: {
-          "396": [
-            { rank: 1, tag: "KOR", name: "Korea One", leader: "KingKOR", members: 99, maxMembers: 100, powerStr: "5.60B", powerRaw: 5600000000 },
-            { rank: 2, tag: "ViVa", name: "ViVa Alliance", leader: "Gemus Park", members: 97, maxMembers: 100, powerStr: "4.45B", powerRaw: 4450000000 },
-            { rank: 3, tag: "ROK", name: "Republic", leader: "GeneralLee", members: 96, maxMembers: 100, powerStr: "4.25B", powerRaw: 4250000000 },
-            { rank: 4, tag: "ACE", name: "Ace Squad", leader: "AceOne", members: 94, maxMembers: 100, powerStr: "4.10B", powerRaw: 4100000000 },
-            { rank: 5, tag: "SUN", name: "Rising Sun", leader: "Solaris", members: 91, maxMembers: 100, powerStr: "3.60B", powerRaw: 3600000000 },
-            { rank: 6, tag: "STAR", name: "Starlight", leader: "Nova", members: 88, maxMembers: 100, powerStr: "2.90B", powerRaw: 2900000000 },
-            { rank: 7, tag: "HOPE", name: "New Hope", leader: "HopeR5", members: 85, maxMembers: 100, powerStr: "2.10B", powerRaw: 2100000000 },
-            { rank: 8, tag: "FARM", name: "Peace Zone", leader: "Farmer", members: 92, maxMembers: 100, powerStr: "1.40B", powerRaw: 1400000000 }
-          ],
-          "395": [
-            { rank: 1, tag: "ONE", name: "Number One", leader: "DavyM206", members: 100, maxMembers: 100, powerStr: "6.35B", powerRaw: 6350000000 },
-            { rank: 2, tag: "WAR", name: "Warlords", leader: "Ares", members: 95, maxMembers: 100, powerStr: "4.50B", powerRaw: 4500000000 },
-            { rank: 3, tag: "GOD", name: "Gods of War", leader: "Zeus", members: 93, maxMembers: 100, powerStr: "4.15B", powerRaw: 4150000000 },
-            { rank: 4, tag: "SKY", name: "Skywalkers", leader: "Luke", members: 91, maxMembers: 100, powerStr: "3.95B", powerRaw: 3950000000 },
-            { rank: 5, tag: "RED", name: "Red Legion", leader: "Crimson", members: 89, maxMembers: 100, powerStr: "3.40B", powerRaw: 3400000000 },
-            { rank: 6, tag: "WOLF", name: "Lone Wolves", leader: "Alpha", members: 86, maxMembers: 100, powerStr: "2.85B", powerRaw: 2850000000 },
-            { rank: 7, tag: "IRON", name: "Iron Fist", leader: "Steel", members: 81, maxMembers: 100, powerStr: "1.70B", powerRaw: 1700000000 },
-            { rank: 8, tag: "DUST", name: "Sandstorm", leader: "Dune", members: 80, maxMembers: 100, powerStr: "1.00B", powerRaw: 1000000000 }
-          ],
-          "398": [
-            { rank: 1, tag: "TITN", name: "Titans", leader: "Kronos", members: 98, maxMembers: 100, powerStr: "5.20B", powerRaw: 5200000000 },
-            { rank: 2, tag: "APEX", name: "Apex Predators", leader: "Hunter", members: 89, maxMembers: 100, powerStr: "4.12B", powerRaw: 4120000000 },
-            { rank: 3, tag: "VEX", name: "Vanguard X", leader: "VexR5", members: 92, maxMembers: 100, powerStr: "3.85B", powerRaw: 3850000000 },
-            { rank: 4, tag: "NOVA", name: "Supernova", leader: "Star", members: 90, maxMembers: 100, powerStr: "3.40B", powerRaw: 3400000000 },
-            { rank: 5, tag: "FURY", name: "Night Fury", leader: "Shadow", members: 88, maxMembers: 100, powerStr: "3.15B", powerRaw: 3150000000 },
-            { rank: 6, tag: "ECHO", name: "Echo Legion", leader: "EchoR5", members: 85, maxMembers: 100, powerStr: "2.95B", powerRaw: 2950000000 }
-          ]
-        }
-      };
-      const badge = document.getElementById('snapshotBadge');
-      badge.textContent = '샘플 데이터 활성';
-      badge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30';
-      document.getElementById('snapshotMeta').textContent = '테스트용 샘플 스냅샷 (396서버, 395서버, 398서버 포함) — 상대 서버에 395 또는 398을 입력해 보세요.';
-      document.getElementById('oppServerInput').value = currentPowerMode === 'svs' ? '395' : '398';
-      onOppServerChange();
-      showToast('🧪 샘플 데이터가 로드되었습니다.');
-    }
+
 
     function formatPower(raw) {
       if (!raw || isNaN(raw)) return '0';
@@ -1572,7 +1484,7 @@
       const rawTag = document.getElementById('myTagInput').value.trim() || 'ViVa';
       const myTag = rawTag.toLowerCase();
       const oppSrv = document.getElementById('oppServerInput').value.trim();
-      const lang = document.getElementById('analysisLangSelect').value;
+      const lang = 'bilingual';
 
       const myServerList = rankingsData.servers[mySrv] || [];
       const oppServerList = rankingsData.servers[oppSrv] || [];
@@ -2814,23 +2726,7 @@ ${ko}`;
         rawScores: ''
       };
 
-      const RR_SAMPLE_DATA = [
-        '불꽃군주	18,450,000',
-        '백야의기사	16,920,000',
-        '그림자사냥꾼	14,300,000',
-        '강철방패	12,110,000',
-        '붉은여우	9,840,000',
-        '새벽바람	7,520,000',
-        '푸른늑대	5,410,000',
-        '달빛수호자	3,890,000',
-        '별빛산책	2,640,000',
-        '모래폭풍	1,950,000',
-        '고요한호수	1,420,000',
-        '작은불씨	1,420,000',
-        '초원길손	980,000',
-        '미접속자A	0',
-        '장기휴면B	0'
-      ].join('\n');
+
 
       const modeBtns = document.querySelectorAll('.rr-mode-btn');
       const stageBtns = document.querySelectorAll('.rr-stage-btn');
@@ -2838,7 +2734,6 @@ ${ko}`;
       const modeSummaryChip = document.getElementById('rr_modeSummaryChip');
       const strictSubOptions = document.getElementById('rr_strictSubOptions');
       const demoteCountInput = document.getElementById('rr_demoteCountInput');
-      const tieRuleSelect = document.getElementById('rr_tieRuleSelect');
       const stageDetailControls = document.getElementById('rr_stageDetailControls');
       const daySelectorWrap = document.getElementById('rr_daySelectorWrap');
       const outcomeSelectorWrap = document.getElementById('rr_outcomeSelectorWrap');
@@ -2853,7 +2748,6 @@ ${ko}`;
       const charCountBadge = document.getElementById('rr_charCountBadge');
       const btnCopyOutput = document.getElementById('rr_btnCopyOutput');
       const btnSendToMail = document.getElementById('rr_btnSendToMail');
-      const btnLoadSample = document.getElementById('rr_btnLoadSample');
       const btnClearScore = document.getElementById('rr_btnClearScore');
 
       function parseScores(rawText) {
@@ -3148,10 +3042,7 @@ ${namesLine}
         renderRRankAll();
       });
 
-      tieRuleSelect.addEventListener('change', (e) => {
-        rrState.tieRule = e.target.value;
-        renderRRankAll();
-      });
+
 
       scoreTextarea.addEventListener('input', (e) => {
         rrState.rawScores = e.target.value;
@@ -3165,16 +3056,7 @@ ${namesLine}
         showToast('🗑️ 입력된 점수표를 초기화했습니다.');
       });
 
-      btnLoadSample.addEventListener('click', () => {
-        rrState.rawScores = RR_SAMPLE_DATA;
-        scoreTextarea.value = RR_SAMPLE_DATA;
-        if (rrState.stage === 'start') {
-          rrState.stage = 'daily';
-        }
-        rrState.outcome = 'loss';
-        renderRRankAll();
-        showToast('🧪 시뮬레이션 샘플 데이터(15명, 0점자 2명 포함)를 불러왔습니다.');
-      });
+
 
       btnCopyOutput.addEventListener('click', async () => {
         const textToCopy = outputAnnouncement.value;
