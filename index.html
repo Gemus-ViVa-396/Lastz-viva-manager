@@ -182,6 +182,7 @@
             <label class="block text-[11px] text-slate-400 mb-1">내 연맹 태그 (대소문자 무관)</label>
             <input id="myTagInput" type="text" value="ViVa" onchange="savePowerConfig(); runPowerAnalysis();"
               class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-sm font-mono-num text-white focus:border-amber-500 focus:outline-none" />
+            <p id="myTagWarningBadge" class="hidden text-[11px] text-amber-300 mt-1"></p>
           </div>
           <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
             <label class="block text-[11px] text-slate-400 mb-1">분석 리포트 출력 언어</label>
@@ -242,7 +243,7 @@
           <!-- Opponent Server Input -->
           <div id="oppServerWrap" class="md:col-span-3 space-y-1.5">
             <label class="block text-xs font-semibold text-slate-300">상대 서버 번호</label>
-            <input id="oppServerInput" type="text" placeholder="예: 395" oninput="onOppServerChange()"
+            <input id="oppServerInput" type="text" placeholder="예: 395" oninput="saveOppServerConfig(); onOppServerChange()"
               class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm font-mono-num text-white focus:border-amber-500 focus:outline-none" />
           </div>
 
@@ -364,7 +365,7 @@
           </div>
           <div class="flex items-center gap-2">
             <label class="text-xs text-slate-400">기준 점수 초과:</label>
-            <input id="canyonThreshold" type="number" value="2000"
+            <input id="canyonThreshold" type="number" value="2000" oninput="saveCanyonConfig(); renderCanyonOutputs();"
               class="w-24 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-sm font-mono-num text-amber-300 text-right" />
             <span class="text-xs text-slate-400">점</span>
           </div>
@@ -380,8 +381,11 @@
 
         <div id="canyonPreviewGrid" class="flex flex-wrap gap-2"></div>
 
-        <div class="flex items-center justify-between">
-          <button onclick="clearImages('canyon')" class="text-xs text-slate-400 hover:text-rose-400">🗑️ 이미지 초기화</button>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <button onclick="clearImages('canyon')" class="text-xs text-slate-400 hover:text-rose-400">🗑️ 이미지 초기화</button>
+            <span id="canyonUploadCount" class="hidden text-xs font-mono-num text-amber-300"></span>
+          </div>
           <button id="canyonAnalyzeBtn" onclick="analyzeCanyonImages()"
             class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 transition">
             🔍 Gemini AI 점수 추출 실행
@@ -432,21 +436,24 @@
             <h2 class="text-base sm:text-lg font-bold text-white">🏆 연맹 경기장(Arena) 순위표 · 2단 고화질 이미지 생성</h2>
             <p class="text-xs text-slate-400 mt-0.5">연맹원 100명의 순위 스크린샷을 올리면 자동 정렬 후 한눈에 보는 2단 PNG 표로 변환합니다.</p>
           </div>
-          <input id="arenaTitleInput" type="text" value="ViVa 연맹 경기장 전투력 순위표"
+          <input id="arenaTitleInput" type="text" value="ViVa 연맹 경기장 전투력 순위표" oninput="saveArenaConfig()"
             class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white w-full sm:w-64" />
         </div>
 
-        <div onclick="document.getElementById('arenaFileInput').click()"
+        <div id="arenaDropZone" onclick="document.getElementById('arenaFileInput').click()"
           class="border-2 border-dashed border-slate-700 hover:border-amber-500/70 rounded-2xl p-6 text-center cursor-pointer bg-slate-900/50 transition">
-          <p class="text-sm font-semibold text-slate-200">📸 경기장 순위 스크린샷 업로드 (클릭 또는 Ctrl+V 붙여넣기)</p>
+          <p class="text-sm font-semibold text-slate-200">📸 경기장 순위 스크린샷 업로드 (클릭 또는 드래그 / Ctrl+V 붙여넣기)</p>
           <p class="text-xs text-slate-400 mt-1">1~100위 분할 캡처 이미지를 모두 올리면 순위 중복을 자동 병합합니다.</p>
           <input id="arenaFileInput" type="file" accept="image/*" multiple onchange="handleImageUpload(event, 'arena')" class="hidden" />
         </div>
 
         <div id="arenaPreviewGrid" class="flex flex-wrap gap-2"></div>
 
-        <div class="flex items-center justify-between">
-          <button onclick="clearImages('arena')" class="text-xs text-slate-400 hover:text-rose-400">🗑️ 이미지 초기화</button>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <button onclick="clearImages('arena')" class="text-xs text-slate-400 hover:text-rose-400">🗑️ 이미지 초기화</button>
+            <span id="arenaUploadCount" class="hidden text-xs font-mono-num text-amber-300"></span>
+          </div>
           <button id="arenaAnalyzeBtn" onclick="analyzeArenaImages()"
             class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 transition">
             🏆 순위표 추출 및 2단 이미지 생성
@@ -466,6 +473,21 @@
         </div>
         <div class="overflow-x-auto bg-slate-950 rounded-xl p-3 border border-slate-800 flex justify-center">
           <canvas id="arenaCanvas" class="max-w-full h-auto rounded-lg shadow-xl"></canvas>
+        </div>
+
+        <!-- Arena Quick Edit Panel -->
+        <div id="arenaQuickEditWrap" class="hidden pt-3 border-t border-slate-800 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold text-amber-300">✏️ 추출 결과 빠른 보정 (오탈자·누락 수정 후 PNG 다시 그리기)</span>
+              <p class="text-[11px] text-slate-400">형식: <code class="text-slate-300">#순위 | 닉네임 | 전투력</code> (한 줄에 한 명씩)</p>
+            </div>
+            <button onclick="applyArenaEdits()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white transition">
+              🔄 수정 내용으로 이미지 다시 그리기
+            </button>
+          </div>
+          <textarea id="arenaEditTextarea" rows="6"
+            class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs font-mono-num text-slate-200 leading-relaxed focus:border-amber-500 focus:outline-none"></textarea>
         </div>
       </div>
     </section>
@@ -552,14 +574,17 @@
         <!-- Korean Input & Translated Output -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="space-y-1.5">
-            <div class="flex items-center justify-between">
-              <label class="text-xs font-semibold text-slate-300">🇰🇷 한글 공지 초안 (또는 전력 분석 삽입 내용)</label>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <label class="text-xs font-semibold text-slate-300">🇰🇷 한글 공지 초안 (또는 전력 분석 삽입 내용)</label>
+                <span id="mailTranslationStaleBadge" class="hidden text-[11px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-semibold">⚠️ 수정됨 · 재번역 권장</span>
+              </div>
               <button id="translateMailBtn" onclick="translateMailDraft()"
                 class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">
                 🌐 Gemini 영문 번역
               </button>
             </div>
-            <textarea id="mailKoreanInput" rows="12" oninput="updateFinalMailOutput()"
+            <textarea id="mailKoreanInput" rows="12" oninput="onMailKoreanInput()"
               placeholder="한글로 공지 내용을 작성한 뒤 [Gemini 영문 번역]을 누르세요."
               class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs sm:text-sm text-slate-200 leading-relaxed focus:border-amber-500 focus:outline-none"></textarea>
           </div>
@@ -845,25 +870,39 @@
     let currentPosition = 'attack';    // 'attack' | 'defense'
     let lastTranslatedEnglish = '';
     let uploadedImages = { canyon: [], arena: [] };
+    let canyonExtractedPlayers = [];
     let arenaMembers = [];
 
     // 4-Week VS League Record State: 'W' | 'L' | 'P' (Pending/Current)
     let vsWeeklyRecord = ['L', 'W', 'W', 'P'];
 
-    // Latest active Gemini Flash models (with auto-discovery fallback)
-    const GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash'];
+    // Fallback Flash models used only if /v1beta/models discovery fails
+    const GEMINI_FALLBACK_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash'];
     let discoveredFlashModel = null;
 
     window.addEventListener('DOMContentLoaded', () => {
       refreshApiKeyUI();
 
-      // Load power analyzer config
+      // Load saved configs
       const savedServer = localStorage.getItem('viva_my_server');
       const savedTag = localStorage.getItem('viva_my_tag');
       const savedLang = localStorage.getItem('viva_analysis_lang');
+      const savedOppServer = localStorage.getItem('viva_opp_server');
+      const savedCanyonThreshold = localStorage.getItem('viva_canyon_threshold');
+      const savedArenaTitle = localStorage.getItem('viva_arena_title');
+
       if (savedServer) document.getElementById('myServerInput').value = savedServer;
       if (savedTag) document.getElementById('myTagInput').value = savedTag;
       if (savedLang) document.getElementById('analysisLangSelect').value = savedLang;
+      if (savedOppServer) document.getElementById('oppServerInput').value = savedOppServer;
+      if (savedCanyonThreshold !== null && savedCanyonThreshold !== '') {
+        document.getElementById('canyonThreshold').value = savedCanyonThreshold;
+      }
+      if (savedArenaTitle) document.getElementById('arenaTitleInput').value = savedArenaTitle;
+
+      // Setup Drag & Drop for Canyon & Arena
+      setupDropZone('canyonDropZone', 'canyon');
+      setupDropZone('arenaDropZone', 'arena');
 
       // Load VS league state
       loadVsLeagueState();
@@ -901,6 +940,45 @@
       box.classList.remove('hidden');
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3000);
+    }
+
+    async function copyToClipboard(text, successMsg = '📋 클립보드에 복사되었습니다.') {
+      if (!text) return false;
+      let copied = false;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        } catch (_) {
+          copied = false;
+        }
+      }
+
+      if (!copied) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          ta.style.top = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          copied = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (_) {
+          copied = false;
+        }
+      }
+
+      if (copied) {
+        if (successMsg) showToast(successMsg);
+      } else {
+        showToast('⚠️ 브라우저 보안 설정으로 자동 복사에 실패했습니다. 직접 선택 후 복사해 주세요.');
+      }
+      return copied;
     }
 
     function switchTab(tabName) {
@@ -1017,6 +1095,16 @@
       }, 250);
     }
 
+    function scoreFlashModel(name) {
+      const verMatch = name.match(/gemini-(\d+)(?:\.(\d+))?/i);
+      const major = verMatch ? parseInt(verMatch[1], 10) : 0;
+      const minor = verMatch && verMatch[2] ? parseInt(verMatch[2], 10) : 0;
+      const isPreviewOrExp = /(preview|exp)/i.test(name);
+      const isLite = /lite/i.test(name);
+      const stability = !isPreviewOrExp && !isLite ? 3 : (!isPreviewOrExp ? 2 : 1);
+      return { major, minor, stability, name };
+    }
+
     async function discoverBestFlashModel(apiKey) {
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
       if (!res.ok) {
@@ -1027,9 +1115,16 @@
       const models = (data.models || [])
         .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
         .map(m => m.name.replace(/^models\//, ''))
-        .filter(name => /flash/i.test(name) && !/(embedding|tts|image|audio|live)/i.test(name));
+        .filter(name => /flash/i.test(name) && !/(embedding|tts|image|audio|live|thinking|robotics|computer-use|customtools)/i.test(name));
 
-      models.sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
+      models.sort((a, b) => {
+        const sa = scoreFlashModel(a);
+        const sb = scoreFlashModel(b);
+        if (sb.major !== sa.major) return sb.major - sa.major;
+        if (sb.minor !== sa.minor) return sb.minor - sa.minor;
+        if (sb.stability !== sa.stability) return sb.stability - sa.stability;
+        return b.localeCompare(a, undefined, { numeric: true });
+      });
       return models[0] || null;
     }
 
@@ -1044,7 +1139,7 @@
       try {
         const bestModel = await discoverBestFlashModel(key);
         if (bestModel) discoveredFlashModel = bestModel;
-        const activeLabel = bestModel || GEMINI_MODELS[0];
+        const activeLabel = bestModel || GEMINI_FALLBACK_MODELS[0];
         vBadge.className = 'inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/50';
         vBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>검증됨 (${activeLabel})</span>`;
         showToast(`✅ Gemini API 인증 완료! 사용 모델: ${activeLabel}`);
@@ -1062,6 +1157,18 @@
       localStorage.setItem('viva_my_server', document.getElementById('myServerInput').value.trim() || '396');
       localStorage.setItem('viva_my_tag', document.getElementById('myTagInput').value.trim() || 'ViVa');
       localStorage.setItem('viva_analysis_lang', document.getElementById('analysisLangSelect').value);
+    }
+
+    function saveOppServerConfig() {
+      localStorage.setItem('viva_opp_server', document.getElementById('oppServerInput').value.trim());
+    }
+
+    function saveCanyonConfig() {
+      localStorage.setItem('viva_canyon_threshold', document.getElementById('canyonThreshold').value.trim());
+    }
+
+    function saveArenaConfig() {
+      localStorage.setItem('viva_arena_title', document.getElementById('arenaTitleInput').value);
     }
 
     // =========================================================
@@ -1406,23 +1513,44 @@
       runPowerAnalysis();
     }
 
+    function clearPowerAnalysisOutputs() {
+      document.getElementById('visualMetricsContainer').classList.add('hidden');
+      document.getElementById('analysisOutputArea').value = '';
+      const charEl = document.getElementById('analysisCharCount');
+      charEl.textContent = '0 / 3,000자';
+      charEl.className = 'text-xs font-mono-num text-slate-400';
+      window._lastAnalysisSubject = '';
+      window._lastAnalysisEn = '';
+      window._lastAnalysisKo = '';
+
+      const banner = document.getElementById('vsDecisionBanner');
+      const grid = document.getElementById('vsOutcomeGrid');
+      if (banner) {
+        banner.className = 'rounded-xl border border-slate-800 bg-slate-900/60 p-3.5 text-xs text-slate-400';
+        banner.textContent = '유효한 상대 서버 번호와 연맹을 선택하면 리그 승부 판단 결과가 표시됩니다.';
+      }
+      if (grid) grid.innerHTML = '';
+    }
+
     function onOppServerChange() {
       const oppSrv = document.getElementById('oppServerInput').value.trim();
       const select = document.getElementById('oppAllianceSelect');
 
       if (!rankingsData || !rankingsData.servers) {
         select.innerHTML = '<option value="">rankings.json 데이터를 먼저 로드하세요</option>';
+        clearPowerAnalysisOutputs();
         return;
       }
 
       const list = rankingsData.servers[oppSrv];
       if (!oppSrv) {
         select.innerHTML = '<option value="">상대 서버 번호를 입력하세요</option>';
+        clearPowerAnalysisOutputs();
         return;
       }
       if (!list || list.length === 0) {
         select.innerHTML = `<option value="">${oppSrv}서버 데이터가 스냅샷에 없습니다</option>`;
-        document.getElementById('visualMetricsContainer').classList.add('hidden');
+        clearPowerAnalysisOutputs();
         return;
       }
 
@@ -1441,16 +1569,37 @@
       if (!rankingsData || !rankingsData.servers) return;
 
       const mySrv = document.getElementById('myServerInput').value.trim() || '396';
-      const myTag = (document.getElementById('myTagInput').value.trim() || 'ViVa').toLowerCase();
+      const rawTag = document.getElementById('myTagInput').value.trim() || 'ViVa';
+      const myTag = rawTag.toLowerCase();
       const oppSrv = document.getElementById('oppServerInput').value.trim();
       const lang = document.getElementById('analysisLangSelect').value;
 
       const myServerList = rankingsData.servers[mySrv] || [];
       const oppServerList = rankingsData.servers[oppSrv] || [];
 
-      if (myServerList.length === 0 || oppServerList.length === 0) return;
+      const warnEl = document.getElementById('myTagWarningBadge');
+      if (myServerList.length === 0) {
+        warnEl.textContent = `⚠️ ${mySrv}서버 데이터가 스냅샷에 없습니다.`;
+        warnEl.classList.remove('hidden');
+        clearPowerAnalysisOutputs();
+        return;
+      }
 
-      const myAlliance = myServerList.find(a => a.tag.toLowerCase() === myTag) || myServerList[0];
+      const matchedMy = myServerList.find(a => a.tag.toLowerCase() === myTag);
+      if (!matchedMy) {
+        warnEl.textContent = `⚠️ [${rawTag}] 미발견 → #${myServerList[0].rank} [${myServerList[0].tag}] 기준 대체`;
+        warnEl.classList.remove('hidden');
+      } else {
+        warnEl.classList.add('hidden');
+        warnEl.textContent = '';
+      }
+
+      if (oppServerList.length === 0) {
+        clearPowerAnalysisOutputs();
+        return;
+      }
+
+      const myAlliance = matchedMy || myServerList[0];
 
       if (currentPowerMode === 'svs') {
         analyzeSvS(mySrv, oppSrv, myServerList, oppServerList, myAlliance, lang);
@@ -1529,7 +1678,14 @@
 
       const area = document.getElementById('analysisOutputArea');
       area.value = finalStr;
-      document.getElementById('analysisCharCount').textContent = `${finalStr.length.toLocaleString()} / 3,000자`;
+      const len = finalStr.length;
+      const charEl = document.getElementById('analysisCharCount');
+      charEl.textContent = `${len.toLocaleString()} / 3,000자`;
+      charEl.className = len > 3000
+        ? 'text-xs font-mono-num text-rose-400 font-bold'
+        : len > 2700
+          ? 'text-xs font-mono-num text-amber-400 font-bold'
+          : 'text-xs font-mono-num text-slate-400';
     }
 
     // 1) SvS Full-Server Coalition Analysis
@@ -1578,8 +1734,8 @@
           diff: 1,
           myLabel: `[${myAlliance.tag}] 전투력`,
           myVal: myAlliance.powerStr,
-          oppLabel: `상대 #${myAlliance.rank} [${oppList[myAlliance.rank - 1]?.tag || '-'}]`,
-          oppVal: oppList[myAlliance.rank - 1]?.powerStr || '-'
+          oppLabel: `상대 #${myAlliance.rank} [${(oppList.find(a => a.rank === myAlliance.rank) || oppList[myAlliance.rank - 1])?.tag || '-'}]`,
+          oppVal: (oppList.find(a => a.rank === myAlliance.rank) || oppList[myAlliance.rank - 1])?.powerStr || '-'
         }
       ], `
         <div class="bg-slate-900/95 border border-slate-800 rounded-xl p-3.5">
@@ -1767,27 +1923,47 @@
         <p>${autoReasonKo}</p>
       `;
 
-      document.getElementById('vsOutcomeGrid').innerHTML = `
-        <div class="bg-slate-900/95 border border-emerald-500/30 rounded-xl p-3.5 space-y-1.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-emerald-300">✅ 이번 주 승리 시 (${proj.bestW}승 ${proj.bestL}패)</span>
-            <span class="text-[11px] font-mono-num px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">예상 ${proj.winCase.rankRange}</span>
-          </div>
-          <div class="text-xs text-slate-200 font-semibold">${proj.winCase.statusKo}</div>
-          <div class="text-[11px] text-slate-400">• 주간 승리 보상: <span class="text-slate-200">경찰 휘장 1,500개 · 주황 영웅 조각 6개 · 다이아 1,000개</span></div>
-          <div class="text-[11px] text-slate-400">• 리그 결산 예상: <span class="text-emerald-300">${winRewardDescKo}</span></div>
-        </div>
+      const winCardTitle = proj.rem === 0
+        ? `🏁 4주 최종 확정 (${proj.wins}승 ${proj.losses}패)`
+        : proj.rem === 1
+          ? `✅ 이번 주 승리 시 (${proj.bestW}승 ${proj.bestL}패)`
+          : `✅ 남은 ${proj.rem}주 전승 시 (${proj.bestW}승 ${proj.bestL}패)`;
+      const lossCardTitle = proj.rem === 1
+        ? `❌ 이번 주 패배 시 (${proj.worstW}승 ${proj.worstL}패)`
+        : `❌ 남은 ${proj.rem}주 전패 시 (${proj.worstW}승 ${proj.worstL}패)`;
 
-        <div class="bg-slate-900/95 border border-rose-500/30 rounded-xl p-3.5 space-y-1.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-rose-300">❌ 이번 주 패배 시 (${proj.worstW}승 ${proj.worstL}패)</span>
-            <span class="text-[11px] font-mono-num px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">예상 ${proj.lossCase.rankRange}</span>
+      document.getElementById('vsOutcomeGrid').innerHTML = proj.rem === 0
+        ? `
+          <div class="md:col-span-2 bg-slate-900/95 border border-amber-500/30 rounded-xl p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-300">${winCardTitle}</span>
+              <span class="text-[11px] font-mono-num px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">최종 ${proj.winCase.rankRange}</span>
+            </div>
+            <div class="text-xs text-slate-200 font-semibold">${proj.winCase.statusKo}</div>
+            <div class="text-[11px] text-slate-400">• 리그 결산 예상: <span class="text-emerald-300">${winRewardDescKo}</span></div>
           </div>
-          <div class="text-xs text-slate-200 font-semibold">${proj.lossCase.statusKo}</div>
-          <div class="text-[11px] text-slate-400">• 주간 패배 보상: <span class="text-slate-200">경찰 휘장 1,000개 (승리 대비 -500개)</span></div>
-          <div class="text-[11px] text-slate-400">• 리그 결산 예상: <span class="text-amber-300">${lossRewardDescKo}</span></div>
-        </div>
-      `;
+        `
+        : `
+          <div class="bg-slate-900/95 border border-emerald-500/30 rounded-xl p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-emerald-300">${winCardTitle}</span>
+              <span class="text-[11px] font-mono-num px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">예상 ${proj.winCase.rankRange}</span>
+            </div>
+            <div class="text-xs text-slate-200 font-semibold">${proj.winCase.statusKo}</div>
+            <div class="text-[11px] text-slate-400">• 주간 승리 보상: <span class="text-slate-200">경찰 휘장 1,500개 · 주황 영웅 조각 6개 · 다이아 1,000개</span></div>
+            <div class="text-[11px] text-slate-400">• 리그 결산 예상: <span class="text-emerald-300">${winRewardDescKo}</span></div>
+          </div>
+
+          <div class="bg-slate-900/95 border border-rose-500/30 rounded-xl p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-rose-300">${lossCardTitle}</span>
+              <span class="text-[11px] font-mono-num px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">예상 ${proj.lossCase.rankRange}</span>
+            </div>
+            <div class="text-xs text-slate-200 font-semibold">${proj.lossCase.statusKo}</div>
+            <div class="text-[11px] text-slate-400">• 주간 패배 보상: <span class="text-slate-200">경찰 휘장 1,000개 (승리 대비 -500개)</span></div>
+            <div class="text-[11px] text-slate-400">• 리그 결산 예상: <span class="text-amber-300">${lossRewardDescKo}</span></div>
+          </div>
+        `;
 
       const stanceLabelEn = isPush ? 'FULL PUSH (Target Victory)' : 'CONSERVE RESOURCES (Personal Chests Focus)';
       const stanceLabelKo = isPush ? '총력전 (금주 승리 목표)' : '자원 비축 (개인 보상 위주 · 출혈 자제)';
@@ -2016,8 +2192,7 @@
     function copyAnalysisText() {
       const txt = document.getElementById('analysisOutputArea').value;
       if (!txt) return showToast('⚠️ 먼저 전력 분석 결과를 생성해 주세요.');
-      navigator.clipboard.writeText(txt);
-      showToast('📋 전력 분석 리포트가 클립보드에 복사되었습니다.');
+      copyToClipboard(txt, '📋 전력 분석 리포트가 클립보드에 복사되었습니다.');
     }
 
     function sendAnalysisToMail() {
@@ -2027,8 +2202,10 @@
       document.getElementById('mailSubjectInput').value = window._lastAnalysisSubject || '[ViVa] Power Analysis';
       document.getElementById('mailKoreanInput').value = window._lastAnalysisKo || txt;
       lastTranslatedEnglish = window._lastAnalysisEn || '';
+      hideMailStaleBadge();
       updateFinalMailOutput();
       switchTab('mail');
+      switchMailSubTab('general');
       showToast('✉️ 전력 분석 내용이 우편 공지 탭에 자동 입력되었습니다.');
     }
 
@@ -2074,9 +2251,18 @@
         throw new Error('Missing API Key');
       }
 
+      if (!discoveredFlashModel) {
+        try {
+          const autoModel = await discoverBestFlashModel(apiKey);
+          if (autoModel) discoveredFlashModel = autoModel;
+        } catch (_) {
+          // Proceed to fallback models if model discovery fails
+        }
+      }
+
       const candidates = [];
       if (discoveredFlashModel) candidates.push(discoveredFlashModel);
-      for (const m of GEMINI_MODELS) {
+      for (const m of GEMINI_FALLBACK_MODELS) {
         if (!candidates.includes(m)) candidates.push(m);
       }
 
@@ -2091,18 +2277,35 @@
         }
       }
 
-      try {
-        const autoModel = await discoverBestFlashModel(apiKey);
-        if (autoModel && !candidates.includes(autoModel)) {
-          const text = await invokeModelOnce(apiKey, autoModel, parts, responseMimeType);
-          discoveredFlashModel = autoModel;
-          return responseMimeType === 'application/json' ? cleanJsonOutput(text) : text;
-        }
-      } catch (discoverErr) {
-        lastError = discoverErr;
-      }
+      throw lastError || new Error('Gemini API 호출에 실패했습니다.');
+    }
 
-      throw lastError;
+    function setupDropZone(elementId, target) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      ['dragenter', 'dragover'].forEach(evtName => {
+        el.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          el.classList.add('border-amber-500', 'bg-amber-500/10');
+        });
+      });
+      ['dragleave', 'drop'].forEach(evtName => {
+        el.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          el.classList.remove('border-amber-500', 'bg-amber-500/10');
+        });
+      });
+      el.addEventListener('drop', (e) => {
+        const files = Array.from(e.dataTransfer?.files || []).filter(f => f.type.startsWith('image/'));
+        if (files.length === 0) {
+          showToast('⚠️ 이미지 파일만 드롭할 수 있습니다.');
+          return;
+        }
+        processImageFiles(files, target);
+        showToast(`📸 이미지 ${files.length}장이 추가되었습니다.`);
+      });
     }
 
     function handleImageUpload(event, target) {
@@ -2126,6 +2329,12 @@
 
     function renderImagePreviews(target) {
       const grid = document.getElementById(`${target}PreviewGrid`);
+      const countEl = document.getElementById(`${target}UploadCount`);
+      const count = uploadedImages[target].length;
+      if (countEl) {
+        countEl.textContent = `업로드됨: ${count}장`;
+        countEl.classList.toggle('hidden', count === 0);
+      }
       grid.innerHTML = uploadedImages[target].map((img, idx) => `
         <div class="relative group w-20 h-20 rounded-xl overflow-hidden border border-slate-700">
           <img src="${img.preview}" class="w-full h-full object-cover" />
@@ -2148,10 +2357,29 @@
     // =========================================================
     // TAB 2: CANYON CLASH EXTRACTION
     // =========================================================
+    function renderCanyonOutputs() {
+      if (canyonExtractedPlayers.length === 0) return;
+      const rawVal = parseInt(document.getElementById('canyonThreshold').value, 10);
+      const threshold = Number.isNaN(rawVal) ? 2000 : rawVal;
+
+      const qualified = canyonExtractedPlayers
+        .filter(p => p.score > threshold)
+        .sort((a, b) => b.score - a.score);
+
+      const chatLine = qualified.map(p => p.name).join(', ');
+      const mailLines = [
+        `[ViVa] 협곡전 ${threshold.toLocaleString()}점 초과 참여자 명단 (총 ${qualified.length}명 / 전체 인식 ${canyonExtractedPlayers.length}명)`,
+        ...qualified.map((p, i) => `${i + 1}. ${p.name} (${p.score.toLocaleString()}점)`)
+      ].join('\n');
+
+      document.getElementById('canyonChatOut').value = chatLine || `${threshold.toLocaleString()}점 초과 인원이 없습니다.`;
+      document.getElementById('canyonMailOut').value = mailLines;
+      return qualified.length;
+    }
+
     async function analyzeCanyonImages() {
       const imgs = uploadedImages.canyon;
       if (imgs.length === 0) return showToast('⚠️ 협곡전 스크린샷을 먼저 업로드해 주세요.');
-      const threshold = parseInt(document.getElementById('canyonThreshold').value, 10) || 2000;
       const btn = document.getElementById('canyonAnalyzeBtn');
       btn.disabled = true;
       btn.textContent = '⏳ Gemini 분석 중...';
@@ -2179,19 +2407,9 @@ Rules:
           }
         }
 
-        const qualified = Array.from(dedup.entries())
-          .filter(([_, score]) => score > threshold)
-          .sort((a, b) => b[1] - a[1]);
-
-        const chatLine = qualified.map(([name]) => name).join(', ');
-        const mailLines = [
-          `[ViVa] 협곡전 ${threshold.toLocaleString()}점 초과 참여자 명단 (총 ${qualified.length}명)`,
-          ...qualified.map(([name, score], i) => `${i + 1}. ${name} (${score.toLocaleString()}점)`)
-        ].join('\n');
-
-        document.getElementById('canyonChatOut').value = chatLine || `${threshold}점 초과 인원이 없습니다.`;
-        document.getElementById('canyonMailOut').value = mailLines;
-        showToast(`✅ 총 ${qualified.length}명의 기준 점수 초과자를 추출했습니다.`);
+        canyonExtractedPlayers = Array.from(dedup.entries()).map(([name, score]) => ({ name, score }));
+        const matchedCount = renderCanyonOutputs() || 0;
+        showToast(`✅ 전체 ${canyonExtractedPlayers.length}명 중 기준 점수 초과자 ${matchedCount}명을 추출했습니다.`);
       } catch (err) {
         if (err.message !== 'Missing API Key') alert('협곡전 분석 오류: ' + err.message);
       } finally {
@@ -2233,6 +2451,7 @@ Rules:
 
         arenaMembers = Array.from(byRank.values()).sort((a, b) => a.rank - b.rank);
         document.getElementById('arenaCountBadge').textContent = `인식된 인원: ${arenaMembers.length}명`;
+        syncArenaEditBox();
         drawArenaCanvas(arenaMembers);
         showToast(`✅ ${arenaMembers.length}명의 경기장 순위표 이미지를 생성했습니다.`);
       } catch (err) {
@@ -2361,11 +2580,50 @@ Rules:
       });
     }
 
+    function syncArenaEditBox() {
+      const wrap = document.getElementById('arenaQuickEditWrap');
+      const box = document.getElementById('arenaEditTextarea');
+      if (arenaMembers.length === 0) {
+        wrap.classList.add('hidden');
+        box.value = '';
+        return;
+      }
+      wrap.classList.remove('hidden');
+      box.value = arenaMembers.map(m => `#${m.rank} | ${m.name} | ${m.power}`).join('\n');
+    }
+
+    function applyArenaEdits() {
+      const raw = document.getElementById('arenaEditTextarea').value;
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const edited = [];
+
+      for (const line of lines) {
+        const parts = line.split('|').map(s => s.trim());
+        if (parts.length >= 3) {
+          const rank = parseInt(parts[0].replace(/^#/, ''), 10);
+          const name = parts[1];
+          const power = parts.slice(2).join(' | ');
+          if (!Number.isNaN(rank) && name) {
+            edited.push({ rank, name, power });
+          }
+        }
+      }
+
+      if (edited.length === 0) {
+        return showToast('⚠️ 인식된 유효한 줄이 없습니다. (#순위 | 닉네임 | 전투력 형식)');
+      }
+
+      arenaMembers = edited.sort((a, b) => a.rank - b.rank);
+      document.getElementById('arenaCountBadge').textContent = `인식된 인원: ${arenaMembers.length}명`;
+      syncArenaEditBox();
+      drawArenaCanvas(arenaMembers);
+      showToast(`🔄 수정된 ${arenaMembers.length}명 기준으로 순위표 PNG를 다시 그렸습니다.`);
+    }
+
     function copyArenaText() {
       if (arenaMembers.length === 0) return showToast('⚠️ 먼저 경기장 순위를 추출해 주세요.');
       const txt = arenaMembers.map(m => `#${m.rank} ${m.name} (${m.power})`).join('\n');
-      navigator.clipboard.writeText(txt);
-      showToast('📝 경기장 순위 텍스트가 복사되었습니다.');
+      copyToClipboard(txt, '📝 경기장 순위 텍스트가 복사되었습니다.');
     }
 
     // =========================================================
@@ -2398,12 +2656,26 @@ Rules:
       }
     };
 
+    function hideMailStaleBadge() {
+      const el = document.getElementById('mailTranslationStaleBadge');
+      if (el) el.classList.add('hidden');
+    }
+
+    function onMailKoreanInput() {
+      const el = document.getElementById('mailTranslationStaleBadge');
+      if (el && lastTranslatedEnglish) {
+        el.classList.remove('hidden');
+      }
+      updateFinalMailOutput();
+    }
+
     function applyMailPreset(key) {
       const p = MAIL_PRESETS[key];
       if (!p) return;
       document.getElementById('mailSubjectInput').value = p.subject;
       document.getElementById('mailKoreanInput').value = p.ko;
       lastTranslatedEnglish = '';
+      hideMailStaleBadge();
       updateFinalMailOutput();
     }
 
@@ -2440,6 +2712,7 @@ Rules:
       document.getElementById('mailSubjectInput').value = found.subject;
       document.getElementById('mailKoreanInput').value = found.ko;
       lastTranslatedEnglish = '';
+      hideMailStaleBadge();
       updateFinalMailOutput();
     }
 
@@ -2466,6 +2739,7 @@ ${ko}`;
         const raw = await callGeminiAPI([{ text: prompt }], 'application/json');
         const parsed = JSON.parse(raw);
         lastTranslatedEnglish = (parsed.english || '').trim();
+        hideMailStaleBadge();
         updateFinalMailOutput();
         showToast('🌐 영문 번역이 완료되었습니다.');
       } catch (err) {
@@ -2506,8 +2780,7 @@ ${ko}`;
     function copyTextById(id) {
       const el = document.getElementById(id);
       if (!el || !el.value) return showToast('⚠️ 복사할 내용이 없습니다.');
-      navigator.clipboard.writeText(el.value);
-      showToast('📋 클립보드에 복사되었습니다.');
+      copyToClipboard(el.value, '📋 클립보드에 복사되었습니다.');
     }
 
     // =========================================================
@@ -2596,7 +2869,7 @@ ${ko}`;
           // Strip optional leading rank marker such as "#1 ", "1. ", "1) ", or "1\t" when followed by name & score
           trimmed = trimmed.replace(/^(?:#\d+\s*|\d+[\.\)]\s*|\d+\t+)/, '').trim();
 
-          const match = trimmed.match(/^(.*?)[\t,\s]+([\d,]+(?:\.\d+)?)\s*$/);
+          const match = trimmed.match(/^(.*?)[\t,\s]+([\d,]+(?:\.\d+)?)\s*(?:점|pts?)?\s*$/i);
           if (!match) continue;
 
           const name = match[1].replace(/[,\t]+$/, '').trim();
@@ -2903,24 +3176,12 @@ ${namesLine}
         showToast('🧪 시뮬레이션 샘플 데이터(15명, 0점자 2명 포함)를 불러왔습니다.');
       });
 
-      btnCopyOutput.addEventListener('click', () => {
+      btnCopyOutput.addEventListener('click', async () => {
         const textToCopy = outputAnnouncement.value;
         if (!textToCopy) return;
 
-        outputAnnouncement.focus();
-        outputAnnouncement.select();
-        outputAnnouncement.setSelectionRange(0, 99999);
-
-        let copied = false;
-        try {
-          copied = document.execCommand('copy');
-        } catch (err) {
-          copied = false;
-        }
-
-        if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(textToCopy).catch(() => {});
-        }
+        const ok = await copyToClipboard(textToCopy, '📋 R등급 공지문구가 클립보드에 복사되었습니다.');
+        if (!ok) return;
 
         const iconEl = document.getElementById('rr_copyBtnIcon');
         const textEl = document.getElementById('rr_copyBtnText');
@@ -2929,7 +3190,6 @@ ${namesLine}
         textEl.textContent = '복사 완료! 인게임 우편에 붙여넣기 하세요';
         btnCopyOutput.classList.remove('bg-amber-500', 'hover:bg-amber-400', 'text-slate-950');
         btnCopyOutput.classList.add('bg-emerald-600', 'hover:bg-emerald-500', 'text-white');
-        showToast('📋 R등급 공지문구가 클립보드에 복사되었습니다.');
 
         setTimeout(() => {
           iconEl.textContent = '📋';
@@ -2955,6 +3215,7 @@ ${namesLine}
         document.getElementById('mailSubjectInput').value = subject;
         document.getElementById('mailKoreanInput').value = text;
         lastTranslatedEnglish = '';
+        hideMailStaleBadge();
         updateFinalMailOutput();
         switchMailSubTab('general');
         showToast('✉️ 공지문구가 우편 에디터로 전송되었습니다. [Gemini 영문 번역]을 눌러 영문화할 수 있습니다.');
