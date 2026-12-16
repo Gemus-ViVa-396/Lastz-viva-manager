@@ -322,10 +322,16 @@
         <div class="space-y-2 pt-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-semibold text-slate-300">📋 생성된 전력 & 전략 브리핑 리포트</span>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <span id="analysisCharCount" class="text-xs font-mono-num text-slate-400">0 / 3,000자</span>
+              <button onclick="copyPowerCard()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-sky-300 border border-slate-700 transition">
+                📋 카드 이미지 복사
+              </button>
+              <button onclick="downloadPowerCard()" class="px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-xs font-bold text-sky-200 border border-sky-500/40 transition">
+                🖼️ 브리핑 PNG 다운로드
+              </button>
               <button onclick="copyAnalysisText()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-amber-300 border border-slate-700 transition">
-                📋 분석 결과 복사
+                📋 텍스트 복사
               </button>
               <button onclick="sendAnalysisToMail()" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-xs font-bold text-slate-950 transition">
                 ✉️ 우편 공지 탭으로 보내기
@@ -334,6 +340,16 @@
           </div>
           <textarea id="analysisOutputArea" rows="13" readonly placeholder="상대 서버 번호(및 상대 연맹)를 선택하면 전력 비교 및 리그 전략 리포트가 자동으로 생성됩니다."
             class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed focus:outline-none font-sans"></textarea>
+
+          <!-- Briefing Card PNG Preview -->
+          <div id="powerCardPreviewWrap" class="hidden pt-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-sky-300">🖼️ 브리핑 인포그래픽 카드 미리보기 (카톡·디스코드 공유용)</span>
+            </div>
+            <div class="overflow-x-auto bg-slate-950 rounded-xl p-3 border border-slate-800 flex justify-center">
+              <canvas id="powerCardCanvas" class="max-w-full h-auto rounded-lg shadow-xl"></canvas>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1477,6 +1493,9 @@
       window._lastAnalysisSubject = '';
       window._lastAnalysisEn = '';
       window._lastAnalysisKo = '';
+      window._lastPowerCardData = null;
+      const cardWrap = document.getElementById('powerCardPreviewWrap');
+      if (cardWrap) cardWrap.classList.add('hidden');
 
       const banner = document.getElementById('vsDecisionBanner');
       const grid = document.getElementById('vsOutcomeGrid');
@@ -1828,6 +1847,54 @@
 - 전력 진단: ${diagKo}`;
 
       setAnalysisOutput(subject, enText, koText, lang);
+
+      drawPowerCard({
+        mode: 'svs',
+        title: `SvS 서버전 전력 비교 · ${mySrv}서버 vs ${oppSrv}서버`,
+        subtitle: `${posKo} · 기준: ${new Date().toLocaleDateString('ko-KR')}`,
+        badgeText: postureBadge,
+        badgeTone: top5Pct >= 5 && powerPct >= 3 ? 'rose' : (top5Pct <= -5 && powerPct <= -5 ? 'sky' : 'amber'),
+        summaryText: postureKo,
+        bars: [
+          {
+            label: '상위 5개 주력 합산 (실전 화력)',
+            myLabel: `${mySrv} Top 5`,
+            myValStr: formatPower(myTop5Power),
+            myNum: myTop5Power,
+            oppLabel: `${oppSrv} Top 5`,
+            oppValStr: formatPower(oppTop5Power),
+            oppNum: oppTop5Power,
+            diffText: `${formatSignedPct(top5Pct)} (${formatSignedPower(top5Diff)})`,
+            diff: top5Diff
+          },
+          {
+            label: '서버 전체 연맹 합산',
+            myLabel: `${mySrv} (${myList.length}개)`,
+            myValStr: formatPower(myTotalPower),
+            myNum: myTotalPower,
+            oppLabel: `${oppSrv} (${oppList.length}개)`,
+            oppValStr: formatPower(oppTotalPower),
+            oppNum: oppTotalPower,
+            diffText: `${formatSignedPct(powerPct)} (${formatSignedPower(powerDiff)})`,
+            diff: powerDiff
+          },
+          {
+            label: '전 연맹 총 가용 인원수',
+            myLabel: `${mySrv}서버`,
+            myValStr: `${myTotalMembers.toLocaleString()}명`,
+            myNum: myTotalMembers,
+            oppLabel: `${oppSrv}서버`,
+            oppValStr: `${oppTotalMembers.toLocaleString()}명`,
+            oppNum: oppTotalMembers,
+            diffText: `${memberDiff >= 0 ? '+' : ''}${memberDiff}명`,
+            diff: memberDiff
+          }
+        ],
+        svsLeftTitle: `🛡️ ${mySrv}서버 Top 5`,
+        svsLeftRows: myTop5.map(a => `#${a.rank} [${a.tag}] ${a.powerStr} (${a.members}/100)`),
+        svsRightTitle: `⚔️ ${oppSrv}서버 Top 5`,
+        svsRightRows: oppTop5.map(a => `#${a.rank} [${a.tag}] ${a.powerStr} (${a.members}/100)`)
+      });
     }
 
     // 2) Alliance Duel (VS) 1:1 Power + 4-Week League Decision Simulator
@@ -2021,6 +2088,53 @@
   → ${autoReasonKo}`;
 
       setAnalysisOutput(subject, enText, koText, lang);
+
+      drawPowerCard({
+        mode: 'vs',
+        title: `연맹 대결(VS) 전력 비교 · [${myA.tag}] vs [${oppA.tag}]`,
+        subtitle: `${tierInfo.nameKo}${svsWeek === 'defend' ? ' · 🛡️SvS 전략수비' : svsWeek === 'invade' ? ' · ⚔️SvS 침공주간' : ''} · 전적 [${patternKo}]`,
+        badgeText: isPush ? '🔥 금주 권고: 총력전 (승리 목표)' : '🛡️ 금주 권고: 자원 비축 (쉬어가기)',
+        badgeTone: isPush ? 'emerald' : 'amber',
+        summaryText: autoReasonKo,
+        bars: [
+          {
+            label: '연맹 총전투력 (1:1)',
+            myLabel: `[${myA.tag}] S${mySrv} #${myA.rank}`,
+            myValStr: myA.powerStr,
+            myNum: myA.powerRaw,
+            oppLabel: `[${oppA.tag}] S${oppSrv} #${oppA.rank}`,
+            oppValStr: oppA.powerStr,
+            oppNum: oppA.powerRaw,
+            diffText: `${formatSignedPct(powerPct)} (${formatSignedPower(powerDiff)})`,
+            diff: powerDiff
+          },
+          {
+            label: '가용 인원수 (일일 상자 물량)',
+            myLabel: `[${myA.tag}]`,
+            myValStr: `${myA.members}/${myA.maxMembers || 100}명`,
+            myNum: myA.members,
+            oppLabel: `[${oppA.tag}]`,
+            oppValStr: `${oppA.members}/${oppA.maxMembers || 100}명`,
+            oppNum: oppA.members,
+            diffText: `${memberDiff >= 0 ? '+' : ''}${memberDiff}명`,
+            diff: memberDiff
+          },
+          {
+            label: '1인당 평균 전투력',
+            myLabel: `[${myA.tag}] 평균`,
+            myValStr: formatPower(myAvg),
+            myNum: myAvg,
+            oppLabel: `[${oppA.tag}] 평균`,
+            oppValStr: formatPower(oppAvg),
+            oppNum: oppAvg,
+            diffText: `${formatSignedPct(avgPct)}`,
+            diff: avgDiff
+          }
+        ],
+        footerNote: proj.rem === 0
+          ? `🏁 4주 최종 전적: ${proj.wins}승 ${proj.losses}패 (${proj.winCase.rankRange}) · ${winRewardDescKo}`
+          : `✅ 승리 시(${proj.bestW}승 ${proj.bestL}패): ${proj.winCase.rankRange}  |  ❌ 패배 시(${proj.worstW}승 ${proj.worstL}패): ${proj.lossCase.rankRange}`
+      });
     }
 
     // 3) Glory War Power Analysis (Attack vs Defense + Alliance Help Reminder)
@@ -2108,6 +2222,51 @@
 
         setAnalysisOutput(subject, enText, koText, lang);
 
+        drawPowerCard({
+          mode: 'glory',
+          title: `영광의 전투 [공격] · [${myA.tag}] vs [${oppA.tag}]`,
+          subtitle: `[${myA.tag}] 공격 측(AC1 파괴) vs [${oppA.tag}] (S${oppSrv} #${oppA.rank}) 수비 측`,
+          badgeText: powerPct >= 8 && avgPct >= 0 ? '⚔️ 공격 화력 우위' : (powerPct <= -8 ? '⚠️ 열세 공격전 · 집중 돌파 필요' : '⚖️ 팽팽한 접전 구도'),
+          badgeTone: powerPct >= 8 && avgPct >= 0 ? 'emerald' : (powerPct <= -8 ? 'rose' : 'amber'),
+          summaryText: diagKo,
+          bars: [
+            {
+              label: '① 연맹 총전투력 (AC1 돌파 화력)',
+              myLabel: `[${myA.tag}] 공격`,
+              myValStr: myA.powerStr,
+              myNum: myA.powerRaw,
+              oppLabel: `[${oppA.tag}] 수비`,
+              oppValStr: oppA.powerStr,
+              oppNum: oppA.powerRaw,
+              diffText: `${formatSignedPct(powerPct)} (${formatSignedPower(powerDiff)})`,
+              diff: powerDiff
+            },
+            {
+              label: '② 1인당 평균 전투력 (돌파 밀도)',
+              myLabel: `[${myA.tag}] 평균`,
+              myValStr: formatPower(myAvg),
+              myNum: myAvg,
+              oppLabel: `[${oppA.tag}] 평균`,
+              oppValStr: formatPower(oppAvg),
+              oppNum: oppAvg,
+              diffText: `${formatSignedPct(avgPct)}`,
+              diff: avgDiff
+            },
+            {
+              label: '③ 가용 인원수 (AC1 내구도 차감)',
+              myLabel: `[${myA.tag}]`,
+              myValStr: `${myA.members}/${myA.maxMembers || 100}명`,
+              myNum: myA.members,
+              oppLabel: `[${oppA.tag}]`,
+              oppValStr: `${oppA.members}/${oppA.maxMembers || 100}명`,
+              oppNum: oppA.members,
+              diffText: `${memberDiff >= 0 ? '+' : ''}${memberDiff}명`,
+              diff: memberDiff
+            }
+          ],
+          footerNote: `🤝 ${helpNoticeKo}`
+        });
+
       } else {
         renderMetricCards([
           {
@@ -2171,6 +2330,51 @@
 - 연맹원 당부: ${helpNoticeKo}`;
 
         setAnalysisOutput(subject, enText, koText, lang);
+
+        drawPowerCard({
+          mode: 'glory',
+          title: `영광의 전투 [수비] · [${myA.tag}] vs [${oppA.tag}]`,
+          subtitle: `[${myA.tag}] 수비 측(AC1 방어) vs [${oppA.tag}] (S${oppSrv} #${oppA.rank}) 공격 측`,
+          badgeText: memberDiff >= 3 && powerPct >= -5 ? '🛡️ 수비 방어 유리' : (powerPct <= -10 && memberDiff < 0 ? '⚠️ 열세 수비전 · 치료 회전 집중' : '⚖️ 대등한 수비전'),
+          badgeTone: memberDiff >= 3 && powerPct >= -5 ? 'sky' : (powerPct <= -10 && memberDiff < 0 ? 'rose' : 'amber'),
+          summaryText: diagKo,
+          bars: [
+            {
+              label: '① 가용 인원수 (AC1 수비·회복 물량)',
+              myLabel: `[${myA.tag}] 수비`,
+              myValStr: `${myA.members}/${myA.maxMembers || 100}명`,
+              myNum: myA.members,
+              oppLabel: `[${oppA.tag}] 공격`,
+              oppValStr: `${oppA.members}/${oppA.maxMembers || 100}명`,
+              oppNum: oppA.members,
+              diffText: `${memberDiff >= 0 ? '+' : ''}${memberDiff}명`,
+              diff: memberDiff
+            },
+            {
+              label: '② 연맹 총전투력',
+              myLabel: `[${myA.tag}]`,
+              myValStr: myA.powerStr,
+              myNum: myA.powerRaw,
+              oppLabel: `[${oppA.tag}]`,
+              oppValStr: oppA.powerStr,
+              oppNum: oppA.powerRaw,
+              diffText: `${formatSignedPct(powerPct)} (${formatSignedPower(powerDiff)})`,
+              diff: powerDiff
+            },
+            {
+              label: '③ 서버 외곽 지원 체급 (전 연맹 합산)',
+              myLabel: `${mySrv}서버`,
+              myValStr: formatPower(mySrvTotal),
+              myNum: mySrvTotal,
+              oppLabel: `${oppSrv}서버`,
+              oppValStr: formatPower(oppSrvTotal),
+              oppNum: oppSrvTotal,
+              diffText: `${formatSignedPct(srvPct)}`,
+              diff: srvDiff
+            }
+          ],
+          footerNote: `🤝 ${helpNoticeKo}`
+        });
       }
     }
 
@@ -2192,6 +2396,231 @@
       switchTab('mail');
       switchMailSubTab('general');
       showToast('✉️ 전력 분석 내용이 우편 공지 탭에 자동 입력되었습니다.');
+    }
+
+    function wrapCanvasText(ctx, text, maxWidth) {
+      const words = String(text || '').split(/\s+/);
+      const lines = [];
+      let current = '';
+      for (const word of words) {
+        const test = current ? `${current} ${word}` : word;
+        if (ctx.measureText(test).width <= maxWidth) {
+          current = test;
+        } else {
+          if (current) lines.push(current);
+          current = word;
+        }
+      }
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    function drawPowerCard(data) {
+      window._lastPowerCardData = data;
+      const wrap = document.getElementById('powerCardPreviewWrap');
+      const canvas = document.getElementById('powerCardCanvas');
+      if (!canvas || !wrap) return;
+      wrap.classList.remove('hidden');
+
+      const ctx = canvas.getContext('2d');
+      const W = 820;
+      const pad = 22;
+      const innerW = W - pad * 2;
+
+      // Measure summary lines
+      ctx.font = '500 13px "Noto Sans KR", sans-serif';
+      const summaryLines = wrapCanvasText(ctx, data.summaryText, innerW - 28);
+      const summaryBoxH = 44 + summaryLines.length * 19 + 10;
+
+      const headerH = 74;
+      const barsCount = (data.bars || []).length;
+      const barCardH = 78;
+      const barsTotalH = barsCount * (barCardH + 10);
+      const hasSvsLineup = Boolean(data.svsLeftRows && data.svsRightRows);
+      const svsBoxH = hasSvsLineup ? (36 + Math.max(data.svsLeftRows.length, data.svsRightRows.length) * 22 + 12) : 0;
+      const hasFooter = Boolean(data.footerNote);
+      const footerH = hasFooter ? 42 : 0;
+
+      const H = pad + headerH + 12 + summaryBoxH + 14 + barsTotalH + (hasSvsLineup ? svsBoxH + 10 : 0) + (hasFooter ? footerH + 6 : 0) + pad - 6;
+
+      canvas.width = W;
+      canvas.height = H;
+
+      // Background
+      ctx.fillStyle = '#0b0f19';
+      ctx.fillRect(0, 0, W, H);
+
+      let y = pad;
+
+      // Header Box
+      const grad = ctx.createLinearGradient(0, y, W, y);
+      grad.addColorStop(0, '#1e293b');
+      grad.addColorStop(1, '#0f172a');
+      ctx.fillStyle = grad;
+      ctx.fillRect(pad, y, innerW, headerH);
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(pad, y, innerW, headerH);
+
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = '800 20px "Noto Sans KR", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(data.title, pad + 16, y + 32);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '500 13px "Noto Sans KR", sans-serif';
+      ctx.fillText(data.subtitle, pad + 16, y + 56);
+
+      y += headerH + 12;
+
+      // Verdict / Summary Box
+      const toneMap = {
+        emerald: { bg: 'rgba(6, 78, 59, 0.45)', border: '#10b981', badgeBg: '#10b981', badgeText: '#022c22' },
+        rose: { bg: 'rgba(136, 19, 55, 0.42)', border: '#f43f5e', badgeBg: '#f43f5e', badgeText: '#fff1f2' },
+        sky: { bg: 'rgba(12, 74, 110, 0.45)', border: '#38bdf8', badgeBg: '#38bdf8', badgeText: '#082f49' },
+        amber: { bg: 'rgba(120, 53, 15, 0.42)', border: '#f59e0b', badgeBg: '#f59e0b', badgeText: '#1e1b4b' }
+      };
+      const tone = toneMap[data.badgeTone] || toneMap.amber;
+
+      ctx.fillStyle = tone.bg;
+      ctx.fillRect(pad, y, innerW, summaryBoxH);
+      ctx.strokeStyle = tone.border;
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(pad, y, innerW, summaryBoxH);
+
+      // Badge pill
+      ctx.font = '700 13px "Noto Sans KR", sans-serif';
+      const badgeW = ctx.measureText(data.badgeText).width + 20;
+      ctx.fillStyle = tone.badgeBg;
+      ctx.fillRect(pad + 14, y + 12, badgeW, 24);
+      ctx.fillStyle = tone.badgeText;
+      ctx.textAlign = 'left';
+      ctx.fillText(data.badgeText, pad + 24, y + 29);
+
+      // Summary lines
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '500 13px "Noto Sans KR", sans-serif';
+      summaryLines.forEach((line, idx) => {
+        ctx.fillText(line, pad + 14, y + 54 + idx * 19);
+      });
+
+      y += summaryBoxH + 14;
+
+      // Comparison Metric Bars
+      for (const bar of (data.bars || [])) {
+        ctx.fillStyle = '#111827';
+        ctx.fillRect(pad, y, innerW, barCardH);
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(pad, y, innerW, barCardH);
+
+        // Top row: label + diff pill
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '700 13px "Noto Sans KR", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(bar.label, pad + 14, y + 22);
+
+        ctx.font = '700 12px "JetBrains Mono", monospace';
+        const diffColor = bar.diff > 0 ? '#34d399' : (bar.diff < 0 ? '#fb7185' : '#94a3b8');
+        ctx.fillStyle = diffColor;
+        ctx.textAlign = 'right';
+        ctx.fillText(bar.diffText, pad + innerW - 14, y + 22);
+
+        // Values row
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '600 12px "Noto Sans KR", sans-serif';
+        ctx.fillText(`${bar.myLabel}: `, pad + 14, y + 45);
+        const myLblW = ctx.measureText(`${bar.myLabel}: `).width;
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 15px "JetBrains Mono", monospace';
+        ctx.fillText(bar.myValStr, pad + 14 + myLblW, y + 46);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '700 15px "JetBrains Mono", monospace';
+        const oppValW = ctx.measureText(bar.oppValStr).width;
+        ctx.fillText(bar.oppValStr, pad + innerW - 14, y + 46);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 12px "Noto Sans KR", sans-serif';
+        ctx.fillText(`${bar.oppLabel}: `, pad + innerW - 14 - oppValW, y + 45);
+
+        // Dual proportional bar
+        const barX = pad + 14;
+        const barY = y + 56;
+        const barW = innerW - 28;
+        const barH = 10;
+        const total = (bar.myNum || 0) + (bar.oppNum || 0);
+        const myRatio = total > 0 ? Math.max(0.12, Math.min(0.88, bar.myNum / total)) : 0.5;
+        const myBarW = Math.round(barW * myRatio) - 2;
+        const oppBarW = barW - myBarW - 4;
+
+        ctx.fillStyle = '#f59e0b';
+        ctx.fillRect(barX, barY, myBarW, barH);
+        ctx.fillStyle = '#475569';
+        ctx.fillRect(barX + myBarW + 4, barY, oppBarW, barH);
+
+        y += barCardH + 10;
+      }
+
+      // SvS Top 5 Side-by-side
+      if (hasSvsLineup) {
+        const colW = (innerW - 12) / 2;
+        [
+          { title: data.svsLeftTitle, rows: data.svsLeftRows, x: pad, color: '#fbbf24' },
+          { title: data.svsRightTitle, rows: data.svsRightRows, x: pad + colW + 12, color: '#fb7185' }
+        ].forEach(col => {
+          ctx.fillStyle = '#111827';
+          ctx.fillRect(col.x, y, colW, svsBoxH);
+          ctx.strokeStyle = '#1e293b';
+          ctx.strokeRect(col.x, y, colW, svsBoxH);
+
+          ctx.fillStyle = col.color;
+          ctx.font = '700 13px "Noto Sans KR", sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(col.title, col.x + 12, y + 23);
+
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = '500 12px "JetBrains Mono", monospace';
+          col.rows.forEach((rowTxt, idx) => {
+            ctx.fillText(rowTxt, col.x + 12, y + 46 + idx * 22);
+          });
+        });
+        y += svsBoxH + 10;
+      }
+
+      // Footer Note (VS outcomes or Glory War Help reminder)
+      if (hasFooter) {
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(pad, y, innerW, footerH);
+        ctx.strokeStyle = '#334155';
+        ctx.strokeRect(pad, y, innerW, footerH);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '600 12px "Noto Sans KR", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(data.footerNote, W / 2, y + 25);
+      }
+    }
+
+    function downloadPowerCard() {
+      if (!window._lastPowerCardData) return showToast('⚠️ 먼저 전력 분석 리포트를 생성해 주세요.');
+      const canvas = document.getElementById('powerCardCanvas');
+      const link = document.createElement('a');
+      const modeTag = (window._lastPowerCardData.mode || 'power').toUpperCase();
+      link.download = `ViVa_${modeTag}_Briefing_${new Date().toISOString().slice(0, 10)}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function copyPowerCard() {
+      if (!window._lastPowerCardData) return showToast('⚠️ 먼저 전력 분석 리포트를 생성해 주세요.');
+      const canvas = document.getElementById('powerCardCanvas');
+      canvas.toBlob(blob => {
+        if (!blob) return;
+        navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
+          .then(() => showToast('📋 전력 브리핑 카드 이미지가 클립보드에 복사되었습니다.'))
+          .catch(() => showToast('⚠️ 브라우저 보안 설정으로 클립보드 복사가 제한되었습니다. PNG 다운로드 버튼을 이용해 주세요.'));
+      });
     }
 
     // =========================================================
