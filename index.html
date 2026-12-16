@@ -383,24 +383,62 @@
           </div>
         </div>
 
-        <!-- Upload Area -->
-        <div id="canyonDropZone" onclick="document.getElementById('canyonFileInput').click()"
-          class="border-2 border-dashed border-slate-700 hover:border-amber-500/70 rounded-2xl p-6 text-center cursor-pointer bg-slate-900/50 transition">
-          <p class="text-sm font-semibold text-slate-200">📸 협곡전 점수 스크린샷 업로드 (클릭 또는 드래그 / Ctrl+V 붙여넣기)</p>
-          <p class="text-xs text-slate-400 mt-1">여러 장 동시 선택 가능 · 닉네임 및 개인 점수 자동 인식</p>
-          <input id="canyonFileInput" type="file" accept="image/*" multiple onchange="handleImageUpload(event, 'canyon')" class="hidden" />
+        <!-- Team 1 & Team 2 Upload Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Team 1 -->
+          <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-3.5 space-y-3" onclick="setActiveCanyonPasteTeam(1)">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-500/30">TEAM 1</span>
+                <input id="canyonTeam1Name" type="text" value="1팀" oninput="saveCanyonConfig(); renderCanyonOutputs();"
+                  class="w-28 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs font-bold text-white focus:border-amber-500 focus:outline-none" />
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="canyon1UploadCount" class="hidden text-[11px] font-mono-num text-amber-300"></span>
+                <button type="button" onclick="event.stopPropagation(); clearImages('canyon1');" class="text-xs text-slate-400 hover:text-rose-400">🗑️ 초기화</button>
+              </div>
+            </div>
+
+            <div id="canyonDropZone1" onclick="setActiveCanyonPasteTeam(1); document.getElementById('canyon1FileInput').click();"
+              class="border-2 border-dashed border-slate-700 hover:border-amber-500/70 rounded-xl p-4 text-center cursor-pointer bg-slate-950/60 transition">
+              <p class="text-xs font-semibold text-slate-200">📸 1팀 점수 스크린샷 업로드</p>
+              <p class="text-[11px] text-slate-400 mt-1">클릭 · 드래그 · Ctrl+V 붙여넣기</p>
+              <input id="canyon1FileInput" type="file" accept="image/*" multiple onchange="handleImageUpload(event, 'canyon1')" class="hidden" />
+            </div>
+
+            <div id="canyon1PreviewGrid" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Team 2 -->
+          <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-3.5 space-y-3" onclick="setActiveCanyonPasteTeam(2)">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 text-xs font-bold border border-sky-500/30">TEAM 2</span>
+                <input id="canyonTeam2Name" type="text" value="2팀" oninput="saveCanyonConfig(); renderCanyonOutputs();"
+                  class="w-28 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs font-bold text-white focus:border-sky-500 focus:outline-none" />
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="canyon2UploadCount" class="hidden text-[11px] font-mono-num text-sky-300"></span>
+                <button type="button" onclick="event.stopPropagation(); clearImages('canyon2');" class="text-xs text-slate-400 hover:text-rose-400">🗑️ 초기화</button>
+              </div>
+            </div>
+
+            <div id="canyonDropZone2" onclick="setActiveCanyonPasteTeam(2); document.getElementById('canyon2FileInput').click();"
+              class="border-2 border-dashed border-slate-700 hover:border-sky-500/70 rounded-xl p-4 text-center cursor-pointer bg-slate-950/60 transition">
+              <p class="text-xs font-semibold text-slate-200">📸 2팀 점수 스크린샷 업로드 (선택)</p>
+              <p class="text-[11px] text-slate-400 mt-1">1팀만 출전 시 비워두면 1팀만 출력됩니다</p>
+              <input id="canyon2FileInput" type="file" accept="image/*" multiple onchange="handleImageUpload(event, 'canyon2')" class="hidden" />
+            </div>
+
+            <div id="canyon2PreviewGrid" class="flex flex-wrap gap-2"></div>
+          </div>
         </div>
 
-        <div id="canyonPreviewGrid" class="flex flex-wrap gap-2"></div>
-
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-3">
-            <button onclick="clearImages('canyon')" class="text-xs text-slate-400 hover:text-rose-400">🗑️ 이미지 초기화</button>
-            <span id="canyonUploadCount" class="hidden text-xs font-mono-num text-amber-300"></span>
-          </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <span id="canyonPasteTargetLabel" class="text-[11px] text-slate-400">📋 Ctrl+V 붙여넣기 대상: <strong class="text-amber-300">1팀</strong> (해당 팀 박스를 클릭해 전환)</span>
           <button id="canyonAnalyzeBtn" onclick="analyzeCanyonImages()"
             class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 transition">
-            🔍 Gemini AI 점수 추출 실행
+            🔍 Gemini AI 팀별 점수 추출 실행
           </button>
         </div>
       </div>
@@ -486,10 +524,19 @@
       <!-- Canvas Output -->
       <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span id="arenaCountBadge" class="text-xs font-semibold text-slate-300">인식된 인원: 0명</span>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="arenaCountBadge" class="text-xs font-semibold text-slate-300">인식된 인원: 0명</span>
+            <span id="arenaSavedBadge" class="hidden text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono-num"></span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button onclick="exportArenaJson()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700" title="다른 기기로 옮기거나 보관할 때 JSON으로 저장">💾 명단 백업</button>
+            <label class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700 cursor-pointer" title="백업한 명단 JSON 불러오기">
+              📂 불러오기
+              <input type="file" accept=".json" onchange="importArenaJson(event)" class="hidden" />
+            </label>
+            <button onclick="clearSavedArenaMembers()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-950/70 text-xs text-slate-400 hover:text-rose-300 border border-slate-700" title="저장된 경기장 명단 삭제">🗑️ 초기화</button>
             <button onclick="copyArenaText()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700">📝 텍스트 복사</button>
-            <button onclick="copyArenaCanvas()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-amber-300 border border-slate-700">📋 이미지 클립보드 복사</button>
+            <button onclick="copyArenaCanvas()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-amber-300 border border-slate-700">📋 이미지 복사</button>
             <button onclick="downloadArenaCanvas()" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-xs font-bold text-slate-950">🖼️ PNG 다운로드</button>
           </div>
         </div>
@@ -862,8 +909,9 @@
     let currentPowerMode = 'svs';      // 'svs' | 'vs' | 'glory'
     let currentPosition = 'pre';       // 'pre' | 'attack' | 'defense'
     let lastTranslatedEnglish = '';
-    let uploadedImages = { canyon: [], arena: [] };
-    let canyonExtractedPlayers = [];
+    let uploadedImages = { canyon1: [], canyon2: [], arena: [] };
+    let activeCanyonPasteTeam = 1;
+    let canyonExtractedTeams = { team1: [], team2: [] };
     let arenaMembers = [];
 
     // 4-Week VS League Record State: 'W' | 'L' | 'P' (Pending/Current)
@@ -881,6 +929,8 @@
       const savedTag = localStorage.getItem('viva_my_tag');
       const savedOppServer = localStorage.getItem('viva_opp_server');
       const savedCanyonThreshold = localStorage.getItem('viva_canyon_threshold');
+      const savedTeam1Name = localStorage.getItem('viva_canyon_team1');
+      const savedTeam2Name = localStorage.getItem('viva_canyon_team2');
       const savedArenaTitle = localStorage.getItem('viva_arena_title');
       const savedArenaLimit = localStorage.getItem('viva_arena_limit');
 
@@ -890,11 +940,14 @@
       if (savedCanyonThreshold !== null && savedCanyonThreshold !== '') {
         document.getElementById('canyonThreshold').value = savedCanyonThreshold;
       }
+      if (savedTeam1Name) document.getElementById('canyonTeam1Name').value = savedTeam1Name;
+      if (savedTeam2Name) document.getElementById('canyonTeam2Name').value = savedTeam2Name;
       if (savedArenaTitle) document.getElementById('arenaTitleInput').value = savedArenaTitle;
       if (savedArenaLimit) document.getElementById('arenaLimitSelect').value = savedArenaLimit;
 
-      // Setup Drag & Drop for Canyon & Arena
-      setupDropZone('canyonDropZone', 'canyon');
+      // Setup Drag & Drop for Canyon (Team 1 & 2) & Arena
+      setupDropZone('canyonDropZone1', 'canyon1');
+      setupDropZone('canyonDropZone2', 'canyon2');
       setupDropZone('arenaDropZone', 'arena');
 
       // Load VS league state
@@ -902,7 +955,9 @@
       renderVsWeekButtons();
 
       renderCustomTemplates();
-      drawEmptyArenaCanvas();
+      if (!loadSavedArenaMembers()) {
+        drawEmptyArenaCanvas();
+      }
       loadRankingsData(false);
 
       // Global paste listener for screenshots
@@ -917,11 +972,14 @@
           }
         }
         if (files.length > 0) {
-          const activeTab = !document.getElementById('panel-canyon').classList.contains('hidden') ? 'canyon'
-            : !document.getElementById('panel-arena').classList.contains('hidden') ? 'arena' : null;
-          if (activeTab) {
-            processImageFiles(files, activeTab);
-            showToast(`📋 클립보드 이미지 ${files.length}장이 추가되었습니다.`);
+          const isCanyon = !document.getElementById('panel-canyon').classList.contains('hidden');
+          const isArena = !document.getElementById('panel-arena').classList.contains('hidden');
+          const target = isCanyon ? (activeCanyonPasteTeam === 2 ? 'canyon2' : 'canyon1') : (isArena ? 'arena' : null);
+          if (target) {
+            processImageFiles(files, target);
+            const targetLabel = target === 'canyon1' ? (document.getElementById('canyonTeam1Name').value || '1팀')
+              : target === 'canyon2' ? (document.getElementById('canyonTeam2Name').value || '2팀') : '경기장';
+            showToast(`📋 [${targetLabel}]에 클립보드 이미지 ${files.length}장이 추가되었습니다.`);
           }
         }
       });
@@ -1157,6 +1215,20 @@
 
     function saveCanyonConfig() {
       localStorage.setItem('viva_canyon_threshold', document.getElementById('canyonThreshold').value.trim());
+      localStorage.setItem('viva_canyon_team1', document.getElementById('canyonTeam1Name').value.trim() || '1팀');
+      localStorage.setItem('viva_canyon_team2', document.getElementById('canyonTeam2Name').value.trim() || '2팀');
+    }
+
+    function setActiveCanyonPasteTeam(teamNum) {
+      activeCanyonPasteTeam = teamNum;
+      const t1 = document.getElementById('canyonTeam1Name').value.trim() || '1팀';
+      const t2 = document.getElementById('canyonTeam2Name').value.trim() || '2팀';
+      const lbl = document.getElementById('canyonPasteTargetLabel');
+      if (lbl) {
+        lbl.innerHTML = teamNum === 2
+          ? `📋 Ctrl+V 붙여넣기 대상: <strong class="text-sky-300">${t2}</strong> (해당 팀 박스를 클릭해 전환)`
+          : `📋 Ctrl+V 붙여넣기 대상: <strong class="text-amber-300">${t1}</strong> (해당 팀 박스를 클릭해 전환)`;
+      }
     }
 
     function saveArenaConfig() {
@@ -2780,34 +2852,58 @@
     // TAB 2: CANYON CLASH EXTRACTION
     // =========================================================
     function renderCanyonOutputs() {
-      if (canyonExtractedPlayers.length === 0) return;
+      const has1 = canyonExtractedTeams.team1.length > 0;
+      const has2 = canyonExtractedTeams.team2.length > 0;
+      if (!has1 && !has2) return 0;
+
       const rawVal = parseInt(document.getElementById('canyonThreshold').value, 10);
       const threshold = Number.isNaN(rawVal) ? 2000 : rawVal;
+      const t1Name = document.getElementById('canyonTeam1Name').value.trim() || '1팀';
+      const t2Name = document.getElementById('canyonTeam2Name').value.trim() || '2팀';
 
-      const qualified = canyonExtractedPlayers
-        .filter(p => p.score > threshold)
-        .sort((a, b) => b.score - a.score);
+      const q1 = canyonExtractedTeams.team1.filter(p => p.score > threshold).sort((a, b) => b.score - a.score);
+      const q2 = canyonExtractedTeams.team2.filter(p => p.score > threshold).sort((a, b) => b.score - a.score);
 
-      const chatLine = qualified.map(p => p.name).join(', ');
-      const mailLines = [
-        `[ViVa] 협곡전 ${threshold.toLocaleString()}점 초과 참여자 명단 (총 ${qualified.length}명 / 전체 인식 ${canyonExtractedPlayers.length}명)`,
-        ...qualified.map((p, i) => `${i + 1}. ${p.name} (${p.score.toLocaleString()}점)`)
-      ].join('\n');
+      const chatLines = [];
+      if (has1) {
+        chatLines.push(`[${t1Name}] ${q1.length > 0 ? q1.map(p => p.name).join(', ') : `${threshold.toLocaleString()}점 초과 없음`}`);
+      }
+      if (has2) {
+        chatLines.push(`[${t2Name}] ${q2.length > 0 ? q2.map(p => p.name).join(', ') : `${threshold.toLocaleString()}점 초과 없음`}`);
+      }
 
-      document.getElementById('canyonChatOut').value = chatLine || `${threshold.toLocaleString()}점 초과 인원이 없습니다.`;
-      document.getElementById('canyonMailOut').value = mailLines;
-      return qualified.length;
+      const totalQualified = q1.length + q2.length;
+      const mailSections = [
+        `[ViVa] 협곡전 ${threshold.toLocaleString()}점 초과 참여자 명단 (총 ${totalQualified}명)`
+      ];
+
+      if (has1) {
+        mailSections.push('');
+        mailSections.push(`▶ ${t1Name} (${q1.length}명)`);
+        if (q1.length > 0) {
+          q1.forEach((p, i) => mailSections.push(`${i + 1}. ${p.name} (${p.score.toLocaleString()}점)`));
+        } else {
+          mailSections.push(`- ${threshold.toLocaleString()}점 초과 인원이 없습니다.`);
+        }
+      }
+
+      if (has2) {
+        mailSections.push('');
+        mailSections.push(`▶ ${t2Name} (${q2.length}명)`);
+        if (q2.length > 0) {
+          q2.forEach((p, i) => mailSections.push(`${i + 1}. ${p.name} (${p.score.toLocaleString()}점)`));
+        } else {
+          mailSections.push(`- ${threshold.toLocaleString()}점 초과 인원이 없습니다.`);
+        }
+      }
+
+      document.getElementById('canyonChatOut').value = chatLines.join('\n');
+      document.getElementById('canyonMailOut').value = mailSections.join('\n');
+      return totalQualified;
     }
 
-    async function analyzeCanyonImages() {
-      const imgs = uploadedImages.canyon;
-      if (imgs.length === 0) return showToast('⚠️ 협곡전 스크린샷을 먼저 업로드해 주세요.');
-      const btn = document.getElementById('canyonAnalyzeBtn');
-      btn.disabled = true;
-      btn.textContent = '⏳ Gemini 분석 중...';
-
-      try {
-        const prompt = `Extract all players and their scores from these Last Z Canyon Clash scoreboard screenshots.
+    async function extractCanyonTeamScores(imgs) {
+      const prompt = `Extract all players and their scores from these Last Z Canyon Clash scoreboard screenshots.
 Return JSON strictly in this format:
 {"players": [{"name": "PlayerNickname", "score": 2500}]}
 Rules:
@@ -2815,28 +2911,50 @@ Rules:
 - Parse score as an integer.
 - Include all visible rows; filtering will be done in code.`;
 
-        const parts = [{ text: prompt }, ...imgs.map(i => ({ inlineData: { mimeType: i.mimeType, data: i.data } }))];
-        const rawJson = await callGeminiAPI(parts, 'application/json');
-        const parsed = JSON.parse(rawJson);
+      const parts = [{ text: prompt }, ...imgs.map(i => ({ inlineData: { mimeType: i.mimeType, data: i.data } }))];
+      const rawJson = await callGeminiAPI(parts, 'application/json');
+      const parsed = JSON.parse(rawJson);
 
-        const dedup = new Map();
-        for (const p of (parsed.players || [])) {
-          const name = (p.name || '').trim();
-          const score = parseInt(p.score, 10) || 0;
-          if (!name) continue;
-          if (!dedup.has(name) || dedup.get(name) < score) {
-            dedup.set(name, score);
-          }
+      const dedup = new Map();
+      for (const p of (parsed.players || [])) {
+        const name = (p.name || '').trim();
+        const score = parseInt(p.score, 10) || 0;
+        if (!name) continue;
+        if (!dedup.has(name) || dedup.get(name) < score) {
+          dedup.set(name, score);
+        }
+      }
+      return Array.from(dedup.entries()).map(([name, score]) => ({ name, score }));
+    }
+
+    async function analyzeCanyonImages() {
+      const imgs1 = uploadedImages.canyon1;
+      const imgs2 = uploadedImages.canyon2;
+      if (imgs1.length === 0 && imgs2.length === 0) {
+        return showToast('⚠️ 최소 1개 팀의 협곡전 스크린샷을 업로드해 주세요.');
+      }
+
+      const btn = document.getElementById('canyonAnalyzeBtn');
+      btn.disabled = true;
+      btn.textContent = '⏳ Gemini 팀별 분석 중...';
+
+      try {
+        canyonExtractedTeams = { team1: [], team2: [] };
+        if (imgs1.length > 0) {
+          canyonExtractedTeams.team1 = await extractCanyonTeamScores(imgs1);
+        }
+        if (imgs2.length > 0) {
+          canyonExtractedTeams.team2 = await extractCanyonTeamScores(imgs2);
         }
 
-        canyonExtractedPlayers = Array.from(dedup.entries()).map(([name, score]) => ({ name, score }));
         const matchedCount = renderCanyonOutputs() || 0;
-        showToast(`✅ 전체 ${canyonExtractedPlayers.length}명 중 기준 점수 초과자 ${matchedCount}명을 추출했습니다.`);
+        const totalRecognized = canyonExtractedTeams.team1.length + canyonExtractedTeams.team2.length;
+        showToast(`✅ 전체 ${totalRecognized}명 인식 · 기준 초과자 ${matchedCount}명을 팀별로 추출했습니다.`);
       } catch (err) {
         if (err.message !== 'Missing API Key') alert('협곡전 분석 오류: ' + err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = '🔍 Gemini AI 점수 추출 실행';
+        btn.textContent = '🔍 Gemini AI 팀별 점수 추출 실행';
       }
     }
 
@@ -2872,9 +2990,10 @@ Rules:
         }
 
         arenaMembers = Array.from(byRank.values()).sort((a, b) => a.rank - b.rank);
+        saveArenaMembersToStorage();
         syncArenaEditBox();
         renderArenaView();
-        showToast(`✅ ${arenaMembers.length}명의 경기장 순위표 이미지를 생성했습니다.`);
+        showToast(`✅ ${arenaMembers.length}명의 경기장 순위표를 추출·저장했습니다.`);
       } catch (err) {
         if (err.message !== 'Missing API Key') alert('경기장 순위 분석 오류: ' + err.message);
       } finally {
@@ -3101,9 +3220,110 @@ Rules:
       }
 
       arenaMembers = edited.sort((a, b) => a.rank - b.rank);
+      saveArenaMembersToStorage();
       syncArenaEditBox();
       renderArenaView();
-      showToast(`🔄 수정된 ${arenaMembers.length}명 기준으로 순위표 PNG를 다시 그렸습니다.`);
+      showToast(`🔄 수정된 ${arenaMembers.length}명 기준으로 순위표를 저장하고 다시 그렸습니다.`);
+    }
+
+    function updateArenaSavedBadge(isoStr) {
+      const badge = document.getElementById('arenaSavedBadge');
+      if (!badge) return;
+      if (!isoStr) {
+        badge.classList.add('hidden');
+        badge.textContent = '';
+        return;
+      }
+      const d = new Date(isoStr);
+      const label = Number.isNaN(d.getTime()) ? isoStr : d.toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+      badge.textContent = `💾 저장됨 (${label})`;
+      badge.classList.remove('hidden');
+    }
+
+    function saveArenaMembersToStorage() {
+      if (arenaMembers.length === 0) return;
+      const nowIso = new Date().toISOString();
+      localStorage.setItem('viva_arena_saved_members', JSON.stringify(arenaMembers));
+      localStorage.setItem('viva_arena_saved_at', nowIso);
+      updateArenaSavedBadge(nowIso);
+    }
+
+    function loadSavedArenaMembers() {
+      try {
+        const raw = localStorage.getItem('viva_arena_saved_members');
+        const savedAt = localStorage.getItem('viva_arena_saved_at');
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || parsed.length === 0) return false;
+        arenaMembers = parsed.sort((a, b) => a.rank - b.rank);
+        updateArenaSavedBadge(savedAt);
+        syncArenaEditBox();
+        renderArenaView();
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function clearSavedArenaMembers() {
+      if (arenaMembers.length === 0 && !localStorage.getItem('viva_arena_saved_members')) {
+        return showToast('⚠️ 삭제할 저장 명단이 없습니다.');
+      }
+      if (!confirm('저장된 경기장 순위표 명단을 초기화하시겠습니까?')) return;
+      arenaMembers = [];
+      localStorage.removeItem('viva_arena_saved_members');
+      localStorage.removeItem('viva_arena_saved_at');
+      updateArenaSavedBadge('');
+      syncArenaEditBox();
+      document.getElementById('arenaCountBadge').textContent = '인식된 인원: 0명';
+      drawEmptyArenaCanvas();
+      showToast('🗑️ 저장된 경기장 명단이 초기화되었습니다.');
+    }
+
+    function exportArenaJson() {
+      if (arenaMembers.length === 0) return showToast('⚠️ 백업할 순위표 명단이 없습니다.');
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        title: document.getElementById('arenaTitleInput').value.trim() || 'ViVa 연맹 경기장 전투력 순위표',
+        members: arenaMembers
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `ViVa_Arena_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+      link.click();
+      URL.revokeObjectURL(url);
+      showToast('💾 경기장 명단 백업 JSON을 다운로드했습니다.');
+    }
+
+    function importArenaJson(event) {
+      const file = event.target.files?.[0];
+      event.target.value = '';
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const list = Array.isArray(parsed) ? parsed : parsed.members;
+          if (!Array.isArray(list) || list.length === 0) throw new Error('Invalid');
+          arenaMembers = list
+            .map(m => ({ rank: parseInt(m.rank, 10), name: String(m.name || '').trim(), power: String(m.power || '').trim() }))
+            .filter(m => !Number.isNaN(m.rank) && m.name)
+            .sort((a, b) => a.rank - b.rank);
+          if (parsed.title) {
+            document.getElementById('arenaTitleInput').value = parsed.title;
+            saveArenaConfig();
+          }
+          saveArenaMembersToStorage();
+          syncArenaEditBox();
+          renderArenaView();
+          showToast(`📂 백업에서 ${arenaMembers.length}명의 순위표를 불러왔습니다.`);
+        } catch (_) {
+          alert('올바른 경기장 명단 백업 JSON 파일이 아닙니다.');
+        }
+      };
+      reader.readAsText(file);
     }
 
     function copyArenaText() {
