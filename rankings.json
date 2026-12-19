@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T00:31:54.275Z",
+  "updatedAt": "2026-12-19T12:28:02.846Z",
   "range": "300-480",
   "serverCount": 145,
   "totalAlliances": 500,
@@ -12,8 +12,8 @@
         "leader": "steamit スチ",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "29.54B",
-        "powerRaw": 29540000000
+        "powerStr": "29.99B",
+        "powerRaw": 29990000000
       },
       {
         "rank": 2,
@@ -22,8 +22,8 @@
         "leader": "まけ∞Make",
         "members": 98,
         "maxMembers": 100,
-        "powerStr": "25.62B",
-        "powerRaw": 25620000000
+        "powerStr": "25.99B",
+        "powerRaw": 25990000000
       }
     ],
     "301": [
@@ -34,8 +34,8 @@
         "leader": "Barracuda37",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "27.43B",
-        "powerRaw": 27430000000
+        "powerStr": "27.88B",
+        "powerRaw": 27880000000
       },
       {
         "rank": 2,
@@ -44,8 +44,8 @@
         "leader": "ummagumma",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "26.09B",
-        "powerRaw": 26090000000
+        "powerStr": "26.52B",
+        "powerRaw": 26520000000
       },
       {
         "rank": 3,
@@ -54,8 +54,8 @@
         "leader": "KOMOS RNIN",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "25.96B",
-        "powerRaw": 25960000000
+        "powerStr": "25.90B",
+        "powerRaw": 25900000000
       }
     ],
     "304": [
@@ -64,10 +64,10 @@
         "tag": "Gwgp",
         "name": "上班消遣",
         "leader": "LingLingQi",
-        "members": 98,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "34.26B",
-        "powerRaw": 34260000000
+        "powerStr": "34.91B",
+        "powerRaw": 34910000000
       },
       {
         "rank": 2,
@@ -76,18 +76,18 @@
         "leader": "reimaru G",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "33.44B",
-        "powerRaw": 33440000000
+        "powerStr": "33.80B",
+        "powerRaw": 33800000000
       },
       {
         "rank": 3,
         "tag": "LAKU",
         "name": "楽園の党",
         "leader": "いたぴー",
-        "members": 96,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "27.41B",
-        "powerRaw": 27410000000
+        "powerStr": "28.18B",
+        "powerRaw": 28180000000
       }
     ],
     "305": [
@@ -96,20 +96,20 @@
         "tag": "WDZ",
         "name": "Face The Wrath",
         "leader": "ItsameeMario",
-        "members": 99,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "31.84B",
-        "powerRaw": 31840000000
+        "powerStr": "32.04B",
+        "powerRaw": 32040000000
       },
       {
         "rank": 2,
         "tag": "G300",
         "name": "GODLegionOfWar",
-        "leader": "爪iyu 美優-",
-        "members": 96,
+        "leader": "Miyu 美祐 -",
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "30.23B",
-        "powerRaw": 30230000000
+        "powerStr": "31.15B",
+        "powerRaw": 31150000000
       },
       {
         "rank": 3,
@@ -118,18 +118,18 @@
         "leader": "Meløøø",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "28.72B",
-        "powerRaw": 28720000000
+        "powerStr": "29.69B",
+        "powerRaw": 29690000000
       },
       {
         "rank": 4,
         "tag": "NyX",
         "name": "Unruled Ones",
         "leader": "T4nkst3r",
-        "members": 99,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "25.14B",
-        "powerRaw": 25140000000
+        "powerStr": "24.85B",
+        "powerRaw": 24850000000
       }
     ],
     "310": [
@@ -140,70 +140,60 @@
         "leader": "Kulych",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "25.99B",
-        "powerRaw": 25990000000
+        "powerStr": "26.22B",
+        "powerRaw": 26220000000
       },
       {
         "rank": 2,
-        "tag": "feen",
-        "name": "Glücksfeen",
-        "leader": "oあうらo",
-        "members": 97,
-        "maxMembers": 100,
-        "powerStr": "25.45B",
-        "powerRaw": 25450000000
-      },
-      {
-        "rank": 3,
         "tag": "ExS1",
         "name": "Exclusive310",
         "leader": "サンタChrome",
-        "members": 93,
+        "members": 92,
         "maxMembers": 100,
-        "powerStr": "24.46B",
-        "powerRaw": 24460000000
+        "powerStr": "24.70B",
+        "powerRaw": 24700000000
       }
     ],
     "311": [
       {
         "rank": 1,
-        "tag": "WRFG",
-        "name": "WarForged",
-        "leader": "EzMadVette",
-        "members": 100,
-        "maxMembers": 100,
-        "powerStr": "32.87B",
-        "powerRaw": 32870000000
-      },
-      {
-        "rank": 2,
         "tag": "msft",
         "name": "Misfïts",
         "leader": "Van Damage",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "32.48B",
-        "powerRaw": 32480000000
+        "powerStr": "32.86B",
+        "powerRaw": 32860000000
+      },
+      {
+        "rank": 2,
+        "tag": "WRFG",
+        "name": "WarForged",
+        "leader": "EzMadVette",
+        "members": 99,
+        "maxMembers": 100,
+        "powerStr": "32.83B",
+        "powerRaw": 32830000000
       },
       {
         "rank": 3,
         "tag": "HCX",
         "name": "OG Hunt Crew",
         "leader": "ɣBunny Rollɣ",
-        "members": 100,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "32.46B",
-        "powerRaw": 32460000000
+        "powerStr": "32.70B",
+        "powerRaw": 32700000000
       },
       {
         "rank": 4,
         "tag": "VeX",
         "name": "VEX",
-        "leader": "Zapata 46",
+        "leader": "Nor 84",
         "members": 93,
         "maxMembers": 100,
-        "powerStr": "25.68B",
-        "powerRaw": 25680000000
+        "powerStr": "25.99B",
+        "powerRaw": 25990000000
       }
     ],
     "312": [
@@ -212,52 +202,62 @@
         "tag": "LIT0",
         "name": "LIT",
         "leader": "H i k a r i",
-        "members": 90,
+        "members": 89,
         "maxMembers": 100,
-        "powerStr": "33.05B",
-        "powerRaw": 33050000000
+        "powerStr": "32.40B",
+        "powerRaw": 32400000000
       },
       {
         "rank": 2,
         "tag": "KG8",
         "name": "Kizuna Guild",
         "leader": "kkzzhhrr",
-        "members": 97,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "28.35B",
-        "powerRaw": 28350000000
+        "powerStr": "29.10B",
+        "powerRaw": 29100000000
       },
       {
         "rank": 3,
         "tag": "tBF",
         "name": "The Bonfire",
         "leader": "Summerrrrrrrr",
-        "members": 94,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "25.30B",
-        "powerRaw": 25300000000
+        "powerStr": "26.45B",
+        "powerRaw": 26450000000
       }
     ],
     "313": [
       {
         "rank": 1,
-        "tag": "15PT",
-        "name": "いちごparty",
-        "leader": "温泉たまご",
-        "members": 99,
+        "tag": "FeaR",
+        "name": "Õhana",
+        "leader": "ɱαҡαƶαя",
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "24.57B",
-        "powerRaw": 24570000000
+        "powerStr": "27.42B",
+        "powerRaw": 27420000000
       },
       {
         "rank": 2,
         "tag": "GcTz",
         "name": "GdC X tAZz",
-        "leader": "Helt Fantastisk",
-        "members": 99,
+        "leader": "Dre-aua",
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "23.75B",
-        "powerRaw": 23750000000
+        "powerStr": "24.37B",
+        "powerRaw": 24370000000
+      },
+      {
+        "rank": 3,
+        "tag": "15PT",
+        "name": "いちごparty",
+        "leader": "温泉たまご",
+        "members": 96,
+        "maxMembers": 100,
+        "powerStr": "24.33B",
+        "powerRaw": 24330000000
       }
     ],
     "315": [
@@ -268,8 +268,18 @@
         "leader": "Bardamerda",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "29.79B",
-        "powerRaw": 29790000000
+        "powerStr": "30.30B",
+        "powerRaw": 30300000000
+      },
+      {
+        "rank": 2,
+        "tag": "K3W1",
+        "name": "KingdomWarriors",
+        "leader": "Rico-TheSlayer",
+        "members": 100,
+        "maxMembers": 100,
+        "powerStr": "24.05B",
+        "powerRaw": 24050000000
       }
     ],
     "316": [
@@ -280,28 +290,28 @@
         "leader": "しょう-show-",
         "members": 96,
         "maxMembers": 100,
-        "powerStr": "34.27B",
-        "powerRaw": 34270000000
+        "powerStr": "34.83B",
+        "powerRaw": 34830000000
       },
       {
         "rank": 2,
-        "tag": "CQRE",
-        "name": "-黎明-",
-        "leader": "黒い彗星",
-        "members": 89,
-        "maxMembers": 100,
-        "powerStr": "26.90B",
-        "powerRaw": 26900000000
-      },
-      {
-        "rank": 3,
         "tag": "eroc",
         "name": "familia",
         "leader": "KAORUちゃん",
-        "members": 93,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "26.63B",
-        "powerRaw": 26630000000
+        "powerStr": "28.10B",
+        "powerRaw": 28100000000
+      },
+      {
+        "rank": 3,
+        "tag": "CQRE",
+        "name": "-黎明-",
+        "leader": "黒い彗星",
+        "members": 91,
+        "maxMembers": 100,
+        "powerStr": "27.67B",
+        "powerRaw": 27670000000
       }
     ],
     "317": [
@@ -312,8 +322,8 @@
         "leader": "v-DRACULA-v",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "23.91B",
-        "powerRaw": 23910000000
+        "powerStr": "24.47B",
+        "powerRaw": 24470000000
       }
     ],
     "318": [
@@ -322,10 +332,10 @@
         "tag": "BonD",
         "name": "＊大和魂＊",
         "leader": "☆SUMERAGI☆",
-        "members": 95,
+        "members": 96,
         "maxMembers": 100,
-        "powerStr": "32.85B",
-        "powerRaw": 32850000000
+        "powerStr": "33.98B",
+        "powerRaw": 33980000000
       },
       {
         "rank": 2,
@@ -334,40 +344,40 @@
         "leader": "ume㌥",
         "members": 94,
         "maxMembers": 100,
-        "powerStr": "28.86B",
-        "powerRaw": 28860000000
+        "powerStr": "28.70B",
+        "powerRaw": 28700000000
       },
       {
         "rank": 3,
         "tag": "Sprw",
         "name": "雀のお宿",
         "leader": "SHIBAI-TARO",
-        "members": 95,
+        "members": 96,
         "maxMembers": 100,
-        "powerStr": "24.22B",
-        "powerRaw": 24220000000
+        "powerStr": "25.00B",
+        "powerRaw": 25000000000
       }
     ],
     "319": [
       {
         "rank": 1,
-        "tag": "hOTT",
-        "name": "hOTTies",
-        "leader": "M 0 M M Y",
-        "members": 97,
-        "maxMembers": 100,
-        "powerStr": "27.48B",
-        "powerRaw": 27480000000
-      },
-      {
-        "rank": 2,
         "tag": "NoBs",
         "name": "Nauti ooBs",
         "leader": "El Degen",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "27.26B",
-        "powerRaw": 27260000000
+        "powerStr": "27.46B",
+        "powerRaw": 27460000000
+      },
+      {
+        "rank": 2,
+        "tag": "hOTT",
+        "name": "hOTTies",
+        "leader": "M 0 M M Y",
+        "members": 94,
+        "maxMembers": 100,
+        "powerStr": "27.10B",
+        "powerRaw": 27100000000
       }
     ],
     "320": [
@@ -376,30 +386,20 @@
         "tag": "1JP1",
         "name": "Re-born",
         "leader": "kanon-",
-        "members": 97,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "28.07B",
-        "powerRaw": 28070000000
+        "powerStr": "28.65B",
+        "powerRaw": 28650000000
       },
       {
         "rank": 2,
         "tag": "RxTZ",
         "name": "Royal Tigers",
         "leader": "KosaDarthVader",
-        "members": 91,
+        "members": 95,
         "maxMembers": 100,
-        "powerStr": "25.50B",
-        "powerRaw": 25500000000
-      },
-      {
-        "rank": 3,
-        "tag": "stay",
-        "name": "wild flower",
-        "leader": "목련이피자",
-        "members": 91,
-        "maxMembers": 100,
-        "powerStr": "23.90B",
-        "powerRaw": 23900000000
+        "powerStr": "26.91B",
+        "powerRaw": 26910000000
       }
     ],
     "321": [
@@ -408,104 +408,146 @@
         "tag": "SlN",
         "name": "FullThoughts",
         "leader": "Nedzelle",
-        "members": 97,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "32.09B",
-        "powerRaw": 32090000000
+        "powerStr": "34.43B",
+        "powerRaw": 34430000000
       },
       {
         "rank": 2,
         "tag": "ZeRo",
         "name": "DesTroy",
         "leader": "Zuf-",
-        "members": 95,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "27.03B",
-        "powerRaw": 27030000000
+        "powerStr": "29.00B",
+        "powerRaw": 29000000000
       },
       {
         "rank": 3,
         "tag": "foG",
         "name": "FearOfGod",
         "leader": "ßdübż",
-        "members": 99,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "25.97B",
-        "powerRaw": 25970000000
+        "powerStr": "28.42B",
+        "powerRaw": 28420000000
+      },
+      {
+        "rank": 4,
+        "tag": "KRPT",
+        "name": "The Korrupted",
+        "leader": "DOOMED BY SASS",
+        "members": 100,
+        "maxMembers": 100,
+        "powerStr": "28.13B",
+        "powerRaw": 28130000000
+      },
+      {
+        "rank": 5,
+        "tag": "NiS",
+        "name": "No Islands Safe",
+        "leader": "Vickapela2000",
+        "members": 98,
+        "maxMembers": 100,
+        "powerStr": "25.91B",
+        "powerRaw": 25910000000
       }
     ],
     "322": [
       {
         "rank": 1,
-        "tag": "ExT",
-        "name": "Extinguishers",
-        "leader": "No Slot Left",
-        "members": 100,
-        "maxMembers": 100,
-        "powerStr": "32.00B",
-        "powerRaw": 32000000000
-      },
-      {
-        "rank": 2,
         "tag": "HEXA",
         "name": "Hellfire EXA",
         "leader": "SAMURAI SWORD",
-        "members": 91,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "28.47B",
-        "powerRaw": 28470000000
+        "powerStr": "34.15B",
+        "powerRaw": 34150000000
+      },
+      {
+        "rank": 2,
+        "tag": "ExT",
+        "name": "Extinguishers",
+        "leader": "Pol Sled Puller",
+        "members": 99,
+        "maxMembers": 100,
+        "powerStr": "32.70B",
+        "powerRaw": 32700000000
       },
       {
         "rank": 3,
         "tag": "YGBX",
         "name": "YGBX",
         "leader": "とに",
-        "members": 81,
+        "members": 97,
         "maxMembers": 100,
-        "powerStr": "23.91B",
-        "powerRaw": 23910000000
+        "powerStr": "29.81B",
+        "powerRaw": 29810000000
+      },
+      {
+        "rank": 4,
+        "tag": "APUS",
+        "name": "Apache US",
+        "leader": "Bakkara",
+        "members": 99,
+        "maxMembers": 100,
+        "powerStr": "29.28B",
+        "powerRaw": 29280000000
       }
     ],
     "325": [
       {
         "rank": 1,
-        "tag": "ECLS",
-        "name": "Luna et Sol",
-        "leader": "Diarh Huntress",
+        "tag": "HYDR",
+        "name": "H Y D R A",
+        "leader": "Megatron2081",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "33.40B",
-        "powerRaw": 33400000000
+        "powerStr": "32.56B",
+        "powerRaw": 32560000000
       },
       {
         "rank": 2,
-        "tag": "SmHo",
-        "name": "Smokin Hooters",
-        "leader": "MyPointOfPew TS",
-        "members": 98,
+        "tag": "ECLS",
+        "name": "Luna et Sol",
+        "leader": "Diarh Huntress",
+        "members": 93,
         "maxMembers": 100,
-        "powerStr": "30.60B",
-        "powerRaw": 30600000000
+        "powerStr": "31.29B",
+        "powerRaw": 31290000000
       },
       {
         "rank": 3,
-        "tag": "DoOm",
-        "name": "The Doom",
-        "leader": "MF Darcar",
-        "members": 92,
+        "tag": "SmHo",
+        "name": "Smokin Hooters",
+        "leader": "MyPointOfPew TS",
+        "members": 86,
         "maxMembers": 100,
-        "powerStr": "25.77B",
-        "powerRaw": 25770000000
+        "powerStr": "25.74B",
+        "powerRaw": 25740000000
       },
       {
         "rank": 4,
-        "tag": "MzG",
-        "name": "MaZinGer",
-        "leader": "AlejoNavyX2",
-        "members": 96,
+        "tag": "DoOm",
+        "name": "The Doom",
+        "leader": "Skywalker3",
+        "members": 87,
         "maxMembers": 100,
-        "powerStr": "24.19B",
-        "powerRaw": 24190000000
+        "powerStr": "24.87B",
+        "powerRaw": 24870000000
+      }
+    ],
+    "326": [
+      {
+        "rank": 1,
+        "tag": "GeNe",
+        "name": "GeNesis",
+        "leader": "°alpha°",
+        "members": 94,
+        "maxMembers": 100,
+        "powerStr": "25.22B",
+        "powerRaw": 25220000000
       }
     ],
     "328": [
@@ -513,31 +555,41 @@
         "rank": 1,
         "tag": "JUMP",
         "name": "Tyrant Empire",
-        "leader": "DemoThePhoenix",
-        "members": 96,
+        "leader": "Demoness",
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "29.91B",
-        "powerRaw": 29910000000
+        "powerStr": "32.73B",
+        "powerRaw": 32730000000
       },
       {
         "rank": 2,
-        "tag": "RoH",
-        "name": "Revival of Hiro",
-        "leader": "UZURA",
-        "members": 99,
+        "tag": "Nmle",
+        "name": "Nameless Al",
+        "leader": "The General 3rd",
+        "members": 96,
         "maxMembers": 100,
-        "powerStr": "27.36B",
-        "powerRaw": 27360000000
+        "powerStr": "28.40B",
+        "powerRaw": 28400000000
       },
       {
         "rank": 3,
-        "tag": "Rtwg",
-        "name": "Right wing",
-        "leader": "The General 3rd",
-        "members": 85,
+        "tag": "GLV",
+        "name": "Guilty Love",
+        "leader": "Yossy5097",
+        "members": 93,
         "maxMembers": 100,
-        "powerStr": "25.81B",
-        "powerRaw": 25810000000
+        "powerStr": "27.63B",
+        "powerRaw": 27630000000
+      },
+      {
+        "rank": 4,
+        "tag": "agcv",
+        "name": "AGC",
+        "leader": "Belle89",
+        "members": 95,
+        "maxMembers": 100,
+        "powerStr": "27.18B",
+        "powerRaw": 27180000000
       }
     ],
     "330": [
@@ -545,53 +597,63 @@
         "rank": 1,
         "tag": "Lsz",
         "name": "Liesz",
-        "leader": "きくちゅー",
-        "members": 90,
+        "leader": "きくぴよ",
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "24.07B",
-        "powerRaw": 24070000000
+        "powerStr": "27.11B",
+        "powerRaw": 27110000000
+      },
+      {
+        "rank": 2,
+        "tag": "sTAR",
+        "name": "BROTHERH00D",
+        "leader": "HARU330",
+        "members": 97,
+        "maxMembers": 100,
+        "powerStr": "25.37B",
+        "powerRaw": 25370000000
       }
     ],
     "331": [
       {
         "rank": 1,
-        "tag": "BLZZ",
-        "name": "BloodZ",
-        "leader": "AJsaysBurn4M3",
-        "members": 95,
-        "maxMembers": 100,
-        "powerStr": "30.35B",
-        "powerRaw": 30350000000
-      },
-      {
-        "rank": 2,
         "tag": "dARk",
         "name": "THE DARK ORDER",
         "leader": "zThugnificent",
-        "members": 93,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "29.60B",
-        "powerRaw": 29600000000
+        "powerStr": "33.74B",
+        "powerRaw": 33740000000
+      },
+      {
+        "rank": 2,
+        "tag": "BLZZ",
+        "name": "BloodZ",
+        "leader": "AJsaysBurn4Me",
+        "members": 97,
+        "maxMembers": 100,
+        "powerStr": "33.25B",
+        "powerRaw": 33250000000
       },
       {
         "rank": 3,
         "tag": "wor",
         "name": "WARRI0RS",
         "leader": "Gen26dlr",
-        "members": 90,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "27.10B",
-        "powerRaw": 27100000000
+        "powerStr": "30.53B",
+        "powerRaw": 30530000000
       },
       {
         "rank": 4,
         "tag": "DMNN",
         "name": "Damn Savages",
         "leader": "Kal-El sammy",
-        "members": 99,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "25.00B",
-        "powerRaw": 25000000000
+        "powerStr": "26.66B",
+        "powerRaw": 26660000000
       }
     ],
     "332": [
@@ -600,30 +662,40 @@
         "tag": "AlON",
         "name": "Number 1",
         "leader": "wseakeow",
-        "members": 96,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "29.21B",
-        "powerRaw": 29210000000
+        "powerStr": "32.63B",
+        "powerRaw": 32630000000
       },
       {
         "rank": 2,
-        "tag": "shoy",
-        "name": "しょうゆ",
-        "leader": "しゃなたん",
-        "members": 89,
-        "maxMembers": 100,
-        "powerStr": "28.51B",
-        "powerRaw": 28510000000
-      },
-      {
-        "rank": 3,
         "tag": "TYTH",
         "name": "ThisYourTrueHome",
         "leader": "老虎怎麼叫",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "28.15B",
-        "powerRaw": 28150000000
+        "powerStr": "31.33B",
+        "powerRaw": 31330000000
+      },
+      {
+        "rank": 3,
+        "tag": "shoy",
+        "name": "しょうゆ",
+        "leader": "しゃなたん",
+        "members": 98,
+        "maxMembers": 100,
+        "powerStr": "30.78B",
+        "powerRaw": 30780000000
+      },
+      {
+        "rank": 4,
+        "tag": "Ygg",
+        "name": "-Yggdrasil-",
+        "leader": "Mea-",
+        "members": 98,
+        "maxMembers": 100,
+        "powerStr": "25.56B",
+        "powerRaw": 25560000000
       }
     ],
     "333": [
@@ -632,40 +704,30 @@
         "tag": "LuNA",
         "name": "Eclïpse",
         "leader": "Breach76",
-        "members": 100,
+        "members": 97,
         "maxMembers": 100,
-        "powerStr": "30.84B",
-        "powerRaw": 30840000000
+        "powerStr": "29.77B",
+        "powerRaw": 29770000000
       },
       {
         "rank": 2,
-        "tag": "HORD",
-        "name": "Horde Z",
-        "leader": "Scarlett",
-        "members": 100,
-        "maxMembers": 100,
-        "powerStr": "25.11B",
-        "powerRaw": 25110000000
-      },
-      {
-        "rank": 3,
         "tag": "FRKZ",
         "name": "FURIKAZAN",
         "leader": "Bruce Batman",
-        "members": 96,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "24.88B",
-        "powerRaw": 24880000000
+        "powerStr": "27.74B",
+        "powerRaw": 27740000000
       },
       {
-        "rank": 4,
+        "rank": 3,
         "tag": "KoH",
         "name": "KnightsofHonor",
         "leader": "Justinator3",
-        "members": 90,
+        "members": 93,
         "maxMembers": 100,
-        "powerStr": "24.35B",
-        "powerRaw": 24350000000
+        "powerStr": "25.05B",
+        "powerRaw": 25050000000
       }
     ],
     "334": [
@@ -674,20 +736,30 @@
         "tag": "TPDR",
         "name": "The Pandora",
         "leader": "MS 카쥬",
-        "members": 98,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "25.19B",
-        "powerRaw": 25190000000
+        "powerStr": "26.65B",
+        "powerRaw": 26650000000
       },
       {
         "rank": 2,
-        "tag": "AXLL",
-        "name": "Absolute X-Line",
-        "leader": "ドビドビ",
-        "members": 96,
+        "tag": "APEX",
+        "name": "APEX LEGENDS",
+        "leader": "闘犬",
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "23.71B",
-        "powerRaw": 23710000000
+        "powerStr": "25.49B",
+        "powerRaw": 25490000000
+      },
+      {
+        "rank": 3,
+        "tag": "ttm",
+        "name": "TandM",
+        "leader": "長政　Yoshi",
+        "members": 100,
+        "maxMembers": 100,
+        "powerStr": "24.77B",
+        "powerRaw": 24770000000
       }
     ],
     "335": [
@@ -696,62 +768,52 @@
         "tag": "UTp",
         "name": "UTopia",
         "leader": "Supektibol",
-        "members": 92,
+        "members": 97,
         "maxMembers": 100,
-        "powerStr": "29.06B",
-        "powerRaw": 29060000000
+        "powerStr": "30.60B",
+        "powerRaw": 30600000000
       },
       {
         "rank": 2,
-        "tag": "SupZ",
-        "name": "Superheros of Z",
-        "leader": "Colts4lyfe",
-        "members": 97,
+        "tag": "WxLF",
+        "name": "Bloodborn Pact",
+        "leader": "Aribear",
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "25.86B",
-        "powerRaw": 25860000000
+        "powerStr": "30.06B",
+        "powerRaw": 30060000000
       },
       {
         "rank": 3,
-        "tag": "rAGe",
-        "name": "Infinite Rage",
-        "leader": "SecretAgentX",
-        "members": 84,
+        "tag": "SupZ",
+        "name": "Superheros of Z",
+        "leader": "Colts4lyfe",
+        "members": 89,
         "maxMembers": 100,
-        "powerStr": "24.82B",
-        "powerRaw": 24820000000
-      },
-      {
-        "rank": 4,
-        "tag": "DSz",
-        "name": "DARK SAE Z",
-        "leader": "OJAYO",
-        "members": 98,
-        "maxMembers": 100,
-        "powerStr": "24.17B",
-        "powerRaw": 24170000000
+        "powerStr": "24.29B",
+        "powerRaw": 24290000000
       }
     ],
     "337": [
       {
         "rank": 1,
-        "tag": "BLKZ",
-        "name": "Black knights",
-        "leader": "Nemmiesson",
-        "members": 94,
+        "tag": "SLRn",
+        "name": "Silent reign",
+        "leader": "T-DoG",
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "29.65B",
-        "powerRaw": 29650000000
+        "powerStr": "25.49B",
+        "powerRaw": 25490000000
       },
       {
         "rank": 2,
-        "tag": "SNC1",
-        "name": "Skynet Central",
-        "leader": "Kiriaki",
+        "tag": "HaVr",
+        "name": "Honor and Valor",
+        "leader": "Viper5150",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "27.82B",
-        "powerRaw": 27820000000
+        "powerStr": "24.04B",
+        "powerRaw": 24040000000
       }
     ],
     "338": [
@@ -760,20 +822,20 @@
         "tag": "Pix",
         "name": "Phantom InX",
         "leader": "浪速の狂犬",
-        "members": 92,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "24.88B",
-        "powerRaw": 24880000000
+        "powerStr": "29.31B",
+        "powerRaw": 29310000000
       },
       {
         "rank": 2,
         "tag": "MONS",
         "name": "Monster Garage",
         "leader": "にゃろん",
-        "members": 98,
+        "members": 97,
         "maxMembers": 100,
-        "powerStr": "24.49B",
-        "powerRaw": 24490000000
+        "powerStr": "24.43B",
+        "powerRaw": 24430000000
       }
     ],
     "339": [
@@ -782,10 +844,10 @@
         "tag": "L339",
         "name": "LIONs",
         "leader": "NightTigress",
-        "members": 97,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "32.00B",
-        "powerRaw": 32000000000
+        "powerStr": "34.06B",
+        "powerRaw": 34060000000
       },
       {
         "rank": 2,
@@ -794,40 +856,30 @@
         "leader": "Bubblehed",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "28.38B",
-        "powerRaw": 28380000000
+        "powerStr": "29.45B",
+        "powerRaw": 29450000000
+      },
+      {
+        "rank": 3,
+        "tag": "fATe",
+        "name": "Fate",
+        "leader": "SurrealBacon",
+        "members": 96,
+        "maxMembers": 100,
+        "powerStr": "27.51B",
+        "powerRaw": 27510000000
       }
     ],
     "340": [
       {
         "rank": 1,
-        "tag": "PiZa",
-        "name": "Pizza Empire",
-        "leader": "夏羽添Lohosn",
-        "members": 98,
-        "maxMembers": 100,
-        "powerStr": "30.99B",
-        "powerRaw": 30990000000
-      },
-      {
-        "rank": 2,
-        "tag": "z7zZ",
-        "name": "SlpingForest",
-        "leader": "iamduck",
-        "members": 100,
-        "maxMembers": 100,
-        "powerStr": "25.96B",
-        "powerRaw": 25960000000
-      },
-      {
-        "rank": 3,
-        "tag": "AIGS",
-        "name": "AIRO GSyn",
-        "leader": "Novita Sanjaya",
+        "tag": "PAJ",
+        "name": "with LYNX",
+        "leader": "KYOSAMA",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "25.27B",
-        "powerRaw": 25270000000
+        "powerStr": "26.26B",
+        "powerRaw": 26260000000
       }
     ],
     "341": [
@@ -836,82 +888,72 @@
         "tag": "Ask1",
         "name": "ASSEMBLE KOREAN",
         "leader": "Leraw추바카",
-        "members": 98,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "30.73B",
-        "powerRaw": 30730000000
+        "powerStr": "35.30B",
+        "powerRaw": 35300000000
       },
       {
         "rank": 2,
+        "tag": "ASMB",
+        "name": "Assemble",
+        "leader": "AaronGC8",
+        "members": 98,
+        "maxMembers": 100,
+        "powerStr": "33.27B",
+        "powerRaw": 33270000000
+      },
+      {
+        "rank": 3,
         "tag": "Rl0T",
         "name": "Rl0T T3M",
         "leader": "Paulo-",
         "members": 96,
         "maxMembers": 100,
-        "powerStr": "29.20B",
-        "powerRaw": 29200000000
-      },
-      {
-        "rank": 3,
-        "tag": "L10N",
-        "name": "The L1ONs Den",
-        "leader": "Crimsson Tide",
-        "members": 100,
-        "maxMembers": 100,
-        "powerStr": "26.35B",
-        "powerRaw": 26350000000
+        "powerStr": "30.14B",
+        "powerRaw": 30140000000
       },
       {
         "rank": 4,
-        "tag": "ASMB",
-        "name": "Assemble",
-        "leader": "AaronGC8",
-        "members": 81,
+        "tag": "L10N",
+        "name": "The L1ONs Den",
+        "leader": "Crimsson Tide",
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "24.62B",
-        "powerRaw": 24620000000
+        "powerStr": "29.21B",
+        "powerRaw": 29210000000
+      },
+      {
+        "rank": 5,
+        "tag": "WBeL",
+        "name": "Warborne Legion",
+        "leader": "AtifKhan70",
+        "members": 99,
+        "maxMembers": 100,
+        "powerStr": "27.11B",
+        "powerRaw": 27110000000
       }
     ],
     "342": [
       {
         "rank": 1,
-        "tag": "NoNe",
-        "name": "novA Nexus",
-        "leader": "はりやー",
-        "members": 97,
-        "maxMembers": 100,
-        "powerStr": "29.44B",
-        "powerRaw": 29440000000
-      },
-      {
-        "rank": 2,
         "tag": "MLSP",
         "name": "Moonlit Spirits",
         "leader": "ラリっKomi",
-        "members": 93,
+        "members": 96,
         "maxMembers": 100,
-        "powerStr": "27.80B",
-        "powerRaw": 27800000000
+        "powerStr": "29.33B",
+        "powerRaw": 29330000000
       },
       {
-        "rank": 3,
+        "rank": 2,
         "tag": "C0RE",
         "name": "ENCORE",
         "leader": "A L F I E",
         "members": 90,
         "maxMembers": 100,
-        "powerStr": "25.85B",
-        "powerRaw": 25850000000
-      },
-      {
-        "rank": 4,
-        "tag": "GRDI",
-        "name": "GROW OR DIE",
-        "leader": "Om Cula",
-        "members": 97,
-        "maxMembers": 100,
-        "powerStr": "24.11B",
-        "powerRaw": 24110000000
+        "powerStr": "27.24B",
+        "powerRaw": 27240000000
       }
     ],
     "343": [
@@ -920,32 +962,20 @@
         "tag": "W6R",
         "name": "WAR OR REVENGE",
         "leader": "Monkeydown",
-        "members": 99,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "27.99B",
-        "powerRaw": 27990000000
-      }
-    ],
-    "345": [
-      {
-        "rank": 1,
-        "tag": "RSST",
-        "name": "Dark Resistance",
-        "leader": "Kuuiponohea",
-        "members": 99,
-        "maxMembers": 100,
-        "powerStr": "24.90B",
-        "powerRaw": 24900000000
+        "powerStr": "29.08B",
+        "powerRaw": 29080000000
       },
       {
         "rank": 2,
-        "tag": "BRMY",
-        "name": "Brothers Army",
-        "leader": "DeathStalk3Я",
-        "members": 93,
+        "tag": "VExA",
+        "name": "vexa",
+        "leader": "sk8terdude",
+        "members": 97,
         "maxMembers": 100,
-        "powerStr": "24.87B",
-        "powerRaw": 24870000000
+        "powerStr": "25.71B",
+        "powerRaw": 25710000000
       }
     ],
     "346": [
@@ -954,136 +984,114 @@
         "tag": "KORA",
         "name": "South of Korea",
         "leader": "Dancing Soul",
-        "members": 96,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "33.28B",
-        "powerRaw": 33280000000
+        "powerStr": "36.77B",
+        "powerRaw": 36770000000
       },
       {
         "rank": 2,
         "tag": "R100",
         "name": "百華繚乱",
         "leader": "boot4n",
-        "members": 95,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "25.91B",
-        "powerRaw": 25910000000
+        "powerStr": "32.65B",
+        "powerRaw": 32650000000
       },
       {
         "rank": 3,
-        "tag": "EXST",
-        "name": "Exist",
-        "leader": "Macrofaag",
-        "members": 95,
-        "maxMembers": 100,
-        "powerStr": "25.48B",
-        "powerRaw": 25480000000
-      },
-      {
-        "rank": 4,
         "tag": "SaPH",
         "name": "Sandata PH",
         "leader": "SUPER FROSCH",
-        "members": 83,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "24.64B",
-        "powerRaw": 24640000000
+        "powerStr": "31.79B",
+        "powerRaw": 31790000000
+      },
+      {
+        "rank": 4,
+        "tag": "EXST",
+        "name": "Exist",
+        "leader": "Macrofaag",
+        "members": 98,
+        "maxMembers": 100,
+        "powerStr": "26.92B",
+        "powerRaw": 26920000000
       },
       {
         "rank": 5,
         "tag": "rar",
         "name": "RAMEN and RICE",
-        "leader": "npepeち",
-        "members": 92,
+        "leader": "pepeち",
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "24.54B",
-        "powerRaw": 24540000000
-      }
-    ],
-    "348": [
-      {
-        "rank": 1,
-        "tag": "ELS",
-        "name": "-ENDLESS-",
-        "leader": "ぴω＜やで",
-        "members": 91,
-        "maxMembers": 100,
-        "powerStr": "26.34B",
-        "powerRaw": 26340000000
-      },
-      {
-        "rank": 2,
-        "tag": "AXIF",
-        "name": "ALLINCE X TITAN",
-        "leader": "BLACK16",
-        "members": 98,
-        "maxMembers": 100,
-        "powerStr": "24.83B",
-        "powerRaw": 24830000000
+        "powerStr": "26.48B",
+        "powerRaw": 26480000000
       }
     ],
     "349": [
       {
         "rank": 1,
-        "tag": "K0g",
-        "name": "Kings of Glory",
-        "leader": "Captain Paniked",
-        "members": 97,
-        "maxMembers": 100,
-        "powerStr": "32.11B",
-        "powerRaw": 32110000000
-      },
-      {
-        "rank": 2,
         "tag": "Faf0",
         "name": "Powders Elites",
         "leader": "Winter505",
-        "members": 96,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "31.28B",
-        "powerRaw": 31280000000
+        "powerStr": "34.57B",
+        "powerRaw": 34570000000
+      },
+      {
+        "rank": 2,
+        "tag": "K0g",
+        "name": "Kings of Glory",
+        "leader": "Captain Paniked",
+        "members": 99,
+        "maxMembers": 100,
+        "powerStr": "33.86B",
+        "powerRaw": 33860000000
       },
       {
         "rank": 3,
         "tag": "RiFT",
         "name": "Your Last Stand",
         "leader": "Mindfreakzzz",
-        "members": 89,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "25.04B",
-        "powerRaw": 25040000000
+        "powerStr": "31.28B",
+        "powerRaw": 31280000000
       },
       {
         "rank": 4,
         "tag": "FX3",
         "name": "FIERCE FAMILY",
         "leader": "albatroz75",
-        "members": 98,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "24.92B",
-        "powerRaw": 24920000000
-      },
-      {
-        "rank": 5,
-        "tag": "FuCs",
-        "name": "zer0fuxgiven",
-        "leader": "FKNbeefy",
-        "members": 93,
-        "maxMembers": 100,
-        "powerStr": "24.05B",
-        "powerRaw": 24050000000
+        "powerStr": "26.80B",
+        "powerRaw": 26800000000
       }
     ],
     "350": [
       {
         "rank": 1,
-        "tag": "JJPN",
-        "name": "JJPN",
-        "leader": "HoRiTaN",
-        "members": 92,
+        "tag": "ALGx",
+        "name": "Apex Legend Gx",
+        "leader": "Pee Thai",
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "23.49B",
-        "powerRaw": 23490000000
+        "powerStr": "23.37B",
+        "powerRaw": 23370000000
+      },
+      {
+        "rank": 2,
+        "tag": "FFU1",
+        "name": "國稅局",
+        "leader": "Athena雅典娜",
+        "members": 85,
+        "maxMembers": 100,
+        "powerStr": "23.07B",
+        "powerRaw": 23070000000
       }
     ],
     "351": [
@@ -1092,20 +1100,30 @@
         "tag": "RI5E",
         "name": "Rise of shtshow",
         "leader": "Count Planko II",
-        "members": 98,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "26.75B",
-        "powerRaw": 26750000000
+        "powerStr": "27.53B",
+        "powerRaw": 27530000000
       },
       {
         "rank": 2,
         "tag": "XprT",
         "name": "XprT",
         "leader": "x KumA x",
-        "members": 96,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "24.13B",
-        "powerRaw": 24130000000
+        "powerStr": "26.47B",
+        "powerRaw": 26470000000
+      },
+      {
+        "rank": 3,
+        "tag": "doH",
+        "name": "Dawn of Hope",
+        "leader": "MPU Ginnungagap",
+        "members": 100,
+        "maxMembers": 100,
+        "powerStr": "24.01B",
+        "powerRaw": 24010000000
       }
     ],
     "352": [
@@ -1114,30 +1132,32 @@
         "tag": "352",
         "name": "世界樹",
         "leader": "masato．",
-        "members": 96,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "23.88B",
-        "powerRaw": 23880000000
+        "powerStr": "25.35B",
+        "powerRaw": 25350000000
       },
       {
         "rank": 2,
-        "tag": "foja",
-        "name": "foja",
-        "leader": "ザン",
-        "members": 97,
-        "maxMembers": 100,
-        "powerStr": "23.44B",
-        "powerRaw": 23440000000
-      },
-      {
-        "rank": 3,
         "tag": "STUN",
         "name": "STUN",
         "leader": "제 주 도",
-        "members": 95,
+        "members": 93,
         "maxMembers": 100,
-        "powerStr": "22.08B",
-        "powerRaw": 22080000000
+        "powerStr": "23.08B",
+        "powerRaw": 23080000000
+      }
+    ],
+    "354": [
+      {
+        "rank": 1,
+        "tag": "NKG",
+        "name": "肉球軍",
+        "leader": "O-chuke",
+        "members": 99,
+        "maxMembers": 100,
+        "powerStr": "23.50B",
+        "powerRaw": 23500000000
       }
     ],
     "355": [
@@ -1145,21 +1165,11 @@
         "rank": 1,
         "tag": "l453",
         "name": "ALSANCAK",
-        "leader": "CEMOHAN",
-        "members": 99,
+        "leader": "LUCIFER†",
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "24.58B",
-        "powerRaw": 24580000000
-      },
-      {
-        "rank": 2,
-        "tag": "R1DE",
-        "name": "Ride-or-Die",
-        "leader": "roby1986",
-        "members": 97,
-        "maxMembers": 100,
-        "powerStr": "24.26B",
-        "powerRaw": 24260000000
+        "powerStr": "27.44B",
+        "powerRaw": 27440000000
       }
     ],
     "356": [
@@ -1168,156 +1178,156 @@
         "tag": "ZONB",
         "name": "ゾンビ仲間",
         "leader": "PBみずきち",
-        "members": 93,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "32.05B",
-        "powerRaw": 32050000000
+        "powerStr": "35.63B",
+        "powerRaw": 35630000000
       },
       {
         "rank": 2,
         "tag": "SUSU",
         "name": "Game Suka Suka",
         "leader": "ダニ Genpei",
-        "members": 91,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "29.20B",
-        "powerRaw": 29200000000
+        "powerStr": "33.88B",
+        "powerRaw": 33880000000
       },
       {
         "rank": 3,
         "tag": "SNGM",
         "name": "Ψ Shinigami Ψ",
         "leader": "Misfit Lunatic",
-        "members": 97,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "26.41B",
-        "powerRaw": 26410000000
+        "powerStr": "27.23B",
+        "powerRaw": 27230000000
       },
       {
         "rank": 4,
         "tag": "YCC",
         "name": "future",
         "leader": "青鳥AKIRA",
-        "members": 95,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "25.68B",
-        "powerRaw": 25680000000
+        "powerStr": "27.06B",
+        "powerRaw": 27060000000
       },
       {
         "rank": 5,
         "tag": "RK56",
         "name": "ROYAL EMPIRE",
         "leader": "izzysimba",
-        "members": 97,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "23.69B",
-        "powerRaw": 23690000000
+        "powerStr": "25.60B",
+        "powerRaw": 25600000000
       }
     ],
     "357": [
       {
         "rank": 1,
-        "tag": "Lego",
-        "name": "WEREWOLVES",
-        "leader": "Despotic Dave",
+        "tag": "VoRN",
+        "name": "VORN",
+        "leader": "Bo3z0o0z",
+        "members": 99,
+        "maxMembers": 100,
+        "powerStr": "24.63B",
+        "powerRaw": 24630000000
+      },
+      {
+        "rank": 2,
+        "tag": "BORN",
+        "name": "KING",
+        "leader": "Wolf Studio",
         "members": 96,
         "maxMembers": 100,
-        "powerStr": "24.41B",
-        "powerRaw": 24410000000
+        "powerStr": "23.46B",
+        "powerRaw": 23460000000
       }
     ],
     "358": [
       {
         "rank": 1,
-        "tag": "INVG",
-        "name": "Invict Vanguard",
-        "leader": "Ｎｙａｒｏ",
-        "members": 99,
+        "tag": "RYZN",
+        "name": "ROYAL ZENITH",
+        "leader": "G Lilith",
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "32.05B",
-        "powerRaw": 32050000000
+        "powerStr": "32.00B",
+        "powerRaw": 32000000000
       },
       {
         "rank": 2,
-        "tag": "RYZN",
-        "name": "NEVER BROKEN",
-        "leader": "Insurrection",
-        "members": 93,
-        "maxMembers": 100,
-        "powerStr": "28.37B",
-        "powerRaw": 28370000000
-      },
-      {
-        "rank": 3,
         "tag": "PLAI",
         "name": "Plaisir",
         "leader": "ZMAT9001",
-        "members": 92,
+        "members": 97,
         "maxMembers": 100,
-        "powerStr": "24.87B",
-        "powerRaw": 24870000000
+        "powerStr": "28.35B",
+        "powerRaw": 28350000000
+      },
+      {
+        "rank": 3,
+        "tag": "INVG",
+        "name": "Invict Vanguard",
+        "leader": "Ｎｙａｒｏ",
+        "members": 78,
+        "maxMembers": 100,
+        "powerStr": "23.30B",
+        "powerRaw": 23300000000
       }
     ],
     "359": [
       {
         "rank": 1,
+        "tag": "ExiL",
+        "name": "Fallen Legends",
+        "leader": "Neur0",
+        "members": 96,
+        "maxMembers": 100,
+        "powerStr": "34.00B",
+        "powerRaw": 34000000000
+      },
+      {
+        "rank": 2,
         "tag": "0NYX",
         "name": "Honor and Pride",
         "leader": "ʍɨʞօȶօ",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "30.35B",
-        "powerRaw": 30350000000
-      },
-      {
-        "rank": 2,
-        "tag": "ExiL",
-        "name": "Fallen Legends",
-        "leader": "Neur0",
-        "members": 88,
-        "maxMembers": 100,
-        "powerStr": "27.72B",
-        "powerRaw": 27720000000
+        "powerStr": "32.88B",
+        "powerRaw": 32880000000
       },
       {
         "rank": 3,
         "tag": "ASHS",
         "name": "Forged in Flame",
         "leader": "yip•yip",
-        "members": 98,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "27.56B",
-        "powerRaw": 27560000000
+        "powerStr": "30.72B",
+        "powerRaw": 30720000000
       },
       {
         "rank": 4,
         "tag": "4FFF",
         "name": "ForeverFamNFrds",
         "leader": "Sınmaz",
-        "members": 99,
+        "members": 95,
         "maxMembers": 100,
-        "powerStr": "25.17B",
-        "powerRaw": 25170000000
+        "powerStr": "25.39B",
+        "powerRaw": 25390000000
       },
       {
         "rank": 5,
         "tag": "BrCw",
         "name": "Brew Crew",
         "leader": "HorusParker",
-        "members": 97,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "23.76B",
-        "powerRaw": 23760000000
-      },
-      {
-        "rank": 6,
-        "tag": "RIPX",
-        "name": "RIPX",
-        "leader": "zybk",
-        "members": 97,
-        "maxMembers": 100,
-        "powerStr": "22.93B",
-        "powerRaw": 22930000000
+        "powerStr": "24.43B",
+        "powerRaw": 24430000000
       }
     ],
     "360": [
@@ -1326,20 +1336,30 @@
         "tag": "PpG",
         "name": "Pew Pew Gang",
         "leader": "Ditchboy",
-        "members": 99,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "28.49B",
-        "powerRaw": 28490000000
+        "powerStr": "29.66B",
+        "powerRaw": 29660000000
       },
       {
         "rank": 2,
+        "tag": "SRQM",
+        "name": "SeraphimRequiem",
+        "leader": "SOLIDAS",
+        "members": 100,
+        "maxMembers": 100,
+        "powerStr": "27.81B",
+        "powerRaw": 27810000000
+      },
+      {
+        "rank": 3,
         "tag": "LXE",
         "name": "LEGIOxEQUESTRIS",
         "leader": "cool lime",
-        "members": 95,
+        "members": 88,
         "maxMembers": 100,
-        "powerStr": "26.31B",
-        "powerRaw": 26310000000
+        "powerStr": "24.50B",
+        "powerRaw": 24500000000
       }
     ],
     "361": [
@@ -1347,11 +1367,11 @@
         "rank": 1,
         "tag": "POLs",
         "name": "PermaPols",
-        "leader": "Shadow Queen-",
-        "members": 99,
+        "leader": "JimS",
+        "members": 96,
         "maxMembers": 100,
-        "powerStr": "34.44B",
-        "powerRaw": 34440000000
+        "powerStr": "33.11B",
+        "powerRaw": 33110000000
       },
       {
         "rank": 2,
@@ -1360,80 +1380,50 @@
         "leader": "ImALuckBoxToo",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "30.42B",
-        "powerRaw": 30420000000
+        "powerStr": "32.45B",
+        "powerRaw": 32450000000
       },
       {
         "rank": 3,
         "tag": "CBCB",
         "name": "COOL BAND",
         "leader": "lildram",
-        "members": 98,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "25.49B",
-        "powerRaw": 25490000000
+        "powerStr": "28.14B",
+        "powerRaw": 28140000000
       },
       {
         "rank": 4,
         "tag": "YGSL",
         "name": "IRAQ-313",
-        "leader": "AMMAR 313",
-        "members": 100,
+        "leader": "ZQ 313",
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "22.90B",
-        "powerRaw": 22900000000
+        "powerStr": "24.91B",
+        "powerRaw": 24910000000
       },
       {
         "rank": 5,
         "tag": "boys",
         "name": "THE BOYS",
         "leader": "AsillKanaT",
-        "members": 89,
+        "members": 96,
         "maxMembers": 100,
-        "powerStr": "21.93B",
-        "powerRaw": 21930000000
+        "powerStr": "24.60B",
+        "powerRaw": 24600000000
       }
     ],
     "363": [
       {
         "rank": 1,
-        "tag": "HvC",
-        "name": "Havøc",
-        "leader": "Belle89",
-        "members": 100,
-        "maxMembers": 100,
-        "powerStr": "30.49B",
-        "powerRaw": 30490000000
-      },
-      {
-        "rank": 2,
-        "tag": "TRCc",
-        "name": "TeamTr",
-        "leader": "OzanG",
-        "members": 97,
-        "maxMembers": 100,
-        "powerStr": "28.05B",
-        "powerRaw": 28050000000
-      },
-      {
-        "rank": 3,
         "tag": "EngB",
         "name": "Magnificent",
         "leader": "EveLeVert",
-        "members": 93,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "25.64B",
-        "powerRaw": 25640000000
-      },
-      {
-        "rank": 4,
-        "tag": "FZT",
-        "name": "FAMILIA FZT",
-        "leader": "KOYAKO",
-        "members": 98,
-        "maxMembers": 100,
-        "powerStr": "23.46B",
-        "powerRaw": 23460000000
+        "powerStr": "30.03B",
+        "powerRaw": 30030000000
       }
     ],
     "364": [
@@ -1444,80 +1434,60 @@
         "leader": "amemuuu",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "31.62B",
-        "powerRaw": 31620000000
+        "powerStr": "31.68B",
+        "powerRaw": 31680000000
       },
       {
         "rank": 2,
         "tag": "5KOR",
         "name": "KOREA2025",
         "leader": "llll So Ri llll",
-        "members": 98,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "28.14B",
-        "powerRaw": 28140000000
+        "powerStr": "30.05B",
+        "powerRaw": 30050000000
       },
       {
         "rank": 3,
         "tag": "JINX",
         "name": "INDSurvivor",
         "leader": "ッGESYA09ッ",
-        "members": 96,
+        "members": 91,
         "maxMembers": 100,
-        "powerStr": "27.04B",
-        "powerRaw": 27040000000
+        "powerStr": "24.40B",
+        "powerRaw": 24400000000
       }
     ],
     "365": [
       {
         "rank": 1,
-        "tag": "OGS",
-        "name": "The Originals",
-        "leader": "JOE DUKE",
-        "members": 98,
+        "tag": "VTLA",
+        "name": "Ares Locos",
+        "leader": "Miklo16",
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "27.52B",
-        "powerRaw": 27520000000
+        "powerStr": "28.82B",
+        "powerRaw": 28820000000
       },
       {
         "rank": 2,
-        "tag": "CoD1",
-        "name": "CØD1",
-        "leader": "DangitFuseWtf",
+        "tag": "OGRC",
+        "name": "OGS-R1DE CREW",
+        "leader": "JOE DUKE",
         "members": 96,
         "maxMembers": 100,
-        "powerStr": "26.03B",
-        "powerRaw": 26030000000
+        "powerStr": "27.33B",
+        "powerRaw": 27330000000
       },
       {
         "rank": 3,
         "tag": "FaEr",
         "name": "Fearless Elites",
         "leader": "orkenta",
-        "members": 98,
-        "maxMembers": 100,
-        "powerStr": "25.30B",
-        "powerRaw": 25300000000
-      },
-      {
-        "rank": 4,
-        "tag": "VTLA",
-        "name": "Ares Locos",
-        "leader": "Tío Roco -A",
-        "members": 93,
-        "maxMembers": 100,
-        "powerStr": "24.80B",
-        "powerRaw": 24800000000
-      },
-      {
-        "rank": 5,
-        "tag": "80HD",
-        "name": "HIttin Deep",
-        "leader": "HuntSekker",
         "members": 97,
         "maxMembers": 100,
-        "powerStr": "22.33B",
-        "powerRaw": 22330000000
+        "powerStr": "24.54B",
+        "powerRaw": 24540000000
       }
     ],
     "366": [
@@ -1526,126 +1496,114 @@
         "tag": "RPD",
         "name": "REGINA",
         "leader": "KANZUMEATAMA",
-        "members": 88,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "28.38B",
-        "powerRaw": 28380000000
+        "powerStr": "33.15B",
+        "powerRaw": 33150000000
       },
       {
         "rank": 2,
         "tag": "DLu",
         "name": "DormantLunatics",
         "leader": "Gonchann",
-        "members": 96,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "25.11B",
-        "powerRaw": 25110000000
+        "powerStr": "27.14B",
+        "powerRaw": 27140000000
       },
       {
         "rank": 3,
         "tag": "HeX",
         "name": "HEX AEGIS",
         "leader": "stims",
-        "members": 96,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "24.96B",
-        "powerRaw": 24960000000
+        "powerStr": "26.15B",
+        "powerRaw": 26150000000
       },
       {
         "rank": 4,
         "tag": "G0DS",
         "name": "God of War",
         "leader": "Amelia Vampire",
-        "members": 82,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "21.87B",
-        "powerRaw": 21870000000
+        "powerStr": "25.75B",
+        "powerRaw": 25750000000
+      },
+      {
+        "rank": 5,
+        "tag": "HIGE",
+        "name": "hige and boin",
+        "leader": "lauren de graaf",
+        "members": 96,
+        "maxMembers": 100,
+        "powerStr": "23.24B",
+        "powerRaw": 23240000000
       }
     ],
     "367": [
       {
         "rank": 1,
-        "tag": "TCK",
-        "name": "Turkish Army",
-        "leader": "Reis TR",
-        "members": 97,
-        "maxMembers": 100,
-        "powerStr": "28.17B",
-        "powerRaw": 28170000000
-      },
-      {
-        "rank": 2,
         "tag": "LGON",
         "name": "LEGION 367",
         "leader": "T A R I K-",
-        "members": 97,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "25.40B",
-        "powerRaw": 25400000000
+        "powerStr": "29.42B",
+        "powerRaw": 29420000000
+      },
+      {
+        "rank": 2,
+        "tag": "TCK",
+        "name": "Turkish Army",
+        "leader": "Reis TR",
+        "members": 98,
+        "maxMembers": 100,
+        "powerStr": "27.66B",
+        "powerRaw": 27660000000
       },
       {
         "rank": 3,
         "tag": "AR1S",
         "name": "Aurora Mortis",
         "leader": "Soul thief",
-        "members": 96,
+        "members": 95,
         "maxMembers": 100,
-        "powerStr": "24.78B",
-        "powerRaw": 24780000000
-      }
-    ],
-    "368": [
-      {
-        "rank": 1,
-        "tag": "BORn",
-        "name": "BORN",
-        "leader": "ボボボー",
-        "members": 97,
-        "maxMembers": 100,
-        "powerStr": "23.26B",
-        "powerRaw": 23260000000
-      },
-      {
-        "rank": 2,
-        "tag": "INFw",
-        "name": "INFINITE WORLD",
-        "leader": "야무진나",
-        "members": 98,
-        "maxMembers": 100,
-        "powerStr": "23.12B",
-        "powerRaw": 23120000000
+        "powerStr": "25.06B",
+        "powerRaw": 25060000000
       }
     ],
     "369": [
       {
         "rank": 1,
-        "tag": "AnWa",
-        "name": "AncientWarriors",
-        "leader": "Jebzyda",
-        "members": 95,
-        "maxMembers": 100,
-        "powerStr": "29.15B",
-        "powerRaw": 29150000000
-      },
-      {
-        "rank": 2,
         "tag": "RsQ",
         "name": "RuthlessSquad",
         "leader": "hatIer",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "27.86B",
-        "powerRaw": 27860000000
+        "powerStr": "30.17B",
+        "powerRaw": 30170000000
+      },
+      {
+        "rank": 2,
+        "tag": "VEIN",
+        "name": "Inner Strength",
+        "leader": "Its Yoda",
+        "members": 100,
+        "maxMembers": 100,
+        "powerStr": "28.87B",
+        "powerRaw": 28870000000
       },
       {
         "rank": 3,
-        "tag": "VEIN",
-        "name": "Inner Strength",
-        "leader": "lts Yoda2",
-        "members": 92,
+        "tag": "AnWa",
+        "name": "AncientWarriors",
+        "leader": "Bateleur",
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "25.53B",
-        "powerRaw": 25530000000
+        "powerStr": "26.50B",
+        "powerRaw": 26500000000
       },
       {
         "rank": 4,
@@ -1654,18 +1612,18 @@
         "leader": "BlueCarnage",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "23.92B",
-        "powerRaw": 23920000000
+        "powerStr": "25.68B",
+        "powerRaw": 25680000000
       },
       {
         "rank": 5,
-        "tag": "Trb",
-        "name": "-BÖRÜ-",
-        "leader": "Lejyoner",
-        "members": 91,
+        "tag": "WHBN",
+        "name": "Whiskey BAN",
+        "leader": "- D --",
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "23.10B",
-        "powerRaw": 23100000000
+        "powerStr": "23.66B",
+        "powerRaw": 23660000000
       }
     ],
     "370": [
@@ -1674,20 +1632,40 @@
         "tag": "GsCC",
         "name": "吃瓜瘋人院",
         "leader": "阿柴QQ",
-        "members": 99,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "30.79B",
-        "powerRaw": 30790000000
+        "powerStr": "33.17B",
+        "powerRaw": 33170000000
       },
       {
         "rank": 2,
         "tag": "DxV",
         "name": "OneForAll",
         "leader": "Moon ツ",
-        "members": 88,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "24.55B",
-        "powerRaw": 24550000000
+        "powerStr": "28.42B",
+        "powerRaw": 28420000000
+      },
+      {
+        "rank": 3,
+        "tag": "ESK",
+        "name": "懂吃懂吃",
+        "leader": "金 樂 樂",
+        "members": 97,
+        "maxMembers": 100,
+        "powerStr": "23.31B",
+        "powerRaw": 23310000000
+      },
+      {
+        "rank": 4,
+        "tag": "X10A",
+        "name": "Freedom",
+        "leader": "nanaruu7",
+        "members": 94,
+        "maxMembers": 100,
+        "powerStr": "22.98B",
+        "powerRaw": 22980000000
       }
     ],
     "371": [
@@ -1696,52 +1674,72 @@
         "tag": "uCry",
         "name": "Bred For War",
         "leader": "Get Juked Son",
-        "members": 99,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "31.74B",
-        "powerRaw": 31740000000
+        "powerStr": "31.79B",
+        "powerRaw": 31790000000
       },
       {
         "rank": 2,
-        "tag": "NBLs",
-        "name": "Server nobles",
-        "leader": "RevoLver",
-        "members": 98,
+        "tag": "00PS",
+        "name": "Mostly Innocent",
+        "leader": "Shawn Madcrazy",
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "25.90B",
-        "powerRaw": 25900000000
+        "powerStr": "30.32B",
+        "powerRaw": 30320000000
       },
       {
         "rank": 3,
+        "tag": "NBLs",
+        "name": "Server nobles",
+        "leader": "GregNice",
+        "members": 100,
+        "maxMembers": 100,
+        "powerStr": "26.97B",
+        "powerRaw": 26970000000
+      },
+      {
+        "rank": 4,
         "tag": "WPCK",
         "name": "WolfPack",
-        "leader": "AĶAZA",
-        "members": 84,
+        "leader": "S£RDAR",
+        "members": 95,
         "maxMembers": 100,
-        "powerStr": "22.72B",
-        "powerRaw": 22720000000
+        "powerStr": "26.53B",
+        "powerRaw": 26530000000
+      },
+      {
+        "rank": 5,
+        "tag": "TZLA",
+        "name": "LEG10N ThorAPES",
+        "leader": "Force do mal",
+        "members": 97,
+        "maxMembers": 100,
+        "powerStr": "24.04B",
+        "powerRaw": 24040000000
       }
     ],
     "372": [
       {
         "rank": 1,
-        "tag": "YOKI",
-        "name": "yokkin",
-        "leader": "Sinner303",
-        "members": 97,
-        "maxMembers": 100,
-        "powerStr": "29.00B",
-        "powerRaw": 29000000000
-      },
-      {
-        "rank": 2,
         "tag": "ROcK",
         "name": "ROCK",
         "leader": "MsMinchin",
-        "members": 96,
+        "members": 95,
         "maxMembers": 100,
-        "powerStr": "26.67B",
-        "powerRaw": 26670000000
+        "powerStr": "25.94B",
+        "powerRaw": 25940000000
+      },
+      {
+        "rank": 2,
+        "tag": "YOKI",
+        "name": "yokkin",
+        "leader": "yokkingogogogo2",
+        "members": 90,
+        "maxMembers": 100,
+        "powerStr": "24.22B",
+        "powerRaw": 24220000000
       },
       {
         "rank": 3,
@@ -1750,18 +1748,18 @@
         "leader": "honoka金GDN",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "22.76B",
-        "powerRaw": 22760000000
+        "powerStr": "23.22B",
+        "powerRaw": 23220000000
       },
       {
         "rank": 4,
         "tag": "KpOp",
         "name": "kpopdemon",
         "leader": "공 포",
-        "members": 84,
+        "members": 93,
         "maxMembers": 100,
-        "powerStr": "22.03B",
-        "powerRaw": 22030000000
+        "powerStr": "23.18B",
+        "powerRaw": 23180000000
       }
     ],
     "373": [
@@ -1770,10 +1768,10 @@
         "tag": "RUUN",
         "name": "Run away",
         "leader": "Zaa3eeM",
-        "members": 92,
+        "members": 91,
         "maxMembers": 100,
-        "powerStr": "29.07B",
-        "powerRaw": 29070000000
+        "powerStr": "28.81B",
+        "powerRaw": 28810000000
       },
       {
         "rank": 2,
@@ -1782,8 +1780,8 @@
         "leader": "FLECK 0311",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "24.93B",
-        "powerRaw": 24930000000
+        "powerStr": "25.62B",
+        "powerRaw": 25620000000
       }
     ],
     "375": [
@@ -1791,93 +1789,73 @@
         "rank": 1,
         "tag": "SAW",
         "name": "Sword and Will",
-        "leader": "BluɛPhoɛnix",
-        "members": 95,
+        "leader": "✦8D✦",
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "27.72B",
-        "powerRaw": 27720000000
+        "powerStr": "28.13B",
+        "powerRaw": 28130000000
       },
       {
         "rank": 2,
         "tag": "AEGS",
         "name": "AEGIS",
         "leader": "TimmY",
-        "members": 97,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "24.98B",
-        "powerRaw": 24980000000
+        "powerStr": "26.35B",
+        "powerRaw": 26350000000
       },
       {
         "rank": 3,
-        "tag": "GkTR",
-        "name": "GÖKTÜRKLERR",
-        "leader": "YGT35",
-        "members": 87,
+        "tag": "TMHN",
+        "name": "TIMARHANE",
+        "leader": "JØKÉR",
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "23.40B",
-        "powerRaw": 23400000000
-      },
-      {
-        "rank": 4,
-        "tag": "CSMF",
-        "name": "Cat Smash Fever",
-        "leader": "Bad Kitty°",
-        "members": 95,
-        "maxMembers": 100,
-        "powerStr": "21.98B",
-        "powerRaw": 21980000000
+        "powerStr": "24.62B",
+        "powerRaw": 24620000000
       }
     ],
     "377": [
       {
         "rank": 1,
-        "tag": "REXY",
-        "name": "REXY Reborn",
-        "leader": "YOGGI",
-        "members": 100,
+        "tag": "RAV",
+        "name": "Revere and Vow",
+        "leader": "Gökalp",
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "30.83B",
-        "powerRaw": 30830000000
+        "powerStr": "33.36B",
+        "powerRaw": 33360000000
       },
       {
         "rank": 2,
-        "tag": "RAV",
-        "name": "Revere and Vow",
-        "leader": "Durulll",
-        "members": 99,
+        "tag": "REXY",
+        "name": "REXY Reborn",
+        "leader": "YOGGI",
+        "members": 97,
         "maxMembers": 100,
-        "powerStr": "30.71B",
-        "powerRaw": 30710000000
+        "powerStr": "28.70B",
+        "powerRaw": 28700000000
       },
       {
         "rank": 3,
-        "tag": "PrDS",
-        "name": "Parad1se",
-        "leader": "LegendOfMaurice",
-        "members": 100,
-        "maxMembers": 100,
-        "powerStr": "29.48B",
-        "powerRaw": 29480000000
-      },
-      {
-        "rank": 4,
         "tag": "H0mE",
         "name": "НОМЕ",
         "leader": "GØJO SŠ",
-        "members": 89,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "24.78B",
-        "powerRaw": 24780000000
+        "powerStr": "28.27B",
+        "powerRaw": 28270000000
       },
       {
-        "rank": 5,
+        "rank": 4,
         "tag": "SPRE",
         "name": "Supreme Rogue",
         "leader": "Roxiboo",
-        "members": 99,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "24.26B",
-        "powerRaw": 24260000000
+        "powerStr": "25.17B",
+        "powerRaw": 25170000000
       }
     ],
     "378": [
@@ -1888,70 +1866,80 @@
         "leader": "HanDam",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "32.27B",
-        "powerRaw": 32270000000
+        "powerStr": "35.43B",
+        "powerRaw": 35430000000
       },
       {
         "rank": 2,
         "tag": "REB1",
         "name": "REBELLION1",
         "leader": "Joker AD RebeL",
-        "members": 96,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "26.04B",
-        "powerRaw": 26040000000
+        "powerStr": "28.30B",
+        "powerRaw": 28300000000
       },
       {
         "rank": 3,
         "tag": "x6x",
         "name": "飛信隊",
         "leader": "Striken21",
-        "members": 84,
+        "members": 91,
         "maxMembers": 100,
-        "powerStr": "23.05B",
-        "powerRaw": 23050000000
+        "powerStr": "24.78B",
+        "powerRaw": 24780000000
       }
     ],
     "379": [
       {
         "rank": 1,
+        "tag": "FBAD",
+        "name": "Fire of Justice",
+        "leader": "Ömer AGA",
+        "members": 100,
+        "maxMembers": 100,
+        "powerStr": "27.94B",
+        "powerRaw": 27940000000
+      },
+      {
+        "rank": 2,
         "tag": "ROTP",
         "name": "RiseOfThePhoenix",
         "leader": "Torch777",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "26.66B",
-        "powerRaw": 26660000000
-      },
-      {
-        "rank": 2,
-        "tag": "FBAD",
-        "name": "Fire of Justice",
-        "leader": "Ömer AGA",
-        "members": 98,
-        "maxMembers": 100,
-        "powerStr": "25.76B",
-        "powerRaw": 25760000000
+        "powerStr": "27.08B",
+        "powerRaw": 27080000000
       },
       {
         "rank": 3,
-        "tag": "STHN",
-        "name": "STRENGTHnHONOR",
-        "leader": "GEARX",
-        "members": 99,
-        "maxMembers": 100,
-        "powerStr": "24.90B",
-        "powerRaw": 24900000000
-      },
-      {
-        "rank": 4,
         "tag": "NTAW",
         "name": "New TAW",
         "leader": "K A R E N -",
-        "members": 94,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "23.54B",
-        "powerRaw": 23540000000
+        "powerStr": "26.46B",
+        "powerRaw": 26460000000
+      },
+      {
+        "rank": 4,
+        "tag": "STHN",
+        "name": "STRENGTHnHONOR",
+        "leader": "GEARX",
+        "members": 100,
+        "maxMembers": 100,
+        "powerStr": "26.44B",
+        "powerRaw": 26440000000
+      },
+      {
+        "rank": 5,
+        "tag": "ATA1",
+        "name": "TüRkiyem",
+        "leader": "Melih21",
+        "members": 100,
+        "maxMembers": 100,
+        "powerStr": "22.91B",
+        "powerRaw": 22910000000
       }
     ],
     "380": [
@@ -1960,40 +1948,50 @@
         "tag": "moya",
         "name": "もやし",
         "leader": "GhostRider888",
-        "members": 94,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "29.35B",
-        "powerRaw": 29350000000
+        "powerStr": "35.32B",
+        "powerRaw": 35320000000
       },
       {
         "rank": 2,
         "tag": "TAWN",
         "name": "TAIWANESE",
         "leader": "人邪",
-        "members": 97,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "27.35B",
-        "powerRaw": 27350000000
+        "powerStr": "30.47B",
+        "powerRaw": 30470000000
       },
       {
         "rank": 3,
         "tag": "apEX",
         "name": "Rise Above All",
         "leader": "Mnbc",
-        "members": 93,
+        "members": 95,
         "maxMembers": 100,
-        "powerStr": "24.60B",
-        "powerRaw": 24600000000
+        "powerStr": "28.67B",
+        "powerRaw": 28670000000
       },
       {
         "rank": 4,
         "tag": "LXCL",
         "name": "LegioXColorum",
         "leader": "༺ZENFIROZZ༻",
-        "members": 93,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "24.01B",
-        "powerRaw": 24010000000
+        "powerStr": "26.72B",
+        "powerRaw": 26720000000
+      },
+      {
+        "rank": 5,
+        "tag": "RiDE",
+        "name": "Best Coffee Here",
+        "leader": "Facker1389",
+        "members": 98,
+        "maxMembers": 100,
+        "powerStr": "25.77B",
+        "powerRaw": 25770000000
       }
     ],
     "381": [
@@ -2001,31 +1999,31 @@
         "rank": 1,
         "tag": "Kngt",
         "name": "Knights",
-        "leader": "NZF",
-        "members": 97,
+        "leader": "Viks5",
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "26.04B",
-        "powerRaw": 26040000000
+        "powerStr": "25.76B",
+        "powerRaw": 25760000000
       },
       {
         "rank": 2,
         "tag": "AXII",
         "name": "A•X•I•I",
         "leader": "DPX ツ",
-        "members": 89,
+        "members": 92,
         "maxMembers": 100,
-        "powerStr": "22.96B",
-        "powerRaw": 22960000000
+        "powerStr": "24.61B",
+        "powerRaw": 24610000000
       },
       {
         "rank": 3,
         "tag": "SHHH",
         "name": "Silentkillers",
         "leader": "Joy 1980",
-        "members": 93,
+        "members": 97,
         "maxMembers": 100,
-        "powerStr": "21.87B",
-        "powerRaw": 21870000000
+        "powerStr": "23.15B",
+        "powerRaw": 23150000000
       }
     ],
     "383": [
@@ -2036,48 +2034,38 @@
         "leader": "Sert46",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "32.37B",
-        "powerRaw": 32370000000
+        "powerStr": "33.94B",
+        "powerRaw": 33940000000
       },
       {
         "rank": 2,
-        "tag": "TOOK",
-        "name": "The only crew",
-        "leader": "SHE WOLF",
-        "members": 100,
+        "tag": "VVv",
+        "name": "VENI VIDI VICI",
+        "leader": "AS€NA",
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "29.79B",
-        "powerRaw": 29790000000
+        "powerStr": "29.22B",
+        "powerRaw": 29220000000
       },
       {
         "rank": 3,
         "tag": "KKSA",
         "name": "KingZ SquaD",
         "leader": "SALEM•",
-        "members": 97,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "24.72B",
-        "powerRaw": 24720000000
+        "powerStr": "26.98B",
+        "powerRaw": 26980000000
       },
       {
         "rank": 4,
-        "tag": "STAF",
-        "name": "Sentencia Final",
-        "leader": "tana 1698",
+        "tag": "sSs",
+        "name": "SİYAHSANCAK",
+        "leader": "ALİCE AVCI",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "23.94B",
-        "powerRaw": 23940000000
-      },
-      {
-        "rank": 5,
-        "tag": "anKA",
-        "name": "ANKĀ",
-        "leader": "CHiMeRa",
-        "members": 97,
-        "maxMembers": 100,
-        "powerStr": "23.74B",
-        "powerRaw": 23740000000
+        "powerStr": "26.07B",
+        "powerRaw": 26070000000
       }
     ],
     "384": [
@@ -2088,48 +2076,58 @@
         "leader": "제이피72 JP",
         "members": 98,
         "maxMembers": 100,
-        "powerStr": "33.46B",
-        "powerRaw": 33460000000
+        "powerStr": "36.70B",
+        "powerRaw": 36700000000
       },
       {
         "rank": 2,
         "tag": "LOrd",
         "name": "The Lion Order",
         "leader": "Mr SEKE",
-        "members": 94,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "26.61B",
-        "powerRaw": 26610000000
+        "powerStr": "32.48B",
+        "powerRaw": 32480000000
       },
       {
         "rank": 3,
-        "tag": "ROLE",
-        "name": "Role Playing",
-        "leader": "타잔 TJ80",
-        "members": 81,
-        "maxMembers": 100,
-        "powerStr": "24.19B",
-        "powerRaw": 24190000000
-      },
-      {
-        "rank": 4,
-        "tag": "O3A",
-        "name": "One For Alll",
-        "leader": "Šilinka",
-        "members": 88,
-        "maxMembers": 100,
-        "powerStr": "23.65B",
-        "powerRaw": 23650000000
-      },
-      {
-        "rank": 5,
         "tag": "TTHA",
         "name": "TrueForceRising",
         "leader": "KëƴMäŋ",
-        "members": 82,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "22.61B",
-        "powerRaw": 22610000000
+        "powerStr": "30.63B",
+        "powerRaw": 30630000000
+      },
+      {
+        "rank": 4,
+        "tag": "ROLE",
+        "name": "Role Playing",
+        "leader": "타잔 TJ80",
+        "members": 90,
+        "maxMembers": 100,
+        "powerStr": "27.53B",
+        "powerRaw": 27530000000
+      },
+      {
+        "rank": 5,
+        "tag": "O3A",
+        "name": "One For Alll",
+        "leader": "Šilinka",
+        "members": 92,
+        "maxMembers": 100,
+        "powerStr": "23.62B",
+        "powerRaw": 23620000000
+      },
+      {
+        "rank": 6,
+        "tag": "UFUN",
+        "name": "純屬娛樂",
+        "leader": "Pharos C",
+        "members": 99,
+        "maxMembers": 100,
+        "powerStr": "23.14B",
+        "powerRaw": 23140000000
       }
     ],
     "385": [
@@ -2140,28 +2138,28 @@
         "leader": "F A T İ H•61",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "23.57B",
-        "powerRaw": 23570000000
+        "powerStr": "23.36B",
+        "powerRaw": 23360000000
       },
       {
         "rank": 2,
+        "tag": "WIGZ",
+        "name": "TheWigz",
+        "leader": "TATERZ",
+        "members": 95,
+        "maxMembers": 100,
+        "powerStr": "21.38B",
+        "powerRaw": 21380000000
+      },
+      {
+        "rank": 3,
         "tag": "2DWN",
         "name": "Second Dawn",
         "leader": "BC Backwoods",
         "members": 90,
         "maxMembers": 100,
-        "powerStr": "21.19B",
-        "powerRaw": 21190000000
-      },
-      {
-        "rank": 3,
-        "tag": "WIGZ",
-        "name": "TheWigz",
-        "leader": "TATERZ",
-        "members": 93,
-        "maxMembers": 100,
-        "powerStr": "21.19B",
-        "powerRaw": 21190000000
+        "powerStr": "20.98B",
+        "powerRaw": 20980000000
       }
     ],
     "386": [
@@ -2170,70 +2168,70 @@
         "tag": "HA1",
         "name": "HLV7 A4ES as 1",
         "leader": "Ivangel5566 ⋄",
-        "members": 100,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "32.21B",
-        "powerRaw": 32210000000
+        "powerStr": "32.06B",
+        "powerRaw": 32060000000
       },
       {
         "rank": 2,
         "tag": "GWA",
         "name": "Global World War",
         "leader": "Dog Patrol",
-        "members": 99,
+        "members": 97,
         "maxMembers": 100,
-        "powerStr": "27.34B",
-        "powerRaw": 27340000000
+        "powerStr": "26.58B",
+        "powerRaw": 26580000000
       },
       {
         "rank": 3,
         "tag": "RMPG",
         "name": "Rampage",
         "leader": "Aquila Invictus",
-        "members": 98,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "25.33B",
-        "powerRaw": 25330000000
+        "powerStr": "25.89B",
+        "powerRaw": 25890000000
       },
       {
         "rank": 4,
         "tag": "SHRZ",
         "name": "ZENO FE",
         "leader": "Joeblack 1Z",
-        "members": 94,
+        "members": 97,
         "maxMembers": 100,
-        "powerStr": "24.25B",
-        "powerRaw": 24250000000
+        "powerStr": "24.85B",
+        "powerRaw": 24850000000
       },
       {
         "rank": 5,
         "tag": "Kiwo",
         "name": "Kiwo",
         "leader": "Devil•King",
-        "members": 87,
+        "members": 84,
         "maxMembers": 100,
-        "powerStr": "23.29B",
-        "powerRaw": 23290000000
+        "powerStr": "22.45B",
+        "powerRaw": 22450000000
       },
       {
         "rank": 6,
-        "tag": "RBLX",
-        "name": "REBELZ X",
-        "leader": "Kinkie",
-        "members": 99,
-        "maxMembers": 100,
-        "powerStr": "22.18B",
-        "powerRaw": 22180000000
-      },
-      {
-        "rank": 7,
         "tag": "BOXS",
         "name": "BOXS United",
         "leader": "Versailes Hans",
-        "members": 92,
+        "members": 93,
         "maxMembers": 100,
-        "powerStr": "21.65B",
-        "powerRaw": 21650000000
+        "powerStr": "22.33B",
+        "powerRaw": 22330000000
+      },
+      {
+        "rank": 7,
+        "tag": "RBLX",
+        "name": "REBELZ X",
+        "leader": "Kinkie",
+        "members": 97,
+        "maxMembers": 100,
+        "powerStr": "22.00B",
+        "powerRaw": 22000000000
       }
     ],
     "387": [
@@ -2242,50 +2240,50 @@
         "tag": "VRT",
         "name": "Virtue Legacy",
         "leader": "Average Sadie",
-        "members": 100,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "28.96B",
-        "powerRaw": 28960000000
+        "powerStr": "28.99B",
+        "powerRaw": 28990000000
       },
       {
         "rank": 2,
         "tag": "AnKa",
         "name": "PhoenixX",
         "leader": "Sedát",
-        "members": 99,
+        "members": 97,
         "maxMembers": 100,
-        "powerStr": "28.51B",
-        "powerRaw": 28510000000
+        "powerStr": "27.81B",
+        "powerRaw": 27810000000
       },
       {
         "rank": 3,
         "tag": "CXPZ",
         "name": "CxPizza",
         "leader": "MrSlick",
-        "members": 87,
+        "members": 86,
         "maxMembers": 100,
-        "powerStr": "22.66B",
-        "powerRaw": 22660000000
+        "powerStr": "22.25B",
+        "powerRaw": 22250000000
       },
       {
         "rank": 4,
         "tag": "irq",
         "name": "IRQ69",
         "leader": "69ER",
-        "members": 100,
+        "members": 94,
         "maxMembers": 100,
-        "powerStr": "22.39B",
-        "powerRaw": 22390000000
+        "powerStr": "21.43B",
+        "powerRaw": 21430000000
       },
       {
         "rank": 5,
         "tag": "xPRx",
         "name": "Painted Roses",
         "leader": "trashlpanda",
-        "members": 96,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "21.12B",
-        "powerRaw": 21120000000
+        "powerStr": "21.31B",
+        "powerRaw": 21310000000
       }
     ],
     "388": [
@@ -2294,50 +2292,50 @@
         "tag": "PERX",
         "name": "Pertinax",
         "leader": "MION",
-        "members": 97,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "29.32B",
-        "powerRaw": 29320000000
+        "powerStr": "30.07B",
+        "powerRaw": 30070000000
       },
       {
         "rank": 2,
         "tag": "PNO",
         "name": "pnotinax",
         "leader": "puuuuuu",
-        "members": 99,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "24.85B",
-        "powerRaw": 24850000000
+        "powerStr": "24.72B",
+        "powerRaw": 24720000000
       },
       {
         "rank": 3,
         "tag": "M8S",
         "name": "UNIMATRIX",
         "leader": "AussieSixty8",
-        "members": 98,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "22.12B",
-        "powerRaw": 22120000000
+        "powerStr": "22.56B",
+        "powerRaw": 22560000000
       },
       {
         "rank": 4,
         "tag": "LaWS",
         "name": "Astra Wolves",
         "leader": "Yemete Kudasai",
-        "members": 98,
+        "members": 96,
         "maxMembers": 100,
-        "powerStr": "21.43B",
-        "powerRaw": 21430000000
+        "powerStr": "20.96B",
+        "powerRaw": 20960000000
       },
       {
         "rank": 5,
         "tag": "BLYS",
         "name": "GHOST ship",
         "leader": "Ghost 악동",
-        "members": 99,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "19.67B",
-        "powerRaw": 19670000000
+        "powerStr": "20.61B",
+        "powerRaw": 20610000000
       }
     ],
     "389": [
@@ -2348,18 +2346,18 @@
         "leader": "Anchormmk",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "23.52B",
-        "powerRaw": 23520000000
+        "powerStr": "23.30B",
+        "powerRaw": 23300000000
       },
       {
         "rank": 2,
         "tag": "MAV1",
         "name": "OTPOSoul389Mind",
         "leader": "SeÇkin",
-        "members": 99,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "22.36B",
-        "powerRaw": 22360000000
+        "powerStr": "22.92B",
+        "powerRaw": 22920000000
       }
     ],
     "390": [
@@ -2370,38 +2368,38 @@
         "leader": "彡MASΞRATI彡",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "32.38B",
-        "powerRaw": 32380000000
+        "powerStr": "32.23B",
+        "powerRaw": 32230000000
       },
       {
         "rank": 2,
         "tag": "BRRA",
         "name": "BRAVE SCAMMERS",
         "leader": "MARMI",
-        "members": 100,
+        "members": 93,
         "maxMembers": 100,
-        "powerStr": "28.72B",
-        "powerRaw": 28720000000
+        "powerStr": "26.35B",
+        "powerRaw": 26350000000
       },
       {
         "rank": 3,
         "tag": "1THA",
         "name": "Power King",
-        "leader": "Laurαツ",
-        "members": 100,
+        "leader": "Laurαღ",
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "26.15B",
-        "powerRaw": 26150000000
+        "powerStr": "26.08B",
+        "powerRaw": 26080000000
       },
       {
         "rank": 4,
         "tag": "RFTA",
         "name": "RFTA",
         "leader": "praveen19",
-        "members": 99,
+        "members": 97,
         "maxMembers": 100,
-        "powerStr": "22.18B",
-        "powerRaw": 22180000000
+        "powerStr": "22.21B",
+        "powerRaw": 22210000000
       }
     ],
     "391": [
@@ -2410,30 +2408,30 @@
         "tag": "PARS",
         "name": "PHantom Army",
         "leader": "Kapadokyalı",
-        "members": 98,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "25.22B",
-        "powerRaw": 25220000000
+        "powerStr": "25.19B",
+        "powerRaw": 25190000000
       },
       {
         "rank": 2,
-        "tag": "TCc",
-        "name": "Wolf Pack °",
-        "leader": "ĐËÅĐSHØŤ",
-        "members": 93,
-        "maxMembers": 100,
-        "powerStr": "21.51B",
-        "powerRaw": 21510000000
-      },
-      {
-        "rank": 3,
         "tag": "TDBL",
         "name": "Thunderboltss",
         "leader": "Marciano33",
-        "members": 86,
+        "members": 95,
         "maxMembers": 100,
-        "powerStr": "20.64B",
-        "powerRaw": 20640000000
+        "powerStr": "22.11B",
+        "powerRaw": 22110000000
+      },
+      {
+        "rank": 3,
+        "tag": "TCc",
+        "name": "Wolf Pack °",
+        "leader": "ĐËÅĐSHØŤ",
+        "members": 90,
+        "maxMembers": 100,
+        "powerStr": "20.75B",
+        "powerRaw": 20750000000
       }
     ],
     "392": [
@@ -2442,7 +2440,7 @@
         "tag": "JPFe",
         "name": "天照大神",
         "leader": "Wata Vamp",
-        "members": 99,
+        "members": 98,
         "maxMembers": 100,
         "powerStr": "27.15B",
         "powerRaw": 27150000000
@@ -2452,30 +2450,30 @@
         "tag": "CaTe",
         "name": "Titan Born",
         "leader": "ʚ niMO ɞ",
-        "members": 99,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "25.35B",
-        "powerRaw": 25350000000
+        "powerStr": "24.97B",
+        "powerRaw": 24970000000
       },
       {
         "rank": 3,
         "tag": "ROLs",
         "name": "RiseOfLegends",
         "leader": "Kenbe",
-        "members": 100,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "24.72B",
-        "powerRaw": 24720000000
+        "powerStr": "24.32B",
+        "powerRaw": 24320000000
       },
       {
         "rank": 4,
         "tag": "UWES",
         "name": "UNITED WE STAND",
-        "leader": "JirayaSanYo",
-        "members": 89,
+        "leader": "paris96",
+        "members": 90,
         "maxMembers": 100,
-        "powerStr": "21.46B",
-        "powerRaw": 21460000000
+        "powerStr": "21.88B",
+        "powerRaw": 21880000000
       }
     ],
     "393": [
@@ -2484,30 +2482,20 @@
         "tag": "HOLE",
         "name": "BLACK HOLE",
         "leader": "Benj111",
-        "members": 100,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "23.99B",
-        "powerRaw": 23990000000
+        "powerStr": "23.35B",
+        "powerRaw": 23350000000
       },
       {
         "rank": 2,
         "tag": "MNBL",
         "name": "MoonBlood",
         "leader": "QueenYesy",
-        "members": 100,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "21.19B",
-        "powerRaw": 21190000000
-      },
-      {
-        "rank": 3,
-        "tag": "DEVI",
-        "name": "TheDevils",
-        "leader": "KERATOS",
-        "members": 96,
-        "maxMembers": 100,
-        "powerStr": "20.19B",
-        "powerRaw": 20190000000
+        "powerStr": "21.30B",
+        "powerRaw": 21300000000
       }
     ],
     "394": [
@@ -2518,58 +2506,58 @@
         "leader": "Valyrian Steel",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "36.55B",
-        "powerRaw": 36550000000
+        "powerStr": "36.74B",
+        "powerRaw": 36740000000
       },
       {
         "rank": 2,
         "tag": "G0NZ",
         "name": "GOИZO",
         "leader": "KiIIer WhaIe",
-        "members": 87,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "29.05B",
-        "powerRaw": 29050000000
+        "powerStr": "30.89B",
+        "powerRaw": 30890000000
       },
       {
         "rank": 3,
-        "tag": "LEGN",
-        "name": "LEGEND",
-        "leader": "ラクン",
-        "members": 100,
-        "maxMembers": 100,
-        "powerStr": "27.56B",
-        "powerRaw": 27560000000
-      },
-      {
-        "rank": 4,
         "tag": "NxtU",
         "name": "NextGen United",
         "leader": "HH-",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "27.39B",
-        "powerRaw": 27390000000
+        "powerStr": "27.82B",
+        "powerRaw": 27820000000
       },
       {
-        "rank": 5,
+        "rank": 4,
         "tag": "AXEN",
         "name": "Apex X Ende",
         "leader": "ɴʏöмɪ",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "27.12B",
-        "powerRaw": 27120000000
+        "powerStr": "27.09B",
+        "powerRaw": 27090000000
+      },
+      {
+        "rank": 5,
+        "tag": "LEGN",
+        "name": "LEGEND",
+        "leader": "ラクン",
+        "members": 98,
+        "maxMembers": 100,
+        "powerStr": "27.04B",
+        "powerRaw": 27040000000
       },
       {
         "rank": 6,
         "tag": "OveR",
         "name": "OVER LORD",
         "leader": "MM21",
-        "members": 95,
+        "members": 93,
         "maxMembers": 100,
-        "powerStr": "25.04B",
-        "powerRaw": 25040000000
+        "powerStr": "24.77B",
+        "powerRaw": 24770000000
       },
       {
         "rank": 7,
@@ -2578,18 +2566,28 @@
         "leader": "魅夢Dream",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "24.60B",
-        "powerRaw": 24600000000
+        "powerStr": "24.76B",
+        "powerRaw": 24760000000
       },
       {
         "rank": 8,
         "tag": "MiHu",
         "name": "MakeḭtHustle",
         "leader": "DEN AYoue",
-        "members": 95,
+        "members": 96,
         "maxMembers": 100,
-        "powerStr": "22.66B",
-        "powerRaw": 22660000000
+        "powerStr": "23.16B",
+        "powerRaw": 23160000000
+      },
+      {
+        "rank": 9,
+        "tag": "StKs",
+        "name": "ST12 and VİKS",
+        "leader": "LEYLANUR2",
+        "members": 100,
+        "maxMembers": 100,
+        "powerStr": "20.40B",
+        "powerRaw": 20400000000
       }
     ],
     "395": [
@@ -2598,60 +2596,60 @@
         "tag": "PLSH",
         "name": "The Pilshes",
         "leader": "Uncle Hao",
-        "members": 98,
+        "members": 94,
         "maxMembers": 100,
-        "powerStr": "33.71B",
-        "powerRaw": 33710000000
+        "powerStr": "32.21B",
+        "powerRaw": 32210000000
       },
       {
         "rank": 2,
         "tag": "AATA",
         "name": "ATATÜRK",
         "leader": "Hasnicktir",
-        "members": 93,
+        "members": 97,
         "maxMembers": 100,
-        "powerStr": "28.40B",
-        "powerRaw": 28400000000
+        "powerStr": "29.73B",
+        "powerRaw": 29730000000
       },
       {
         "rank": 3,
-        "tag": "BOAR",
-        "name": "Wild Hoggs",
-        "leader": "BloodmoonWings",
-        "members": 95,
-        "maxMembers": 100,
-        "powerStr": "27.18B",
-        "powerRaw": 27180000000
-      },
-      {
-        "rank": 4,
         "tag": "SHLD",
         "name": "The Shield",
         "leader": "ɈïmßøMäc87",
-        "members": 100,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "26.11B",
-        "powerRaw": 26110000000
+        "powerStr": "26.89B",
+        "powerRaw": 26890000000
+      },
+      {
+        "rank": 4,
+        "tag": "BOAR",
+        "name": "Wild Hoggs",
+        "leader": "BloodmoonWings",
+        "members": 93,
+        "maxMembers": 100,
+        "powerStr": "26.76B",
+        "powerRaw": 26760000000
       },
       {
         "rank": 5,
         "tag": "NLTs",
         "name": "No-Limit",
         "leader": "kiriloo",
-        "members": 100,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "26.09B",
-        "powerRaw": 26090000000
+        "powerStr": "26.10B",
+        "powerRaw": 26100000000
       },
       {
         "rank": 6,
         "tag": "MyM1",
         "name": "Meet your Maker",
         "leader": "LOKIDL",
-        "members": 97,
+        "members": 95,
         "maxMembers": 100,
-        "powerStr": "24.45B",
-        "powerRaw": 24450000000
+        "powerStr": "24.02B",
+        "powerRaw": 24020000000
       },
       {
         "rank": 7,
@@ -2660,18 +2658,18 @@
         "leader": "kamel JK",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "20.51B",
-        "powerRaw": 20510000000
+        "powerStr": "20.86B",
+        "powerRaw": 20860000000
       },
       {
         "rank": 8,
         "tag": "DABO",
         "name": "Das Bollwerk",
         "leader": "Moramiio",
-        "members": 93,
+        "members": 94,
         "maxMembers": 100,
-        "powerStr": "20.50B",
-        "powerRaw": 20500000000
+        "powerStr": "20.80B",
+        "powerRaw": 20800000000
       }
     ],
     "396": [
@@ -2680,50 +2678,50 @@
         "tag": "Lend",
         "name": "Legend",
         "leader": "짱짱랜드",
-        "members": 98,
+        "members": 95,
         "maxMembers": 100,
-        "powerStr": "32.32B",
-        "powerRaw": 32320000000
+        "powerStr": "30.43B",
+        "powerRaw": 30430000000
       },
       {
         "rank": 2,
         "tag": "SHX1",
         "name": "SHX1",
         "leader": "Jechukah",
-        "members": 98,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "30.66B",
-        "powerRaw": 30660000000
+        "powerStr": "29.30B",
+        "powerRaw": 29300000000
       },
       {
         "rank": 3,
-        "tag": "ViVa",
-        "name": "Vic Valkyries",
-        "leader": "발키리퀸",
-        "members": 98,
-        "maxMembers": 100,
-        "powerStr": "27.06B",
-        "powerRaw": 27060000000
-      },
-      {
-        "rank": 4,
         "tag": "TOD3",
         "name": "ToughOgreDragon",
         "leader": "Arness",
-        "members": 100,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "25.87B",
-        "powerRaw": 25870000000
+        "powerStr": "25.23B",
+        "powerRaw": 25230000000
+      },
+      {
+        "rank": 4,
+        "tag": "ViVa",
+        "name": "Vic Valkyries",
+        "leader": "발키리퀸",
+        "members": 95,
+        "maxMembers": 100,
+        "powerStr": "25.18B",
+        "powerRaw": 25180000000
       },
       {
         "rank": 5,
         "tag": "BLUe",
         "name": "Blue Ocean",
-        "leader": "A-Yang",
-        "members": 99,
+        "leader": "BHH3183",
+        "members": 96,
         "maxMembers": 100,
-        "powerStr": "24.96B",
-        "powerRaw": 24960000000
+        "powerStr": "23.05B",
+        "powerRaw": 23050000000
       }
     ],
     "397": [
@@ -2732,20 +2730,20 @@
         "tag": "LGD1",
         "name": "Old Legends",
         "leader": "Omega Shenron",
-        "members": 99,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "29.49B",
-        "powerRaw": 29490000000
+        "powerStr": "29.05B",
+        "powerRaw": 29050000000
       },
       {
         "rank": 2,
         "tag": "ReD",
         "name": "RedStar",
         "leader": "Kingusia",
-        "members": 98,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "28.32B",
-        "powerRaw": 28320000000
+        "powerStr": "28.75B",
+        "powerRaw": 28750000000
       },
       {
         "rank": 3,
@@ -2754,8 +2752,8 @@
         "leader": "M30W",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "24.64B",
-        "powerRaw": 24640000000
+        "powerStr": "24.94B",
+        "powerRaw": 24940000000
       },
       {
         "rank": 4,
@@ -2764,38 +2762,38 @@
         "leader": "Rυin",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "24.41B",
-        "powerRaw": 24410000000
+        "powerStr": "24.63B",
+        "powerRaw": 24630000000
       },
       {
         "rank": 5,
-        "tag": "TRY1",
-        "name": "TR BOZKURT",
-        "leader": "M4Mi • Y",
+        "tag": "EReG",
+        "name": "Eternal Reign",
+        "leader": "EVAN§",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "23.44B",
-        "powerRaw": 23440000000
+        "powerStr": "23.55B",
+        "powerRaw": 23550000000
       },
       {
         "rank": 6,
-        "tag": "EReG",
-        "name": "Eternal Reign",
-        "leader": "BoRiCuAs FiNeSt",
-        "members": 100,
+        "tag": "TRY1",
+        "name": "TR BOZKURT",
+        "leader": "M4Mi • Y",
+        "members": 95,
         "maxMembers": 100,
-        "powerStr": "23.36B",
-        "powerRaw": 23360000000
+        "powerStr": "22.83B",
+        "powerRaw": 22830000000
       },
       {
         "rank": 7,
         "tag": "NKED",
         "name": "NKED Gld Guild",
         "leader": "BillyDahGoat",
-        "members": 99,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "21.60B",
-        "powerRaw": 21600000000
+        "powerStr": "21.82B",
+        "powerRaw": 21820000000
       }
     ],
     "398": [
@@ -2804,40 +2802,40 @@
         "tag": "JSDA",
         "name": "정성담아",
         "leader": "리틀엔젤top",
-        "members": 100,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "25.77B",
-        "powerRaw": 25770000000
+        "powerStr": "25.82B",
+        "powerRaw": 25820000000
       },
       {
         "rank": 2,
         "tag": "KRON",
         "name": "and CQR",
         "leader": "ʚ쿄쿄ɞ",
-        "members": 93,
+        "members": 94,
         "maxMembers": 100,
-        "powerStr": "22.02B",
-        "powerRaw": 22020000000
+        "powerStr": "22.16B",
+        "powerRaw": 22160000000
       },
       {
         "rank": 3,
-        "tag": "CAPC",
-        "name": "CAPITAL CLUB",
-        "leader": "Eljulaisib",
-        "members": 99,
-        "maxMembers": 100,
-        "powerStr": "21.58B",
-        "powerRaw": 21580000000
-      },
-      {
-        "rank": 4,
         "tag": "PHXT",
         "name": "PHOENIX TITAN",
         "leader": "蜜獾元帥Joe",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "21.36B",
-        "powerRaw": 21360000000
+        "powerStr": "21.28B",
+        "powerRaw": 21280000000
+      },
+      {
+        "rank": 4,
+        "tag": "CAPC",
+        "name": "CAPITAL CLUB",
+        "leader": "Eljulaisib",
+        "members": 96,
+        "maxMembers": 100,
+        "powerStr": "21.02B",
+        "powerRaw": 21020000000
       }
     ],
     "399": [
@@ -2848,8 +2846,8 @@
         "leader": "IanTheUnready",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "26.02B",
-        "powerRaw": 26020000000
+        "powerStr": "26.15B",
+        "powerRaw": 26150000000
       },
       {
         "rank": 2,
@@ -2858,18 +2856,18 @@
         "leader": "charlieb9703",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "21.27B",
-        "powerRaw": 21270000000
+        "powerStr": "21.32B",
+        "powerRaw": 21320000000
       },
       {
         "rank": 3,
         "tag": "XDNX",
         "name": "Ctrl alt Delete",
         "leader": "MatrixEcho",
-        "members": 100,
+        "members": 96,
         "maxMembers": 100,
-        "powerStr": "20.71B",
-        "powerRaw": 20710000000
+        "powerStr": "20.22B",
+        "powerRaw": 20220000000
       }
     ],
     "400": [
@@ -2878,70 +2876,60 @@
         "tag": "ZNAT",
         "name": "Zee Nation",
         "leader": "K-Sasin",
-        "members": 98,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "32.20B",
-        "powerRaw": 32200000000
+        "powerStr": "31.00B",
+        "powerRaw": 31000000000
       },
       {
         "rank": 2,
         "tag": "0830",
         "name": "sweetshome",
         "leader": "Chloe寳寳",
-        "members": 99,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "29.78B",
-        "powerRaw": 29780000000
+        "powerStr": "30.00B",
+        "powerRaw": 30000000000
       },
       {
         "rank": 3,
         "tag": "cnb",
         "name": "cnb",
         "leader": "软柿子",
-        "members": 100,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "27.26B",
-        "powerRaw": 27260000000
+        "powerStr": "26.74B",
+        "powerRaw": 26740000000
       },
       {
         "rank": 4,
         "tag": "S1RD",
         "name": "SORD",
         "leader": "Power Moon",
-        "members": 90,
+        "members": 94,
         "maxMembers": 100,
-        "powerStr": "23.56B",
-        "powerRaw": 23560000000
+        "powerStr": "24.75B",
+        "powerRaw": 24750000000
       },
       {
         "rank": 5,
         "tag": "0NCE",
         "name": "OPEN NATIONS",
         "leader": "Khubix",
-        "members": 100,
+        "members": 97,
         "maxMembers": 100,
-        "powerStr": "23.50B",
-        "powerRaw": 23500000000
+        "powerStr": "22.48B",
+        "powerRaw": 22480000000
       },
       {
         "rank": 6,
         "tag": "GR17",
         "name": "GARUDA 1745",
         "leader": "MissXØxØ",
-        "members": 97,
+        "members": 96,
         "maxMembers": 100,
-        "powerStr": "22.84B",
-        "powerRaw": 22840000000
-      },
-      {
-        "rank": 7,
-        "tag": "Joy",
-        "name": "楽しく",
-        "leader": "Clé de",
-        "members": 99,
-        "maxMembers": 100,
-        "powerStr": "21.05B",
-        "powerRaw": 21050000000
+        "powerStr": "22.36B",
+        "powerRaw": 22360000000
       }
     ],
     "401": [
@@ -2949,41 +2937,51 @@
         "rank": 1,
         "tag": "TrEX",
         "name": "The Revenant X",
-        "leader": "DobbyX",
-        "members": 99,
+        "leader": "ATOS2",
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "25.02B",
-        "powerRaw": 25020000000
+        "powerStr": "24.83B",
+        "powerRaw": 24830000000
       },
       {
         "rank": 2,
-        "tag": "NtAz",
-        "name": "UNITΞD",
-        "leader": "Ömàr",
-        "members": 100,
-        "maxMembers": 100,
-        "powerStr": "24.57B",
-        "powerRaw": 24570000000
-      },
-      {
-        "rank": 3,
         "tag": "TUCO",
         "name": "ŮMBRELLA CØRP",
         "leader": "METAL-FINGAS",
+        "members": 100,
+        "maxMembers": 100,
+        "powerStr": "24.62B",
+        "powerRaw": 24620000000
+      },
+      {
+        "rank": 3,
+        "tag": "NtAz",
+        "name": "UNITΞD",
+        "leader": "Ömàr",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "24.26B",
-        "powerRaw": 24260000000
+        "powerStr": "24.37B",
+        "powerRaw": 24370000000
       },
       {
         "rank": 4,
+        "tag": "RiTY",
+        "name": "Titans of YuGi",
+        "leader": "Freaks1473",
+        "members": 98,
+        "maxMembers": 100,
+        "powerStr": "20.67B",
+        "powerRaw": 20670000000
+      },
+      {
+        "rank": 5,
         "tag": "RacC",
         "name": "Raccoon City",
         "leader": "亗RedQueen亗",
-        "members": 96,
+        "members": 92,
         "maxMembers": 100,
-        "powerStr": "21.71B",
-        "powerRaw": 21710000000
+        "powerStr": "20.38B",
+        "powerRaw": 20380000000
       }
     ],
     "402": [
@@ -2994,28 +2992,28 @@
         "leader": "MaGiC ZoRo -",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "28.23B",
-        "powerRaw": 28230000000
+        "powerStr": "27.30B",
+        "powerRaw": 27300000000
       },
       {
         "rank": 2,
         "tag": "SPAM",
         "name": "StopPlayAndMove",
         "leader": "그루도리",
-        "members": 93,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "24.44B",
-        "powerRaw": 24440000000
+        "powerStr": "25.47B",
+        "powerRaw": 25470000000
       },
       {
         "rank": 3,
         "tag": "TARK",
         "name": "The Ark",
         "leader": "DemitraTheChick",
-        "members": 98,
+        "members": 97,
         "maxMembers": 100,
-        "powerStr": "23.40B",
-        "powerRaw": 23400000000
+        "powerStr": "23.22B",
+        "powerRaw": 23220000000
       },
       {
         "rank": 4,
@@ -3024,8 +3022,8 @@
         "leader": "Bunny Kookie",
         "members": 82,
         "maxMembers": 100,
-        "powerStr": "20.58B",
-        "powerRaw": 20580000000
+        "powerStr": "20.54B",
+        "powerRaw": 20540000000
       }
     ],
     "403": [
@@ -3034,30 +3032,30 @@
         "tag": "BuSo",
         "name": "BuffaloSoldiers",
         "leader": "Morph€uS",
-        "members": 100,
+        "members": 97,
         "maxMembers": 100,
-        "powerStr": "22.85B",
-        "powerRaw": 22850000000
+        "powerStr": "22.35B",
+        "powerRaw": 22350000000
       },
       {
         "rank": 2,
         "tag": "RYSE",
         "name": "United We Rise",
         "leader": "King-Scorpio-X",
-        "members": 98,
+        "members": 93,
         "maxMembers": 100,
-        "powerStr": "22.12B",
-        "powerRaw": 22120000000
+        "powerStr": "21.11B",
+        "powerRaw": 21110000000
       },
       {
         "rank": 3,
         "tag": "HUM",
         "name": "UNITED-HUMANITY",
         "leader": "之elcrack0r之",
-        "members": 99,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "21.50B",
-        "powerRaw": 21500000000
+        "powerStr": "20.93B",
+        "powerRaw": 20930000000
       }
     ],
     "404": [
@@ -3066,60 +3064,60 @@
         "tag": "0FI",
         "name": "OnlyFams 404",
         "leader": "Jero VanHelsing",
-        "members": 96,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "28.99B",
-        "powerRaw": 28990000000
+        "powerStr": "30.35B",
+        "powerRaw": 30350000000
       },
       {
         "rank": 2,
         "tag": "PRO",
         "name": "Pro Raid Order",
         "leader": "프로막내",
-        "members": 89,
+        "members": 83,
         "maxMembers": 100,
-        "powerStr": "24.68B",
-        "powerRaw": 24680000000
+        "powerStr": "23.64B",
+        "powerRaw": 23640000000
       },
       {
         "rank": 3,
-        "tag": "WFB1",
-        "name": "WeFightBack l",
-        "leader": "데스파라",
-        "members": 96,
+        "tag": "klNG",
+        "name": "Tiger Alliance",
+        "leader": "MegALoDon",
+        "members": 97,
         "maxMembers": 100,
-        "powerStr": "23.17B",
-        "powerRaw": 23170000000
+        "powerStr": "22.95B",
+        "powerRaw": 22950000000
       },
       {
         "rank": 4,
         "tag": "EZ3",
         "name": "Endzonebbyxo",
         "leader": "XannyBBYXO",
-        "members": 83,
+        "members": 81,
         "maxMembers": 100,
-        "powerStr": "23.05B",
-        "powerRaw": 23050000000
+        "powerStr": "22.71B",
+        "powerRaw": 22710000000
       },
       {
         "rank": 5,
-        "tag": "klNG",
-        "name": "Tiger Alliance",
-        "leader": "MegALoDon",
-        "members": 98,
-        "maxMembers": 100,
-        "powerStr": "23.04B",
-        "powerRaw": 23040000000
-      },
-      {
-        "rank": 6,
         "tag": "RITS",
         "name": "REBEL IN THE SKY",
         "leader": "Rums In The Sky",
-        "members": 100,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "22.44B",
-        "powerRaw": 22440000000
+        "powerStr": "22.38B",
+        "powerRaw": 22380000000
+      },
+      {
+        "rank": 6,
+        "tag": "WFB1",
+        "name": "WeFightBack l",
+        "leader": "데스파라",
+        "members": 92,
+        "maxMembers": 100,
+        "powerStr": "22.22B",
+        "powerRaw": 22220000000
       }
     ],
     "405": [
@@ -3130,18 +3128,18 @@
         "leader": "Zakarif",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "32.85B",
-        "powerRaw": 32850000000
+        "powerStr": "32.79B",
+        "powerRaw": 32790000000
       },
       {
         "rank": 2,
         "tag": "Ssj3",
         "name": "SuperSaiyans",
         "leader": "TAP028",
-        "members": 99,
+        "members": 94,
         "maxMembers": 100,
-        "powerStr": "30.76B",
-        "powerRaw": 30760000000
+        "powerStr": "29.17B",
+        "powerRaw": 29170000000
       },
       {
         "rank": 3,
@@ -3150,28 +3148,28 @@
         "leader": "Stone King",
         "members": 92,
         "maxMembers": 100,
-        "powerStr": "27.48B",
-        "powerRaw": 27480000000
+        "powerStr": "27.23B",
+        "powerRaw": 27230000000
       },
       {
         "rank": 4,
+        "tag": "NVMD",
+        "name": "NEVERMIND",
+        "leader": "Mustaz76",
+        "members": 97,
+        "maxMembers": 100,
+        "powerStr": "25.27B",
+        "powerRaw": 25270000000
+      },
+      {
+        "rank": 5,
         "tag": "BrOS",
         "name": "BROS WARBORN",
         "leader": "PONCHOPEZ",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "24.65B",
-        "powerRaw": 24650000000
-      },
-      {
-        "rank": 5,
-        "tag": "NVMD",
-        "name": "NEVERMIND",
-        "leader": "Mustaz76",
-        "members": 93,
-        "maxMembers": 100,
-        "powerStr": "23.43B",
-        "powerRaw": 23430000000
+        "powerStr": "24.78B",
+        "powerRaw": 24780000000
       }
     ],
     "406": [
@@ -3182,28 +3180,38 @@
         "leader": "Giggsy D Luffy",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "31.23B",
-        "powerRaw": 31230000000
+        "powerStr": "31.93B",
+        "powerRaw": 31930000000
       },
       {
         "rank": 2,
         "tag": "KorA",
         "name": "Korea Alliance",
         "leader": "두부a",
-        "members": 100,
+        "members": 95,
         "maxMembers": 100,
-        "powerStr": "27.98B",
-        "powerRaw": 27980000000
+        "powerStr": "27.01B",
+        "powerRaw": 27010000000
       },
       {
         "rank": 3,
         "tag": "KINA",
         "name": "Keys In New Age",
         "leader": "DracuIa",
-        "members": 100,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "26.49B",
-        "powerRaw": 26490000000
+        "powerStr": "26.62B",
+        "powerRaw": 26620000000
+      },
+      {
+        "rank": 4,
+        "tag": "lasw",
+        "name": "古の茶",
+        "leader": "Ainz♪",
+        "members": 96,
+        "maxMembers": 100,
+        "powerStr": "23.66B",
+        "powerRaw": 23660000000
       }
     ],
     "407": [
@@ -3214,8 +3222,8 @@
         "leader": "matty ducked it",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "27.39B",
-        "powerRaw": 27390000000
+        "powerStr": "26.52B",
+        "powerRaw": 26520000000
       },
       {
         "rank": 2,
@@ -3224,8 +3232,8 @@
         "leader": "Eɾɯιɳ",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "26.24B",
-        "powerRaw": 26240000000
+        "powerStr": "26.09B",
+        "powerRaw": 26090000000
       }
     ],
     "408": [
@@ -3234,40 +3242,30 @@
         "tag": "TheG",
         "name": "THE GREATEST",
         "leader": "NØBLESSE",
-        "members": 97,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "32.61B",
-        "powerRaw": 32610000000
+        "powerStr": "33.27B",
+        "powerRaw": 33270000000
       },
       {
         "rank": 2,
         "tag": "TWTW",
         "name": "霧月迷城",
-        "leader": "JW-†",
-        "members": 96,
+        "leader": "rrttio†",
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "26.80B",
-        "powerRaw": 26800000000
+        "powerStr": "27.78B",
+        "powerRaw": 27780000000
       },
       {
         "rank": 3,
-        "tag": "LuMi",
-        "name": "Luminous Alliance",
-        "leader": "ʚ calms ɞ",
-        "members": 89,
-        "maxMembers": 100,
-        "powerStr": "23.83B",
-        "powerRaw": 23830000000
-      },
-      {
-        "rank": 4,
         "tag": "HAnA",
         "name": "HopeAidsNewAlly",
         "leader": "WADDLE",
-        "members": 94,
+        "members": 93,
         "maxMembers": 100,
-        "powerStr": "23.60B",
-        "powerRaw": 23600000000
+        "powerStr": "23.65B",
+        "powerRaw": 23650000000
       }
     ],
     "409": [
@@ -3276,10 +3274,10 @@
         "tag": "TNO",
         "name": "The-New-Order",
         "leader": "MDR-",
-        "members": 100,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "31.36B",
-        "powerRaw": 31360000000
+        "powerStr": "31.43B",
+        "powerRaw": 31430000000
       },
       {
         "rank": 2,
@@ -3288,18 +3286,18 @@
         "leader": "乂MarcelBinx",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "28.67B",
-        "powerRaw": 28670000000
+        "powerStr": "29.22B",
+        "powerRaw": 29220000000
       },
       {
         "rank": 3,
         "tag": "OWCH",
         "name": "PULSE",
         "leader": "TheoMx",
-        "members": 96,
+        "members": 95,
         "maxMembers": 100,
-        "powerStr": "26.96B",
-        "powerRaw": 26960000000
+        "powerStr": "26.30B",
+        "powerRaw": 26300000000
       },
       {
         "rank": 4,
@@ -3308,8 +3306,8 @@
         "leader": "meamatea",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "23.93B",
-        "powerRaw": 23930000000
+        "powerStr": "24.51B",
+        "powerRaw": 24510000000
       }
     ],
     "410": [
@@ -3318,10 +3316,10 @@
         "tag": "GRlP",
         "name": "GRIPEN",
         "leader": "Molark",
-        "members": 98,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "31.77B",
-        "powerRaw": 31770000000
+        "powerStr": "32.37B",
+        "powerRaw": 32370000000
       },
       {
         "rank": 2,
@@ -3330,28 +3328,38 @@
         "leader": "JJ폭격핑",
         "members": 97,
         "maxMembers": 100,
-        "powerStr": "30.32B",
-        "powerRaw": 30320000000
+        "powerStr": "30.50B",
+        "powerRaw": 30500000000
       },
       {
         "rank": 3,
         "tag": "H0Me",
         "name": "우리집",
         "leader": "乂LIA乂",
-        "members": 99,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "28.06B",
-        "powerRaw": 28060000000
+        "powerStr": "28.33B",
+        "powerRaw": 28330000000
       },
       {
         "rank": 4,
         "tag": "RoAS",
         "name": "天青の輪",
         "leader": "Bistecca",
-        "members": 96,
+        "members": 97,
         "maxMembers": 100,
-        "powerStr": "24.19B",
-        "powerRaw": 24190000000
+        "powerStr": "24.64B",
+        "powerRaw": 24640000000
+      },
+      {
+        "rank": 5,
+        "tag": "OMAP",
+        "name": "Our Maple",
+        "leader": "Jsmack",
+        "members": 97,
+        "maxMembers": 100,
+        "powerStr": "23.60B",
+        "powerRaw": 23600000000
       }
     ],
     "411": [
@@ -3360,10 +3368,10 @@
         "tag": "TCx3",
         "name": "Queen kingdom",
         "leader": "ChristmasQueen",
-        "members": 100,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "27.23B",
-        "powerRaw": 27230000000
+        "powerStr": "27.33B",
+        "powerRaw": 27330000000
       },
       {
         "rank": 2,
@@ -3372,72 +3380,72 @@
         "leader": "Hantastic",
         "members": 97,
         "maxMembers": 100,
-        "powerStr": "24.55B",
-        "powerRaw": 24550000000
+        "powerStr": "24.34B",
+        "powerRaw": 24340000000
       },
       {
         "rank": 3,
         "tag": "Peak",
         "name": "PEAKY BLINDERs",
         "leader": "dead pixel",
-        "members": 99,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "23.46B",
-        "powerRaw": 23460000000
+        "powerStr": "23.74B",
+        "powerRaw": 23740000000
       }
     ],
     "412": [
       {
         "rank": 1,
-        "tag": "ICAX",
-        "name": "Fusion as on",
-        "leader": "ImGyuYong",
-        "members": 100,
-        "maxMembers": 100,
-        "powerStr": "26.14B",
-        "powerRaw": 26140000000
-      },
-      {
-        "rank": 2,
         "tag": "ARR1",
         "name": "Aurora⠀⠀⠀",
         "leader": "к병장〠",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "25.75B",
-        "powerRaw": 25750000000
+        "powerStr": "25.82B",
+        "powerRaw": 25820000000
+      },
+      {
+        "rank": 2,
+        "tag": "ICAX",
+        "name": "Fusion as on",
+        "leader": "ImGyuYong",
+        "members": 97,
+        "maxMembers": 100,
+        "powerStr": "25.21B",
+        "powerRaw": 25210000000
       }
     ],
     "414": [
       {
         "rank": 1,
-        "tag": "SOD4",
-        "name": "Shard Omega Drift",
-        "leader": "Stop Drop Boom",
-        "members": 94,
-        "maxMembers": 100,
-        "powerStr": "31.79B",
-        "powerRaw": 31790000000
-      },
-      {
-        "rank": 2,
         "tag": "DSU",
         "name": "Dark Sun Union",
         "leader": "수수퍼노바",
-        "members": 98,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "29.48B",
-        "powerRaw": 29480000000
+        "powerStr": "31.35B",
+        "powerRaw": 31350000000
+      },
+      {
+        "rank": 2,
+        "tag": "SOD4",
+        "name": "Shard Omega Drift",
+        "leader": "WoLve",
+        "members": 94,
+        "maxMembers": 100,
+        "powerStr": "31.05B",
+        "powerRaw": 31050000000
       },
       {
         "rank": 3,
         "tag": "KVZ",
         "name": "Kizuna VillainZ",
         "leader": "Paxtt",
-        "members": 92,
+        "members": 93,
         "maxMembers": 100,
-        "powerStr": "24.48B",
-        "powerRaw": 24480000000
+        "powerStr": "24.49B",
+        "powerRaw": 24490000000
       },
       {
         "rank": 4,
@@ -3446,8 +3454,8 @@
         "leader": "KRaTos17",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "24.08B",
-        "powerRaw": 24080000000
+        "powerStr": "23.74B",
+        "powerRaw": 23740000000
       }
     ],
     "415": [
@@ -3456,10 +3464,10 @@
         "tag": "umaj",
         "name": "Ursa Major",
         "leader": "blacksunix",
-        "members": 98,
+        "members": 95,
         "maxMembers": 100,
-        "powerStr": "26.62B",
-        "powerRaw": 26620000000
+        "powerStr": "25.99B",
+        "powerRaw": 25990000000
       },
       {
         "rank": 2,
@@ -3468,8 +3476,18 @@
         "leader": "Dirty LUdes",
         "members": 96,
         "maxMembers": 100,
-        "powerStr": "26.01B",
-        "powerRaw": 26010000000
+        "powerStr": "25.80B",
+        "powerRaw": 25800000000
+      },
+      {
+        "rank": 3,
+        "tag": "TMZ1",
+        "name": "TMZ Fusion",
+        "leader": "vortexsurfer",
+        "members": 100,
+        "maxMembers": 100,
+        "powerStr": "25.30B",
+        "powerRaw": 25300000000
       }
     ],
     "417": [
@@ -3478,10 +3496,10 @@
         "tag": "KORO",
         "name": "KHERO",
         "leader": "♡탄피",
-        "members": 98,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "29.38B",
-        "powerRaw": 29380000000
+        "powerStr": "29.85B",
+        "powerRaw": 29850000000
       },
       {
         "rank": 2,
@@ -3490,8 +3508,8 @@
         "leader": "Pannnnnnn",
         "members": 98,
         "maxMembers": 100,
-        "powerStr": "29.12B",
-        "powerRaw": 29120000000
+        "powerStr": "29.48B",
+        "powerRaw": 29480000000
       },
       {
         "rank": 3,
@@ -3500,8 +3518,8 @@
         "leader": "Luckier",
         "members": 98,
         "maxMembers": 100,
-        "powerStr": "26.97B",
-        "powerRaw": 26970000000
+        "powerStr": "27.08B",
+        "powerRaw": 27080000000
       }
     ],
     "418": [
@@ -3512,8 +3530,8 @@
         "leader": "LordVasY",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "25.41B",
-        "powerRaw": 25410000000
+        "powerStr": "25.53B",
+        "powerRaw": 25530000000
       },
       {
         "rank": 2,
@@ -3522,8 +3540,8 @@
         "leader": "UnHappyC",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "25.01B",
-        "powerRaw": 25010000000
+        "powerStr": "25.48B",
+        "powerRaw": 25480000000
       }
     ],
     "420": [
@@ -3534,50 +3552,40 @@
         "leader": "AngelusMortis",
         "members": 93,
         "maxMembers": 100,
-        "powerStr": "25.33B",
-        "powerRaw": 25330000000
-      },
-      {
-        "rank": 2,
-        "tag": "KUSH",
-        "name": "RxPirates",
-        "leader": "Dr C DP",
-        "members": 98,
-        "maxMembers": 100,
-        "powerStr": "23.47B",
-        "powerRaw": 23470000000
+        "powerStr": "25.73B",
+        "powerRaw": 25730000000
       }
     ],
     "421": [
       {
         "rank": 1,
-        "tag": "SAYN",
-        "name": "Saiyajin",
-        "leader": "Wicked Ash",
-        "members": 100,
-        "maxMembers": 100,
-        "powerStr": "28.61B",
-        "powerRaw": 28610000000
-      },
-      {
-        "rank": 2,
         "tag": "DARX",
         "name": "Dark X Legion",
         "leader": "The Cheff",
-        "members": 96,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "28.40B",
-        "powerRaw": 28400000000
+        "powerStr": "30.38B",
+        "powerRaw": 30380000000
+      },
+      {
+        "rank": 2,
+        "tag": "SAYN",
+        "name": "Saiyajin",
+        "leader": "bardockk",
+        "members": 100,
+        "maxMembers": 100,
+        "powerStr": "28.65B",
+        "powerRaw": 28650000000
       },
       {
         "rank": 3,
         "tag": "DMIN",
         "name": "Domain",
         "leader": "TeK9",
-        "members": 92,
+        "members": 91,
         "maxMembers": 100,
-        "powerStr": "25.62B",
-        "powerRaw": 25620000000
+        "powerStr": "24.72B",
+        "powerRaw": 24720000000
       }
     ],
     "422": [
@@ -3588,8 +3596,8 @@
         "leader": "摆烂Cat",
         "members": 98,
         "maxMembers": 100,
-        "powerStr": "31.93B",
-        "powerRaw": 31930000000
+        "powerStr": "32.28B",
+        "powerRaw": 32280000000
       },
       {
         "rank": 2,
@@ -3598,28 +3606,28 @@
         "leader": "Enjoy¥탕아",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "27.36B",
-        "powerRaw": 27360000000
+        "powerStr": "28.28B",
+        "powerRaw": 28280000000
       },
       {
         "rank": 3,
         "tag": "5201",
         "name": "Enjoy The Game",
-        "leader": "鬼Vin",
+        "leader": "魔Vin",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "26.58B",
-        "powerRaw": 26580000000
+        "powerStr": "27.03B",
+        "powerRaw": 27030000000
       },
       {
         "rank": 4,
         "tag": "GUTZ",
-        "name": "DedSec Legacy",
+        "name": "Good Enough",
         "leader": "NOMADEN",
-        "members": 100,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "25.22B",
-        "powerRaw": 25220000000
+        "powerStr": "25.31B",
+        "powerRaw": 25310000000
       }
     ],
     "423": [
@@ -3630,8 +3638,8 @@
         "leader": "AdeLiNe",
         "members": 98,
         "maxMembers": 100,
-        "powerStr": "25.30B",
-        "powerRaw": 25300000000
+        "powerStr": "25.45B",
+        "powerRaw": 25450000000
       },
       {
         "rank": 2,
@@ -3640,8 +3648,8 @@
         "leader": "Anuutkaa",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "23.75B",
-        "powerRaw": 23750000000
+        "powerStr": "24.25B",
+        "powerRaw": 24250000000
       }
     ],
     "427": [
@@ -3652,8 +3660,8 @@
         "leader": "Omí",
         "members": 96,
         "maxMembers": 100,
-        "powerStr": "26.98B",
-        "powerRaw": 26980000000
+        "powerStr": "27.32B",
+        "powerRaw": 27320000000
       }
     ],
     "428": [
@@ -3662,16 +3670,16 @@
         "tag": "tww",
         "name": "渣女團夥",
         "leader": "JJ 大帥哥",
-        "members": 97,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "27.73B",
-        "powerRaw": 27730000000
+        "powerStr": "28.39B",
+        "powerRaw": 28390000000
       },
       {
         "rank": 2,
         "tag": "UWS",
         "name": "Loyal Legion",
-        "leader": "L i n x y",
+        "leader": "Joshin Powers",
         "members": 99,
         "maxMembers": 100,
         "powerStr": "25.01B",
@@ -3681,33 +3689,33 @@
     "430": [
       {
         "rank": 1,
-        "tag": "s2n",
-        "name": "Second 2 None",
-        "leader": "TiG80",
-        "members": 100,
-        "maxMembers": 100,
-        "powerStr": "31.01B",
-        "powerRaw": 31010000000
-      },
-      {
-        "rank": 2,
         "tag": "KlLL",
         "name": "Killem All",
         "leader": "ThorAfterDark",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "30.94B",
-        "powerRaw": 30940000000
+        "powerStr": "31.80B",
+        "powerRaw": 31800000000
+      },
+      {
+        "rank": 2,
+        "tag": "s2n",
+        "name": "Second 2 None",
+        "leader": "TiG80",
+        "members": 98,
+        "maxMembers": 100,
+        "powerStr": "30.05B",
+        "powerRaw": 30050000000
       },
       {
         "rank": 3,
         "tag": "SPKX",
         "name": "SPANKS",
-        "leader": "Alby x",
+        "leader": "leggo my dego",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "28.22B",
-        "powerRaw": 28220000000
+        "powerStr": "28.52B",
+        "powerRaw": 28520000000
       },
       {
         "rank": 4,
@@ -3716,18 +3724,18 @@
         "leader": "NMR11",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "24.74B",
-        "powerRaw": 24740000000
+        "powerStr": "26.02B",
+        "powerRaw": 26020000000
       },
       {
         "rank": 5,
         "tag": "Mk9",
         "name": "OttomaN",
         "leader": "A L J",
-        "members": 99,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "24.43B",
-        "powerRaw": 24430000000
+        "powerStr": "24.24B",
+        "powerRaw": 24240000000
       }
     ],
     "431": [
@@ -3736,10 +3744,10 @@
         "tag": "FaFO",
         "name": "Fully Baked",
         "leader": "≪TOAST≫",
-        "members": 96,
+        "members": 94,
         "maxMembers": 100,
-        "powerStr": "31.22B",
-        "powerRaw": 31220000000
+        "powerStr": "31.11B",
+        "powerRaw": 31110000000
       },
       {
         "rank": 2,
@@ -3748,38 +3756,38 @@
         "leader": "GIRO",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "30.15B",
-        "powerRaw": 30150000000
+        "powerStr": "30.44B",
+        "powerRaw": 30440000000
       },
       {
         "rank": 3,
-        "tag": "TWYN",
-        "name": "TWFINITY",
-        "leader": "S Taka",
-        "members": 100,
-        "maxMembers": 100,
-        "powerStr": "28.74B",
-        "powerRaw": 28740000000
-      },
-      {
-        "rank": 4,
         "tag": "NEDS",
         "name": "Never Ending",
         "leader": "라키아 RAKIA",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "28.49B",
-        "powerRaw": 28490000000
+        "powerStr": "28.86B",
+        "powerRaw": 28860000000
+      },
+      {
+        "rank": 4,
+        "tag": "TWYN",
+        "name": "TWFINITY",
+        "leader": "S Taka",
+        "members": 98,
+        "maxMembers": 100,
+        "powerStr": "28.43B",
+        "powerRaw": 28430000000
       },
       {
         "rank": 5,
         "tag": "HOMi",
         "name": "HomiesUnited",
         "leader": "Kakarot",
-        "members": 99,
+        "members": 97,
         "maxMembers": 100,
-        "powerStr": "27.08B",
-        "powerRaw": 27080000000
+        "powerStr": "26.92B",
+        "powerRaw": 26920000000
       }
     ],
     "432": [
@@ -3790,48 +3798,48 @@
         "leader": "양식오리",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "30.90B",
-        "powerRaw": 30900000000
+        "powerStr": "31.41B",
+        "powerRaw": 31410000000
       },
       {
         "rank": 2,
         "tag": "OmZ",
         "name": "OmegaZ",
-        "leader": "StillNotMyDaddy",
-        "members": 97,
+        "leader": "StillNotSorry",
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "28.24B",
-        "powerRaw": 28240000000
+        "powerStr": "28.94B",
+        "powerRaw": 28940000000
       },
       {
         "rank": 3,
         "tag": "075",
         "name": "サラダ",
-        "leader": "KouTan",
-        "members": 94,
+        "leader": "Pine-neko",
+        "members": 92,
         "maxMembers": 100,
-        "powerStr": "27.37B",
-        "powerRaw": 27370000000
+        "powerStr": "27.24B",
+        "powerRaw": 27240000000
       },
       {
         "rank": 4,
         "tag": "RbC",
         "name": "Rubicone",
         "leader": "Manolis13",
-        "members": 99,
+        "members": 97,
         "maxMembers": 100,
-        "powerStr": "26.15B",
-        "powerRaw": 26150000000
+        "powerStr": "25.99B",
+        "powerRaw": 25990000000
       },
       {
         "rank": 5,
         "tag": "SDN",
         "name": "SNAPDRAGON",
         "leader": "Biskuit Lembek",
-        "members": 98,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "23.90B",
-        "powerRaw": 23900000000
+        "powerStr": "24.17B",
+        "powerRaw": 24170000000
       }
     ],
     "433": [
@@ -3842,18 +3850,18 @@
         "leader": "Oonyang",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "31.45B",
-        "powerRaw": 31450000000
+        "powerStr": "31.86B",
+        "powerRaw": 31860000000
       },
       {
         "rank": 2,
         "tag": "PALS",
         "name": "The Paladins",
-        "leader": "Gribbz",
+        "leader": "Gribbasaur",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "31.09B",
-        "powerRaw": 31090000000
+        "powerStr": "31.03B",
+        "powerRaw": 31030000000
       },
       {
         "rank": 3,
@@ -3862,38 +3870,38 @@
         "leader": "LACOS",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "30.79B",
-        "powerRaw": 30790000000
+        "powerStr": "30.93B",
+        "powerRaw": 30930000000
       },
       {
         "rank": 4,
         "tag": "W4LL",
         "name": "WALL",
         "leader": "Defne’",
-        "members": 98,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "25.74B",
-        "powerRaw": 25740000000
+        "powerStr": "25.88B",
+        "powerRaw": 25880000000
       },
       {
         "rank": 5,
         "tag": "ShWr",
         "name": "ShadowWarriorsx",
         "leader": "༒G Ɨ O༒",
-        "members": 99,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "24.91B",
-        "powerRaw": 24910000000
+        "powerStr": "25.12B",
+        "powerRaw": 25120000000
       },
       {
         "rank": 6,
         "tag": "V0W",
         "name": "Victors of War",
-        "leader": "QüeenŠtǒrmyx",
-        "members": 97,
+        "leader": "DEATH II",
+        "members": 96,
         "maxMembers": 100,
-        "powerStr": "24.55B",
-        "powerRaw": 24550000000
+        "powerStr": "23.80B",
+        "powerRaw": 23800000000
       }
     ],
     "434": [
@@ -3904,8 +3912,8 @@
         "leader": "Skippis",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "23.74B",
-        "powerRaw": 23740000000
+        "powerStr": "23.61B",
+        "powerRaw": 23610000000
       }
     ],
     "435": [
@@ -3914,20 +3922,20 @@
         "tag": "WAO1",
         "name": "We Are One 435",
         "leader": "Sang ヅ",
-        "members": 100,
+        "members": 96,
         "maxMembers": 100,
-        "powerStr": "31.61B",
-        "powerRaw": 31610000000
+        "powerStr": "31.00B",
+        "powerRaw": 31000000000
       },
       {
         "rank": 2,
         "tag": "IXT",
         "name": "IRON TITANS",
-        "leader": "Christopher Ian",
-        "members": 94,
+        "leader": "Elliegrrr",
+        "members": 97,
         "maxMembers": 100,
-        "powerStr": "28.98B",
-        "powerRaw": 28980000000
+        "powerStr": "28.64B",
+        "powerRaw": 28640000000
       },
       {
         "rank": 3,
@@ -3936,8 +3944,8 @@
         "leader": "KillerSerg",
         "members": 98,
         "maxMembers": 100,
-        "powerStr": "27.10B",
-        "powerRaw": 27100000000
+        "powerStr": "27.21B",
+        "powerRaw": 27210000000
       }
     ],
     "436": [
@@ -3946,50 +3954,40 @@
         "tag": "DEMN",
         "name": "DEMON HORDE",
         "leader": "VORTExXx•",
-        "members": 99,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "27.66B",
-        "powerRaw": 27660000000
+        "powerStr": "29.18B",
+        "powerRaw": 29180000000
       },
       {
         "rank": 2,
-        "tag": "FOV6",
-        "name": "FallOut Vault 6",
-        "leader": "BlackMamba626",
-        "members": 98,
-        "maxMembers": 100,
-        "powerStr": "25.92B",
-        "powerRaw": 25920000000
-      },
-      {
-        "rank": 3,
         "tag": "SEVN",
         "name": "Şe7en Apex",
         "leader": "kim 팬더",
-        "members": 96,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "25.09B",
-        "powerRaw": 25090000000
+        "powerStr": "26.27B",
+        "powerRaw": 26270000000
+      },
+      {
+        "rank": 3,
+        "tag": "FOV6",
+        "name": "FallOut Vault 6",
+        "leader": "BlackMamba626",
+        "members": 97,
+        "maxMembers": 100,
+        "powerStr": "26.09B",
+        "powerRaw": 26090000000
       },
       {
         "rank": 4,
-        "tag": "ARDA",
-        "name": "Tribunal",
-        "leader": "RøninKhanid",
-        "members": 100,
-        "maxMembers": 100,
-        "powerStr": "24.67B",
-        "powerRaw": 24670000000
-      },
-      {
-        "rank": 5,
         "tag": "OZT",
         "name": "ÖZTÜRK",
         "leader": "eLaY",
-        "members": 99,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "23.87B",
-        "powerRaw": 23870000000
+        "powerStr": "23.47B",
+        "powerRaw": 23470000000
       }
     ],
     "437": [
@@ -4000,28 +3998,28 @@
         "leader": "대한국인-K1",
         "members": 94,
         "maxMembers": 100,
-        "powerStr": "29.95B",
-        "powerRaw": 29950000000
+        "powerStr": "30.43B",
+        "powerRaw": 30430000000
       },
       {
         "rank": 2,
         "tag": "DKNT",
         "name": "DarkKnight",
         "leader": "一個帥哥",
-        "members": 98,
+        "members": 95,
         "maxMembers": 100,
-        "powerStr": "28.62B",
-        "powerRaw": 28620000000
+        "powerStr": "28.46B",
+        "powerRaw": 28460000000
       },
       {
         "rank": 3,
         "tag": "LNDS",
         "name": "Legends Never D",
         "leader": "율곰이Yulgom",
-        "members": 98,
+        "members": 97,
         "maxMembers": 100,
-        "powerStr": "27.81B",
-        "powerRaw": 27810000000
+        "powerStr": "27.76B",
+        "powerRaw": 27760000000
       }
     ],
     "438": [
@@ -4030,20 +4028,10 @@
         "tag": "HooK",
         "name": "후크연맹",
         "leader": "아무생",
-        "members": 99,
+        "members": 96,
         "maxMembers": 100,
-        "powerStr": "30.16B",
-        "powerRaw": 30160000000
-      },
-      {
-        "rank": 2,
-        "tag": "MALT",
-        "name": "Frostborn",
-        "leader": "Tvojemama",
-        "members": 100,
-        "maxMembers": 100,
-        "powerStr": "23.43B",
-        "powerRaw": 23430000000
+        "powerStr": "28.93B",
+        "powerRaw": 28930000000
       }
     ],
     "439": [
@@ -4052,20 +4040,20 @@
         "tag": "RecK",
         "name": "Dead RecKoning",
         "leader": "Tati -",
-        "members": 98,
+        "members": 97,
         "maxMembers": 100,
-        "powerStr": "29.02B",
-        "powerRaw": 29020000000
+        "powerStr": "28.88B",
+        "powerRaw": 28880000000
       },
       {
         "rank": 2,
         "tag": "Acee",
         "name": "Serpo",
         "leader": "Alexandre TG",
-        "members": 100,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "28.99B",
-        "powerRaw": 28990000000
+        "powerStr": "28.61B",
+        "powerRaw": 28610000000
       },
       {
         "rank": 3,
@@ -4074,18 +4062,18 @@
         "leader": "QUAÐTITAN",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "26.75B",
-        "powerRaw": 26750000000
+        "powerStr": "26.88B",
+        "powerRaw": 26880000000
       },
       {
         "rank": 4,
         "tag": "PUCk",
         "name": "Pakleknuck",
         "leader": "Magpie•",
-        "members": 99,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "25.22B",
-        "powerRaw": 25220000000
+        "powerStr": "25.74B",
+        "powerRaw": 25740000000
       }
     ],
     "440": [
@@ -4094,20 +4082,32 @@
         "tag": "IrnB",
         "name": "THE IR0N BEARS",
         "leader": "Salvouz-Fkn-BP",
-        "members": 91,
+        "members": 90,
         "maxMembers": 100,
-        "powerStr": "27.10B",
-        "powerRaw": 27100000000
+        "powerStr": "27.41B",
+        "powerRaw": 27410000000
       },
       {
         "rank": 2,
         "tag": "IMTP",
         "name": "Immortal Top",
         "leader": "B비비B",
-        "members": 95,
+        "members": 97,
         "maxMembers": 100,
-        "powerStr": "25.54B",
-        "powerRaw": 25540000000
+        "powerStr": "26.33B",
+        "powerRaw": 26330000000
+      }
+    ],
+    "441": [
+      {
+        "rank": 1,
+        "tag": "COED",
+        "name": "Clan Of E Devotion",
+        "leader": "geffry74",
+        "members": 90,
+        "maxMembers": 100,
+        "powerStr": "23.71B",
+        "powerRaw": 23710000000
       }
     ],
     "444": [
@@ -4116,10 +4116,10 @@
         "tag": "Twan",
         "name": "超級玩家",
         "leader": "秋鼻子Nose",
-        "members": 96,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "27.34B",
-        "powerRaw": 27340000000
+        "powerStr": "28.02B",
+        "powerRaw": 28020000000
       },
       {
         "rank": 2,
@@ -4128,8 +4128,8 @@
         "leader": "MacAmor",
         "members": 88,
         "maxMembers": 100,
-        "powerStr": "24.49B",
-        "powerRaw": 24490000000
+        "powerStr": "24.60B",
+        "powerRaw": 24600000000
       }
     ],
     "445": [
@@ -4138,20 +4138,20 @@
         "tag": "VGRD",
         "name": "Vanguard 445",
         "leader": "んまい Nmai",
-        "members": 99,
+        "members": 96,
         "maxMembers": 100,
-        "powerStr": "28.99B",
-        "powerRaw": 28990000000
+        "powerStr": "28.78B",
+        "powerRaw": 28780000000
       },
       {
         "rank": 2,
-        "tag": "KN7",
-        "name": "KING NOBLE",
-        "leader": "KING JUNIOR",
-        "members": 94,
+        "tag": "IGNT",
+        "name": "Ignite",
+        "leader": "BangedSquare",
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "26.23B",
-        "powerRaw": 26230000000
+        "powerStr": "26.62B",
+        "powerRaw": 26620000000
       },
       {
         "rank": 3,
@@ -4160,28 +4160,28 @@
         "leader": "Masa1218",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "26.06B",
-        "powerRaw": 26060000000
+        "powerStr": "26.46B",
+        "powerRaw": 26460000000
       },
       {
         "rank": 4,
-        "tag": "T1st",
-        "name": "Tempest",
-        "leader": "〆kokodas〆",
-        "members": 96,
+        "tag": "KN7",
+        "name": "KING NOBLE",
+        "leader": "KING JUNIOR",
+        "members": 94,
         "maxMembers": 100,
-        "powerStr": "25.94B",
-        "powerRaw": 25940000000
+        "powerStr": "26.44B",
+        "powerRaw": 26440000000
       },
       {
         "rank": 5,
-        "tag": "IGNT",
-        "name": "Ignite",
-        "leader": "BangedSquare",
-        "members": 97,
+        "tag": "T1st",
+        "name": "Tempest",
+        "leader": "B Σ Y Σ U",
+        "members": 93,
         "maxMembers": 100,
-        "powerStr": "25.79B",
-        "powerRaw": 25790000000
+        "powerStr": "25.45B",
+        "powerRaw": 25450000000
       }
     ],
     "446": [
@@ -4189,11 +4189,11 @@
         "rank": 1,
         "tag": "WYW",
         "name": "Wreck Your Wo",
-        "leader": "TiCTaC",
-        "members": 98,
+        "leader": "TicTac",
+        "members": 97,
         "maxMembers": 100,
-        "powerStr": "24.48B",
-        "powerRaw": 24480000000
+        "powerStr": "24.71B",
+        "powerRaw": 24710000000
       }
     ],
     "448": [
@@ -4202,10 +4202,10 @@
         "tag": "KaOS",
         "name": "Kahramanlar Ordusu",
         "leader": "OPHELİA",
-        "members": 99,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "23.95B",
-        "powerRaw": 23950000000
+        "powerStr": "24.72B",
+        "powerRaw": 24720000000
       }
     ],
     "449": [
@@ -4216,28 +4216,28 @@
         "leader": "무절라군",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "32.33B",
-        "powerRaw": 32330000000
+        "powerStr": "33.01B",
+        "powerRaw": 33010000000
       },
       {
         "rank": 2,
         "tag": "HG01",
         "name": "HappyGame",
         "leader": "Carolbbb",
-        "members": 96,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "29.97B",
-        "powerRaw": 29970000000
+        "powerStr": "31.72B",
+        "powerRaw": 31720000000
       },
       {
         "rank": 3,
         "tag": "SHRH",
         "name": "SHREE HARÎ",
         "leader": "ABHÌ",
-        "members": 99,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "24.83B",
-        "powerRaw": 24830000000
+        "powerStr": "25.59B",
+        "powerRaw": 25590000000
       }
     ],
     "450": [
@@ -4246,20 +4246,20 @@
         "tag": "KXOS",
         "name": "Khaos",
         "leader": "WebinezerScroog",
-        "members": 98,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "30.85B",
-        "powerRaw": 30850000000
+        "powerStr": "30.92B",
+        "powerRaw": 30920000000
       },
       {
         "rank": 2,
         "tag": "RAvN",
         "name": "RАVEN",
-        "leader": "2 D00dles",
+        "leader": "Queen Frēya",
         "members": 97,
         "maxMembers": 100,
-        "powerStr": "28.09B",
-        "powerRaw": 28090000000
+        "powerStr": "29.00B",
+        "powerRaw": 29000000000
       },
       {
         "rank": 3,
@@ -4268,8 +4268,8 @@
         "leader": "Evanslyy",
         "members": 97,
         "maxMembers": 100,
-        "powerStr": "25.58B",
-        "powerRaw": 25580000000
+        "powerStr": "26.36B",
+        "powerRaw": 26360000000
       },
       {
         "rank": 4,
@@ -4278,28 +4278,28 @@
         "leader": "LeoFoster",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "24.84B",
-        "powerRaw": 24840000000
+        "powerStr": "25.41B",
+        "powerRaw": 25410000000
       },
       {
         "rank": 5,
         "tag": "L1ON",
         "name": "Legion TF",
         "leader": "Guinn",
-        "members": 98,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "22.94B",
-        "powerRaw": 22940000000
+        "powerStr": "23.98B",
+        "powerRaw": 23980000000
       },
       {
         "rank": 6,
         "tag": "OHNA",
         "name": "1OHANA",
         "leader": "Dhj8",
-        "members": 98,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "21.83B",
-        "powerRaw": 21830000000
+        "powerStr": "22.36B",
+        "powerRaw": 22360000000
       },
       {
         "rank": 7,
@@ -4308,8 +4308,8 @@
         "leader": "Lubertus",
         "members": 95,
         "maxMembers": 100,
-        "powerStr": "21.31B",
-        "powerRaw": 21310000000
+        "powerStr": "21.61B",
+        "powerRaw": 21610000000
       }
     ],
     "451": [
@@ -4320,8 +4320,8 @@
         "leader": "Snowfluff",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "30.42B",
-        "powerRaw": 30420000000
+        "powerStr": "30.99B",
+        "powerRaw": 30990000000
       },
       {
         "rank": 2,
@@ -4330,28 +4330,28 @@
         "leader": "kor-chiu",
         "members": 98,
         "maxMembers": 100,
-        "powerStr": "26.70B",
-        "powerRaw": 26700000000
+        "powerStr": "27.37B",
+        "powerRaw": 27370000000
       },
       {
         "rank": 3,
         "tag": "PIZZ",
         "name": "PIZZA EMPIRE",
         "leader": "MoeT2",
-        "members": 94,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "24.39B",
-        "powerRaw": 24390000000
+        "powerStr": "25.75B",
+        "powerRaw": 25750000000
       },
       {
         "rank": 4,
         "tag": "JUVA",
         "name": "JusticeVanguard",
-        "leader": "Rottzilla02",
-        "members": 99,
+        "leader": "Rottfalkenz02",
+        "members": 91,
         "maxMembers": 100,
-        "powerStr": "23.01B",
-        "powerRaw": 23010000000
+        "powerStr": "21.54B",
+        "powerRaw": 21540000000
       }
     ],
     "452": [
@@ -4362,58 +4362,58 @@
         "leader": "grumpymeow",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "29.18B",
-        "powerRaw": 29180000000
+        "powerStr": "30.02B",
+        "powerRaw": 30020000000
       },
       {
         "rank": 2,
         "tag": "DYNO",
         "name": "Dynamo°",
         "leader": "BIBIGO",
-        "members": 97,
+        "members": 96,
         "maxMembers": 100,
-        "powerStr": "26.86B",
-        "powerRaw": 26860000000
+        "powerStr": "27.08B",
+        "powerRaw": 27080000000
       },
       {
         "rank": 3,
-        "tag": "NIOH",
-        "name": "仁王立ち",
-        "leader": "shinamoco",
-        "members": 100,
-        "maxMembers": 100,
-        "powerStr": "26.40B",
-        "powerRaw": 26400000000
-      },
-      {
-        "rank": 4,
         "tag": "MtyA",
         "name": "mighty Avengers",
         "leader": "Azel-",
-        "members": 97,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "24.40B",
-        "powerRaw": 24400000000
+        "powerStr": "25.01B",
+        "powerRaw": 25010000000
       },
       {
-        "rank": 5,
+        "rank": 4,
         "tag": "KISE",
         "name": "金木犀",
         "leader": "IamNicole",
-        "members": 97,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "23.84B",
-        "powerRaw": 23840000000
+        "powerStr": "24.49B",
+        "powerRaw": 24490000000
+      },
+      {
+        "rank": 5,
+        "tag": "NIOH",
+        "name": "仁王立ち",
+        "leader": "shinamoco",
+        "members": 92,
+        "maxMembers": 100,
+        "powerStr": "24.37B",
+        "powerRaw": 24370000000
       },
       {
         "rank": 6,
         "tag": "VMOS",
         "name": "Vow My One Soul",
         "leader": "SaSSyFaNgYouUp",
-        "members": 88,
+        "members": 95,
         "maxMembers": 100,
-        "powerStr": "21.94B",
-        "powerRaw": 21940000000
+        "powerStr": "23.56B",
+        "powerRaw": 23560000000
       },
       {
         "rank": 7,
@@ -4422,8 +4422,8 @@
         "leader": "Carolene",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "20.72B",
-        "powerRaw": 20720000000
+        "powerStr": "21.08B",
+        "powerRaw": 21080000000
       }
     ],
     "453": [
@@ -4432,20 +4432,30 @@
         "tag": "1DoA",
         "name": "DoomAsylum",
         "leader": "FatGuy0600",
-        "members": 100,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "25.52B",
-        "powerRaw": 25520000000
+        "powerStr": "25.66B",
+        "powerRaw": 25660000000
       },
       {
         "rank": 2,
         "tag": "UNFL",
         "name": "The Unfallen",
         "leader": "Bobanisimus",
-        "members": 95,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "23.99B",
-        "powerRaw": 23990000000
+        "powerStr": "25.21B",
+        "powerRaw": 25210000000
+      },
+      {
+        "rank": 3,
+        "tag": "JGRA",
+        "name": "Just A Game",
+        "leader": "AhmeTürkiye",
+        "members": 99,
+        "maxMembers": 100,
+        "powerStr": "20.77B",
+        "powerRaw": 20770000000
       }
     ],
     "454": [
@@ -4456,28 +4466,18 @@
         "leader": "Takitoy",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "23.10B",
-        "powerRaw": 23100000000
+        "powerStr": "23.57B",
+        "powerRaw": 23570000000
       },
       {
         "rank": 2,
         "tag": "INOR",
         "name": "Ice Nova Reborn",
         "leader": "Sisiy",
-        "members": 100,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "21.63B",
-        "powerRaw": 21630000000
-      },
-      {
-        "rank": 3,
-        "tag": "CTDK",
-        "name": "Demon Citadel",
-        "leader": "tonner",
-        "members": 100,
-        "maxMembers": 100,
-        "powerStr": "20.60B",
-        "powerRaw": 20600000000
+        "powerStr": "21.25B",
+        "powerRaw": 21250000000
       }
     ],
     "455": [
@@ -4488,48 +4488,48 @@
         "leader": "죠닝⠀",
         "members": 98,
         "maxMembers": 100,
-        "powerStr": "29.69B",
-        "powerRaw": 29690000000
+        "powerStr": "30.69B",
+        "powerRaw": 30690000000
       },
       {
         "rank": 2,
         "tag": "Aug1",
         "name": "Avengers Prime",
         "leader": "Melli-ficent",
-        "members": 98,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "29.13B",
-        "powerRaw": 29130000000
+        "powerStr": "29.63B",
+        "powerRaw": 29630000000
       },
       {
         "rank": 3,
         "tag": "OPIA",
         "name": "梅川OnePieceA",
         "leader": "梅川布拉",
-        "members": 99,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "26.05B",
-        "powerRaw": 26050000000
+        "powerStr": "26.80B",
+        "powerRaw": 26800000000
       },
       {
         "rank": 4,
+        "tag": "455A",
+        "name": "455 Ad",
+        "leader": "星座Tiffany88",
+        "members": 96,
+        "maxMembers": 100,
+        "powerStr": "22.99B",
+        "powerRaw": 22990000000
+      },
+      {
+        "rank": 5,
         "tag": "AUGM",
         "name": "Mighty AvengerS",
         "leader": "AshleyPocus",
         "members": 89,
         "maxMembers": 100,
-        "powerStr": "21.80B",
-        "powerRaw": 21800000000
-      },
-      {
-        "rank": 5,
-        "tag": "455A",
-        "name": "455 Ad",
-        "leader": "星座Tiffany88",
-        "members": 93,
-        "maxMembers": 100,
-        "powerStr": "21.72B",
-        "powerRaw": 21720000000
+        "powerStr": "22.38B",
+        "powerRaw": 22380000000
       }
     ],
     "456": [
@@ -4540,8 +4540,8 @@
         "leader": "AÇÉ",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "27.27B",
-        "powerRaw": 27270000000
+        "powerStr": "27.50B",
+        "powerRaw": 27500000000
       },
       {
         "rank": 2,
@@ -4550,18 +4550,28 @@
         "leader": "Μυzzγ",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "26.05B",
-        "powerRaw": 26050000000
+        "powerStr": "26.10B",
+        "powerRaw": 26100000000
       },
       {
         "rank": 3,
         "tag": "N0V4",
         "name": "NOVA rising",
         "leader": "banman23",
-        "members": 100,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "23.06B",
-        "powerRaw": 23060000000
+        "powerStr": "22.94B",
+        "powerRaw": 22940000000
+      },
+      {
+        "rank": 4,
+        "tag": "OrB",
+        "name": "Outlawz Reborn",
+        "leader": "extremelce",
+        "members": 98,
+        "maxMembers": 100,
+        "powerStr": "21.48B",
+        "powerRaw": 21480000000
       }
     ],
     "457": [
@@ -4570,20 +4580,20 @@
         "tag": "VALH",
         "name": "VALHALLAS HALL",
         "leader": "Mystical Lion",
-        "members": 100,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "24.45B",
-        "powerRaw": 24450000000
+        "powerStr": "25.01B",
+        "powerRaw": 25010000000
       },
       {
         "rank": 2,
         "tag": "SOFB",
         "name": "Your Little Sister",
         "leader": "Tazandra",
-        "members": 99,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "21.93B",
-        "powerRaw": 21930000000
+        "powerStr": "22.81B",
+        "powerRaw": 22810000000
       },
       {
         "rank": 3,
@@ -4592,8 +4602,8 @@
         "leader": "Tek Legion",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "20.60B",
-        "powerRaw": 20600000000
+        "powerStr": "21.11B",
+        "powerRaw": 21110000000
       }
     ],
     "458": [
@@ -4604,18 +4614,18 @@
         "leader": "PanPatryk",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "22.28B",
-        "powerRaw": 22280000000
+        "powerStr": "22.97B",
+        "powerRaw": 22970000000
       },
       {
         "rank": 2,
         "tag": "KrOd",
         "name": "Krieger Odins",
         "leader": "HeLaDeAtHqUeEn",
-        "members": 98,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "20.51B",
-        "powerRaw": 20510000000
+        "powerStr": "21.18B",
+        "powerRaw": 21180000000
       }
     ],
     "460": [
@@ -4624,62 +4634,72 @@
         "tag": "MAR1",
         "name": "460",
         "leader": "Shermannn",
-        "members": 100,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "27.98B",
-        "powerRaw": 27980000000
+        "powerStr": "28.69B",
+        "powerRaw": 28690000000
       },
       {
         "rank": 2,
         "tag": "STN9",
         "name": "Stand United",
         "leader": "Tom •",
-        "members": 97,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "27.07B",
-        "powerRaw": 27070000000
+        "powerStr": "28.19B",
+        "powerRaw": 28190000000
       },
       {
         "rank": 3,
         "tag": "TrEx",
         "name": "ASIL-Trex",
         "leader": "Emrah 06",
-        "members": 98,
+        "members": 94,
         "maxMembers": 100,
-        "powerStr": "26.87B",
-        "powerRaw": 26870000000
+        "powerStr": "26.64B",
+        "powerRaw": 26640000000
+      },
+      {
+        "rank": 4,
+        "tag": "t0p1",
+        "name": "The elite",
+        "leader": "kulaidman²",
+        "members": 99,
+        "maxMembers": 100,
+        "powerStr": "21.01B",
+        "powerRaw": 21010000000
       }
     ],
     "461": [
       {
         "rank": 1,
-        "tag": "UNiV",
-        "name": "TridentUniverse",
-        "leader": "Wacilnev",
-        "members": 99,
-        "maxMembers": 100,
-        "powerStr": "23.43B",
-        "powerRaw": 23430000000
-      },
-      {
-        "rank": 2,
-        "tag": "EXE",
-        "name": "EXECUTIONER",
-        "leader": "중형마을",
-        "members": 97,
-        "maxMembers": 100,
-        "powerStr": "23.16B",
-        "powerRaw": 23160000000
-      },
-      {
-        "rank": 3,
         "tag": "KYN",
         "name": "Kings of Unity",
         "leader": "APT超級元元",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "23.14B",
-        "powerRaw": 23140000000
+        "powerStr": "23.90B",
+        "powerRaw": 23900000000
+      },
+      {
+        "rank": 2,
+        "tag": "UNiV",
+        "name": "TridentUniverse",
+        "leader": "Wacilnev",
+        "members": 99,
+        "maxMembers": 100,
+        "powerStr": "23.86B",
+        "powerRaw": 23860000000
+      },
+      {
+        "rank": 3,
+        "tag": "EXE",
+        "name": "EXECUTIONER",
+        "leader": "중형마을",
+        "members": 99,
+        "maxMembers": 100,
+        "powerStr": "23.84B",
+        "powerRaw": 23840000000
       },
       {
         "rank": 4,
@@ -4688,40 +4708,40 @@
         "leader": "Gojo-Sensei",
         "members": 98,
         "maxMembers": 100,
-        "powerStr": "22.34B",
-        "powerRaw": 22340000000
+        "powerStr": "22.55B",
+        "powerRaw": 22550000000
       }
     ],
     "462": [
       {
         "rank": 1,
+        "tag": "DCF",
+        "name": "do-do chan fam",
+        "leader": "堂々千咒",
+        "members": 99,
+        "maxMembers": 100,
+        "powerStr": "22.97B",
+        "powerRaw": 22970000000
+      },
+      {
+        "rank": 2,
         "tag": "WEBM",
         "name": "We Bloomin",
         "leader": "時田さん",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "22.42B",
-        "powerRaw": 22420000000
+        "powerStr": "22.81B",
+        "powerRaw": 22810000000
       },
       {
-        "rank": 2,
+        "rank": 3,
         "tag": "BAHN",
         "name": "BHOOD ALLIANCE",
         "leader": "NightRabbit",
         "members": 94,
         "maxMembers": 100,
-        "powerStr": "22.26B",
-        "powerRaw": 22260000000
-      },
-      {
-        "rank": 3,
-        "tag": "DCF",
-        "name": "do-do chan fam",
-        "leader": "堂々千咒",
-        "members": 98,
-        "maxMembers": 100,
-        "powerStr": "21.99B",
-        "powerRaw": 21990000000
+        "powerStr": "22.61B",
+        "powerRaw": 22610000000
       }
     ],
     "463": [
@@ -4730,72 +4750,62 @@
         "tag": "NOvA",
         "name": "Nouvel Alliance",
         "leader": "Aurora236",
-        "members": 99,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "23.01B",
-        "powerRaw": 23010000000
+        "powerStr": "23.89B",
+        "powerRaw": 23890000000
       },
       {
         "rank": 2,
         "tag": "PUC",
         "name": "PowerundChaos",
         "leader": "itzdabbles",
-        "members": 99,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "21.56B",
-        "powerRaw": 21560000000
+        "powerStr": "21.44B",
+        "powerRaw": 21440000000
       }
     ],
     "464": [
       {
         "rank": 1,
-        "tag": "1VIP",
-        "name": "VeryImportant",
-        "leader": "VIPS Chan",
-        "members": 96,
-        "maxMembers": 100,
-        "powerStr": "27.31B",
-        "powerRaw": 27310000000
-      },
-      {
-        "rank": 2,
         "tag": "NWO1",
         "name": "NewWorld Order",
         "leader": "Abu7aimed",
-        "members": 97,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "27.28B",
-        "powerRaw": 27280000000
+        "powerStr": "28.48B",
+        "powerRaw": 28480000000
+      },
+      {
+        "rank": 2,
+        "tag": "1VIP",
+        "name": "VeryImportant",
+        "leader": "VIPS Chan",
+        "members": 93,
+        "maxMembers": 100,
+        "powerStr": "28.12B",
+        "powerRaw": 28120000000
       },
       {
         "rank": 3,
         "tag": "OAS",
         "name": "•OASIS•",
         "leader": "RE°",
-        "members": 100,
+        "members": 94,
         "maxMembers": 100,
-        "powerStr": "27.23B",
-        "powerRaw": 27230000000
+        "powerStr": "25.90B",
+        "powerRaw": 25900000000
       },
       {
         "rank": 4,
         "tag": "YOX",
         "name": "You Only eXist",
         "leader": "Rumi Elyas",
-        "members": 98,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "23.62B",
-        "powerRaw": 23620000000
-      },
-      {
-        "rank": 5,
-        "tag": "VPX",
-        "name": "Vanguard PrimeX",
-        "leader": "PHANTOM BLADE",
-        "members": 98,
-        "maxMembers": 100,
-        "powerStr": "21.02B",
-        "powerRaw": 21020000000
+        "powerStr": "24.74B",
+        "powerRaw": 24740000000
       }
     ],
     "465": [
@@ -4804,10 +4814,10 @@
         "tag": "WOLW",
         "name": "Wolf Of Last War",
         "leader": "Negiŋ",
-        "members": 98,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "24.11B",
-        "powerRaw": 24110000000
+        "powerStr": "24.57B",
+        "powerRaw": 24570000000
       }
     ],
     "466": [
@@ -4818,18 +4828,18 @@
         "leader": "TG-外星生物",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "30.69B",
-        "powerRaw": 30690000000
+        "powerStr": "31.69B",
+        "powerRaw": 31690000000
       },
       {
         "rank": 2,
         "tag": "NAIX",
         "name": "NAIX ASCENDANCY",
         "leader": "뽀이Boy",
-        "members": 87,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "26.16B",
-        "powerRaw": 26160000000
+        "powerStr": "29.41B",
+        "powerRaw": 29410000000
       },
       {
         "rank": 3,
@@ -4838,18 +4848,18 @@
         "leader": "칸-KHAN",
         "members": 98,
         "maxMembers": 100,
-        "powerStr": "25.89B",
-        "powerRaw": 25890000000
+        "powerStr": "26.42B",
+        "powerRaw": 26420000000
       },
       {
         "rank": 4,
         "tag": "Nemi",
         "name": "Nemesis",
         "leader": "Rafiki001",
-        "members": 96,
+        "members": 97,
         "maxMembers": 100,
-        "powerStr": "25.75B",
-        "powerRaw": 25750000000
+        "powerStr": "26.05B",
+        "powerRaw": 26050000000
       }
     ],
     "467": [
@@ -4857,11 +4867,11 @@
         "rank": 1,
         "tag": "Vib",
         "name": "Chill Vibes",
-        "leader": "LaxyGotDrip",
-        "members": 95,
+        "leader": "KpopWhaleHunter",
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "30.24B",
-        "powerRaw": 30240000000
+        "powerStr": "31.19B",
+        "powerRaw": 31190000000
       },
       {
         "rank": 2,
@@ -4870,8 +4880,8 @@
         "leader": "Inspektor³",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "29.80B",
-        "powerRaw": 29800000000
+        "powerStr": "30.45B",
+        "powerRaw": 30450000000
       },
       {
         "rank": 3,
@@ -4880,18 +4890,18 @@
         "leader": "Altarusthe2nd",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "27.29B",
-        "powerRaw": 27290000000
+        "powerStr": "27.53B",
+        "powerRaw": 27530000000
       },
       {
         "rank": 4,
         "tag": "RoLs",
         "name": "Rise Of Legends",
         "leader": "Agri-",
-        "members": 100,
+        "members": 97,
         "maxMembers": 100,
-        "powerStr": "25.30B",
-        "powerRaw": 25300000000
+        "powerStr": "24.66B",
+        "powerRaw": 24660000000
       }
     ],
     "468": [
@@ -4900,30 +4910,30 @@
         "tag": "TWNI",
         "name": "槍與玫瑰",
         "leader": "瑪麗蓮",
-        "members": 97,
+        "members": 94,
         "maxMembers": 100,
-        "powerStr": "27.34B",
-        "powerRaw": 27340000000
+        "powerStr": "27.06B",
+        "powerRaw": 27060000000
       },
       {
         "rank": 2,
         "tag": "UDFS",
         "name": "UNITED FIGHTERS",
         "leader": "Ranios",
-        "members": 100,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "24.41B",
-        "powerRaw": 24410000000
+        "powerStr": "24.28B",
+        "powerRaw": 24280000000
       },
       {
         "rank": 3,
         "tag": "AXlS",
         "name": "Axis of Unity",
         "leader": "위밍°",
-        "members": 91,
+        "members": 87,
         "maxMembers": 100,
-        "powerStr": "22.35B",
-        "powerRaw": 22350000000
+        "powerStr": "21.94B",
+        "powerRaw": 21940000000
       }
     ],
     "469": [
@@ -4932,20 +4942,20 @@
         "tag": "G4S",
         "name": "GOD 4 SAVIOR",
         "leader": "kiiroiぴよこ",
-        "members": 95,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "24.63B",
-        "powerRaw": 24630000000
+        "powerStr": "25.65B",
+        "powerRaw": 25650000000
       },
       {
         "rank": 2,
         "tag": "JaM",
         "name": "Jam Session",
         "leader": "われこま",
-        "members": 94,
+        "members": 93,
         "maxMembers": 100,
-        "powerStr": "23.26B",
-        "powerRaw": 23260000000
+        "powerStr": "23.75B",
+        "powerRaw": 23750000000
       },
       {
         "rank": 3,
@@ -4954,8 +4964,8 @@
         "leader": "noah24",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "23.14B",
-        "powerRaw": 23140000000
+        "powerStr": "23.39B",
+        "powerRaw": 23390000000
       }
     ],
     "470": [
@@ -4964,20 +4974,20 @@
         "tag": "WBT",
         "name": "WarBroTeam",
         "leader": "♡Baby♡",
-        "members": 100,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "30.49B",
-        "powerRaw": 30490000000
+        "powerStr": "31.05B",
+        "powerRaw": 31050000000
       },
       {
         "rank": 2,
         "tag": "DGMZ",
         "name": "Dark Genesis",
         "leader": "Makevil",
-        "members": 98,
+        "members": 97,
         "maxMembers": 100,
-        "powerStr": "26.81B",
-        "powerRaw": 26810000000
+        "powerStr": "27.11B",
+        "powerRaw": 27110000000
       },
       {
         "rank": 3,
@@ -4986,28 +4996,28 @@
         "leader": "harbiden",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "26.24B",
-        "powerRaw": 26240000000
+        "powerStr": "26.68B",
+        "powerRaw": 26680000000
       },
       {
         "rank": 4,
-        "tag": "tWD",
-        "name": "La colline",
-        "leader": "Perla Girl",
-        "members": 98,
+        "tag": "FLPP",
+        "name": "TheFellowship",
+        "leader": "Gúnman",
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "23.63B",
-        "powerRaw": 23630000000
+        "powerStr": "24.59B",
+        "powerRaw": 24590000000
       },
       {
         "rank": 5,
-        "tag": "FLPP",
-        "name": "TheFellowship",
-        "leader": "Black-Danger",
-        "members": 99,
+        "tag": "tWD",
+        "name": "La colline",
+        "leader": "Dũke",
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "23.61B",
-        "powerRaw": 23610000000
+        "powerStr": "23.85B",
+        "powerRaw": 23850000000
       }
     ],
     "474": [
@@ -5018,8 +5028,8 @@
         "leader": "AkiraMyko",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "20.44B",
-        "powerRaw": 20440000000
+        "powerStr": "20.87B",
+        "powerRaw": 20870000000
       }
     ],
     "475": [
@@ -5028,52 +5038,52 @@
         "tag": "TVKI",
         "name": "The Venom King",
         "leader": "Max--",
-        "members": 100,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "23.46B",
-        "powerRaw": 23460000000
+        "powerStr": "23.72B",
+        "powerRaw": 23720000000
       }
     ],
     "476": [
       {
         "rank": 1,
         "tag": "THX",
-        "name": "The Best one",
+        "name": "THX",
         "leader": "476 daddy",
-        "members": 97,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "28.17B",
-        "powerRaw": 28170000000
+        "powerStr": "28.88B",
+        "powerRaw": 28880000000
       },
       {
         "rank": 2,
         "tag": "SL1D",
         "name": "Solid Order",
         "leader": "CanaDad",
-        "members": 100,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "27.70B",
-        "powerRaw": 27700000000
+        "powerStr": "27.58B",
+        "powerRaw": 27580000000
       },
       {
         "rank": 3,
-        "tag": "KMFC",
-        "name": "King Mafia Club",
-        "leader": "Don J DeMarco",
-        "members": 100,
-        "maxMembers": 100,
-        "powerStr": "23.82B",
-        "powerRaw": 23820000000
-      },
-      {
-        "rank": 4,
         "tag": "WSA1",
         "name": "We Stand As One",
         "leader": "MookieF",
-        "members": 98,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "23.65B",
-        "powerRaw": 23650000000
+        "powerStr": "24.57B",
+        "powerRaw": 24570000000
+      },
+      {
+        "rank": 4,
+        "tag": "KMFC",
+        "name": "King Mafia Club",
+        "leader": "Don J DeMarco",
+        "members": 97,
+        "maxMembers": 100,
+        "powerStr": "24.24B",
+        "powerRaw": 24240000000
       }
     ],
     "477": [
@@ -5082,40 +5092,40 @@
         "tag": "mm3",
         "name": "Menacing Aces",
         "leader": "SwagSwagSkilLz",
-        "members": 99,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "32.23B",
-        "powerRaw": 32230000000
+        "powerStr": "33.64B",
+        "powerRaw": 33640000000
       },
       {
         "rank": 2,
-        "tag": "DVGN",
-        "name": "DIVERGENT101",
-        "leader": "Cràig",
-        "members": 97,
-        "maxMembers": 100,
-        "powerStr": "25.26B",
-        "powerRaw": 25260000000
-      },
-      {
-        "rank": 3,
         "tag": "B0ZK",
         "name": "B0ZKURT",
         "leader": "亗 FATİH 亗",
-        "members": 96,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "24.66B",
-        "powerRaw": 24660000000
+        "powerStr": "26.21B",
+        "powerRaw": 26210000000
       },
       {
-        "rank": 4,
+        "rank": 3,
         "tag": "ArCs",
         "name": "Anarchy Squad",
         "leader": "Queen of Edging",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "24.05B",
-        "powerRaw": 24050000000
+        "powerStr": "24.33B",
+        "powerRaw": 24330000000
+      },
+      {
+        "rank": 4,
+        "tag": "DVGN",
+        "name": "DIVERGENT101",
+        "leader": "Cràig",
+        "members": 94,
+        "maxMembers": 100,
+        "powerStr": "24.09B",
+        "powerRaw": 24090000000
       }
     ],
     "478": [
@@ -5124,10 +5134,10 @@
         "tag": "faFO",
         "name": "ADVANCE LEVEL",
         "leader": "Evil Paladin",
-        "members": 98,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "29.04B",
-        "powerRaw": 29040000000
+        "powerStr": "29.86B",
+        "powerRaw": 29860000000
       },
       {
         "rank": 2,
@@ -5136,70 +5146,70 @@
         "leader": "Rıchard",
         "members": 98,
         "maxMembers": 100,
-        "powerStr": "28.72B",
-        "powerRaw": 28720000000
+        "powerStr": "29.17B",
+        "powerRaw": 29170000000
       },
       {
         "rank": 3,
         "tag": "HMMB",
         "name": "Hold My Beer",
         "leader": "Mancinha 69",
-        "members": 95,
+        "members": 96,
         "maxMembers": 100,
-        "powerStr": "25.18B",
-        "powerRaw": 25180000000
+        "powerStr": "25.63B",
+        "powerRaw": 25630000000
       },
       {
         "rank": 4,
         "tag": "WELL",
         "name": "472 ROYAL ELITE",
         "leader": "BALOXH",
-        "members": 96,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "22.40B",
-        "powerRaw": 22400000000
+        "powerStr": "23.73B",
+        "powerRaw": 23730000000
       },
       {
         "rank": 5,
         "tag": "IKVA",
         "name": "Iron Knight VA",
         "leader": "YalnizKurt38",
-        "members": 97,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "21.70B",
-        "powerRaw": 21700000000
+        "powerStr": "22.23B",
+        "powerRaw": 22230000000
       },
       {
         "rank": 6,
         "tag": "dmnz",
         "name": "Dominionz",
         "leader": "jd222",
-        "members": 99,
+        "members": 100,
         "maxMembers": 100,
-        "powerStr": "21.10B",
-        "powerRaw": 21100000000
+        "powerStr": "21.30B",
+        "powerRaw": 21300000000
       }
     ],
     "479": [
       {
         "rank": 1,
-        "tag": "akh",
-        "name": "アリス",
-        "leader": "ダテちゃん",
-        "members": 99,
-        "maxMembers": 100,
-        "powerStr": "27.50B",
-        "powerRaw": 27500000000
-      },
-      {
-        "rank": 2,
         "tag": "TH9z",
         "name": "Shiro",
         "leader": "snowC",
-        "members": 97,
+        "members": 98,
         "maxMembers": 100,
-        "powerStr": "26.15B",
-        "powerRaw": 26150000000
+        "powerStr": "27.03B",
+        "powerRaw": 27030000000
+      },
+      {
+        "rank": 2,
+        "tag": "JMAR",
+        "name": "JMC＆MARO",
+        "leader": "Sinatra68",
+        "members": 100,
+        "maxMembers": 100,
+        "powerStr": "24.53B",
+        "powerRaw": 24530000000
       },
       {
         "rank": 3,
@@ -5208,38 +5218,28 @@
         "leader": "Rindamaan",
         "members": 100,
         "maxMembers": 100,
-        "powerStr": "23.37B",
-        "powerRaw": 23370000000
+        "powerStr": "24.07B",
+        "powerRaw": 24070000000
       },
       {
         "rank": 4,
-        "tag": "JMAR",
-        "name": "JMC＆MARO",
-        "leader": "Sinatra68",
-        "members": 98,
-        "maxMembers": 100,
-        "powerStr": "20.97B",
-        "powerRaw": 20970000000
-      },
-      {
-        "rank": 5,
-        "tag": "Yyp",
-        "name": "イエパン",
-        "leader": "寝落ちのAdo",
-        "members": 97,
-        "maxMembers": 100,
-        "powerStr": "20.94B",
-        "powerRaw": 20940000000
-      },
-      {
-        "rank": 6,
         "tag": "R1Se",
         "name": "Rise As One",
         "leader": "K－DRAGON",
-        "members": 89,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "20.83B",
-        "powerRaw": 20830000000
+        "powerStr": "23.42B",
+        "powerRaw": 23420000000
+      },
+      {
+        "rank": 5,
+        "tag": "akh",
+        "name": "アリス",
+        "leader": "응다테-chan",
+        "members": 81,
+        "maxMembers": 100,
+        "powerStr": "21.71B",
+        "powerRaw": 21710000000
       }
     ],
     "480": [
@@ -5250,8 +5250,8 @@
         "leader": "zing9",
         "members": 97,
         "maxMembers": 100,
-        "powerStr": "29.41B",
-        "powerRaw": 29410000000
+        "powerStr": "29.44B",
+        "powerRaw": 29440000000
       },
       {
         "rank": 2,
@@ -5260,38 +5260,38 @@
         "leader": "Tajeddin",
         "members": 99,
         "maxMembers": 100,
-        "powerStr": "25.52B",
-        "powerRaw": 25520000000
+        "powerStr": "25.97B",
+        "powerRaw": 25970000000
       },
       {
         "rank": 3,
-        "tag": "UAO1",
-        "name": "Unite As One",
-        "leader": "산벼락s",
-        "members": 97,
+        "tag": "ANEW",
+        "name": "UNITED ANEW",
+        "leader": "J W",
+        "members": 82,
         "maxMembers": 100,
-        "powerStr": "21.51B",
-        "powerRaw": 21510000000
+        "powerStr": "22.08B",
+        "powerRaw": 22080000000
       },
       {
         "rank": 4,
         "tag": "Aeth",
         "name": "Aetheris",
         "leader": "Estrellita123",
-        "members": 100,
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "21.26B",
-        "powerRaw": 21260000000
+        "powerStr": "21.64B",
+        "powerRaw": 21640000000
       },
       {
         "rank": 5,
-        "tag": "ANEW",
-        "name": "UNITED ANEW",
-        "leader": "J W",
-        "members": 81,
+        "tag": "THQR",
+        "name": "2gether-stronger",
+        "leader": "Hero Velo",
+        "members": 99,
         "maxMembers": 100,
-        "powerStr": "21.21B",
-        "powerRaw": 21210000000
+        "powerStr": "21.19B",
+        "powerRaw": 21190000000
       }
     ]
   }
